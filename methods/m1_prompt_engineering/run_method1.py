@@ -1,12 +1,12 @@
-"""Run Method1 (prompt engineering) with the shared model on HC48.
+"""DEPRECATED — kit-adapter runner for the original G4/S1; not used (issue #2).
 
-    python methods/m1_prompt_engineering/run_method1.py --strategy G4   # main condition
-    python methods/m1_prompt_engineering/run_method1.py --strategy S1   # optional ablation
+Use run_method1_g4r.py (M1 in the shared table) and run_method1_s1r.py (ablation).
+Kept for reference only. Running it would need, besides the kit's missing
+`promptbench` package, changes to integrations/team_colab_adapter.py: it always
+loads the verdict-first schema (assessment.schema.json) and data/benchmark/fewshot.json,
+which is not in this repository. Without promptbench it stops before any API call.
 
-BLOCKER: the prompt kit's `promptbench` package (prompts.py, data.py, evaluate.py)
-is not in this repository. The prompt-engineering owner must add it at
-  methods/m1_prompt_engineering/gpt_handoff_20261124/04_prompts_schemas_and_docs/promptbench/
-(or pass --kit-root). Until then this script stops before any API call.
+    python methods/m1_prompt_engineering/run_method1.py --strategy G4
 
 Writes results/m1_prompt_engineering/m1_<strategy>_result.csv. UNKNOWN / errors are
 kept as unresolved (empty pred), never converted to Safe.
@@ -36,7 +36,7 @@ def main():
     args = ap.parse_args()
 
     if not (args.kit_root / "promptbench").is_dir():
-        sys.exit(f"promptbench not found under {args.kit_root}. See the BLOCKER note at the top of this file.")
+        sys.exit(f"promptbench not found under {args.kit_root}. This runner is deprecated; see the note at the top of this file.")
     sys.path.insert(0, str(args.kit_root))
     from integrations.team_colab_adapter import UnresolvedAssessment, configure_adapter
 

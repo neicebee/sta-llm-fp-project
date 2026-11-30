@@ -9,7 +9,8 @@ re-authors G4 from its registry spec (gpt_handoff_20261124/04_prompts_schemas_an
   additions=[evidence, guards, assumptions], output = verdict-last JSON schema
   with VULNERABLE / NOT_VULNERABLE / UNKNOWN.
 The wording is ours, so results are labelled "G4R" (reconstructed) and must not be
-reported as the kit's G4. When promptbench arrives, run run_method1.py instead.
+reported as the kit's G4. G4R is the M1 condition of the shared comparison table
+(issue #2); the kit adapter path (run_method1.py) is deprecated.
 
 Writes results/m1_prompt_engineering/m1_G4R_result.csv. UNKNOWN and invalid output
 stay unresolved (empty pred); they are never converted to Safe.
