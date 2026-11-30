@@ -30,8 +30,6 @@ P = "M1_G4R"
 RESULT = config.RESULTS_DIR / "m1_prompt_engineering" / "m1_G4R_result.csv"
 PROMPT_ID = "G4R-v1 (reconstructed from registry spec)"
 KEEP = ["case_id", "cwe", "cwe_name", "language", "filename", "difficulty", "ground_truth", "source_sha256"]
-OUT = [f"{P}_status", f"{P}_pred", f"{P}_verdict", f"{P}_evidence_flags", f"{P}_reply",
-       f"{P}_model", f"{P}_prompt_id", f"{P}_error"]
 CONTEXT = ("Use the supplied source and ordinary language and library semantics. "
            "No additional caller or environment facts are provided.")
 
@@ -124,9 +122,14 @@ def parse(raw, code, cwe):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--new", action="store_true")
-    args = ap.parse_args()
+    run(P, RESULT, PROMPT_ID, build_prompt, new=ap.parse_args().new)
 
-    saved = {} if args.new or not RESULT.is_file() else {r["case_id"]: r for r in read_csv(RESULT)}
+
+def run(P, RESULT, PROMPT_ID, build_prompt, new=False):
+    """Shared loop for the verdict-last M1 runners (G4R here, S1R in run_method1_s1r.py)."""
+    OUT = [f"{P}_status", f"{P}_pred", f"{P}_verdict", f"{P}_evidence_flags", f"{P}_reply",
+           f"{P}_model", f"{P}_prompt_id", f"{P}_error"]
+    saved = {} if new or not RESULT.is_file() else {r["case_id"]: r for r in read_csv(RESULT)}
     rows = []
     for d in load_dataset():
         row = {k: d[k] for k in KEEP}
