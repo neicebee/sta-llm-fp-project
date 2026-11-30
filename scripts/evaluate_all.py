@@ -27,6 +27,7 @@ METHODS = [
     ("M1 Prompt (G4)", R / "m1_prompt_engineering" / "m1_G4_result.csv", "M1_G4_pred", "M1_G4_status", "OK"),
     ("M1 Prompt (S1, ablation)", R / "m1_prompt_engineering" / "m1_S1_result.csv", "M1_S1_pred", "M1_S1_status", "OK"),
     ("M2 LLM re-verification", R / "m2_llm_verification" / "m2_result.csv", "Method2_pred", "Method2_status", "OK"),
+    ("M2b CWE-targeted re-verification", R / "m2_llm_verification" / "m2b_result.csv", "Method2b_pred", "Method2b_status", "OK"),
     ("M3 AST verification", R / "m3_ast_verification" / "m3_result.csv", "Method3_pred", "Method3_status", "OK"),
 ]
 

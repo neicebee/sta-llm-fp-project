@@ -7,6 +7,7 @@
 | Baseline | 팀 일반 프롬프트, Gemini 3.5 Flash-Lite | 완료 (Recall 79.17%, FPR 54.17%) |
 | M1 프롬프트 엔지니어링 | 팀 제안 G4를 명세로 재구성한 G4R | 완료 (Recall 91.67%, FPR 37.5%). 원본 키트 G4는 promptbench 필요 |
 | M2 LLM 보고서 재검증 | baseline 보고서를 같은 모델로 다시 검증 | 완료 (Recall 87.5%, FPR 75.0%) |
+| M2b 목표 CWE 지정 재검증 | M2 + 목표 CWE 지정, 범위 밖 결함 분리, 판정 마지막 (`run_method2b.py`) | 완료 (Recall 86.96%, FPR 41.67%, 보류 1건) |
 | M3 AST 근거 검증 | AST/tree-sitter 사실을 근거로 보고서 검증 | 완료 (Recall 33.33%, FPR 8.33%) |
 
 통합 지표는 [results/integrated/metrics.csv](results/integrated/metrics.csv)에 있습니다.
