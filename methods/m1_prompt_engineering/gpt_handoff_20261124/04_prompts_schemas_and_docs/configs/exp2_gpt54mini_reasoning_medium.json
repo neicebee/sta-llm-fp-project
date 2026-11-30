@@ -1,0 +1,40 @@
+{
+  "project_root": "..",
+  "experiment_id": "exp2_gpt54mini_reasoning_medium",
+  "dataset_manifest": "data/benchmark/manifest.jsonl",
+  "expected_full_dataset": true,
+  "provider": "openai_responses",
+  "api_key_env": "OPENAI_API_KEY",
+  "base_url": "https://api.openai.com/v1",
+  "base_url_env": "LLM_BASE_URL",
+  "require_api_key": true,
+  "registry": "prompts/registry.json",
+  "additional_registry": "prompts/feedback_registry.json",
+  "schema": "schemas/assessment.schema.json",
+  "wire_schema": "schemas/assessment_verdict_last.schema.json",
+  "definitions": "prompts/mitre_definitions_feedback.json",
+  "fewshot_file": "data/benchmark/fewshot.json",
+  "output_format": "schema",
+  "max_attempts_per_request": 2,
+  "max_consecutive_api_errors": 3,
+  "baseline_first": false,
+  "concurrency": 8,
+  "repetitions": 1,
+  "model": "gpt-5.4-mini-2026-03-17",
+  "generation_parameters": {
+    "reasoning": {
+      "effort": "medium"
+    }
+  },
+  "max_output_tokens": 6000,
+  "timeout_seconds": 180,
+  "strategy_ids": [
+    "B0",
+    "S1",
+    "G4"
+  ],
+  "max_api_calls": 180,
+  "request_order_seed": 202611242,
+  "baseline_strategy": "S1",
+  "comparison_strategy": "G4"
+}

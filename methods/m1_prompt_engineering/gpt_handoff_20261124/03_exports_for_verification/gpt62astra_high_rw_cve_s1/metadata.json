@@ -1,0 +1,9 @@
+{
+  "mode": "live",
+  "source_run_id": "exp5_gpt62astra_high_rw_cve_20261124",
+  "protocol_hash": "faa74532dc1f4ab66ab849154218a781cd201ae86bf56f3a24c482fe6b0f78a3",
+  "strategy_id": "S1",
+  "count": 30,
+  "gold_labels_included": false,
+  "note": "Preserve generation_record_id and original verdict. Store verification status and revised verdict separately. Code has no display line-number prefix."
+}

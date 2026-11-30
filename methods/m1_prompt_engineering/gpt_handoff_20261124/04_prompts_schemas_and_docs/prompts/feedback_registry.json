@@ -1,0 +1,27 @@
+{
+  "strategies": [
+    {
+      "id": "B0",
+      "name": "B0_general",
+      "family": "B",
+      "mode": "single",
+      "role": "none",
+      "task_style": "question",
+      "review_style": "direct",
+      "assessment_scope": "general",
+      "description": "Team feedback §3.1. General security verdict with self-reported CWE and a shared JSON schema."
+    },
+    {
+      "id": "D1_MITRE",
+      "name": "D1 (MITRE)",
+      "family": "D",
+      "mode": "single",
+      "role": "none",
+      "task_style": "question",
+      "review_style": "direct",
+      "uses_definition": true,
+      "definition_placement": "user_mitre",
+      "description": "Team feedback §3.2. S1 with one pinned MITRE definition sentence in the user message."
+    }
+  ]
+}

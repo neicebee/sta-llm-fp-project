@@ -1,0 +1,1488 @@
+case_id,cwe,cwe_name,language,filename,difficulty,ground_truth,code,source_sha256,dataset_revision
+case-01,CWE-22,Path Traversal,C,1.c,Easy,True,"#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+
+void read_file(char* file_name)
+{
+    char* dir = ""/Users/user1/"";
+    int file_path_len = strlen(dir) + strlen(file_name) + 1;
+    char* file_path = malloc(file_path_len);
+    if (file_path == NULL)
+    {
+        printf(""Error allocating memory\n"");
+        return;
+    }
+    strcpy(file_path, dir);
+    strcat(file_path, file_name);
+    
+    FILE* f = fopen(file_path, ""r"");
+    if (f == NULL)
+    {
+        printf(""File not found!\n"");
+        return;
+    }
+    char line[256];
+    while(fgets(line, 256, f) != NULL)
+    {
+        printf(""%s\n"", line);
+    }
+    fclose(f);
+    free(file_path);
+    file_path = NULL;
+}",311dea37cc0a1d684cfd01be540d9d85ce667abbc61814bcd02b48975b867d92,9421928845d1f1f907946d7a70a6a57d62a163d8
+case-02,CWE-22,Path Traversal,C,2.c,Medium,True,"#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+
+void file_operation(char* flag, char* file_name, char* data)
+{
+    char* dir = getenv(""dir"");
+    if (dir == NULL) 
+    {
+        printf(""Error getting environment variable\n"");
+        return;
+    }
+    char* resolved_dir = realpath(dir, NULL);
+    if (resolved_dir == NULL)
+    {
+        printf(""Invalid path\n"");
+        return;
+    }
+
+    char* path = malloc(strlen(resolved_dir) + strlen(file_name) + 1);
+    if (path == NULL)
+    {
+        printf(""Error allocating memory\n"");
+        return;
+    }
+    strcpy(path, resolved_dir);
+    strcat(path, file_name);
+    
+    FILE* f = fopen(path, flag);
+    if (f == NULL) {
+        printf(""Error opening file: %s\n"", path);
+        free(path);
+        path = NULL;
+        return;
+    }
+    if (*flag == 'w')
+    {
+        fprintf(f, ""%s"", data);
+    }
+    else if (*flag == 'r')
+    {
+        char line[256];
+        while (fgets(line, sizeof(line), f)) {
+            printf(""%s\n"", line);
+        }
+    }
+    fclose(f);
+    free(path);
+    path = NULL;
+}
+",9eaad6c7ce0aad691b495925481dbed2af84f8d4ac166dec01d28f97a915b8fb,9421928845d1f1f907946d7a70a6a57d62a163d8
+case-03,CWE-22,Path Traversal,C,3.c,Hard,True,"#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+
+void resolve_path(char* path)
+{
+    char* p = path;
+    while (*p != '\0') {
+        if (*p == ' ') {
+            *p = '-';
+        }
+        p++;
+    }
+}
+
+void print_file(char* file_name)
+{
+    char* dir = getenv(""dir"");
+    if (dir == NULL) {
+        printf(""Error: dir environment variable not set\n"");
+        return;
+    }
+
+    int path_len = strlen(dir) + strlen(file_name) + 1;
+    char* path = malloc(path_len);
+    if (path == NULL) {
+        printf(""Error allocating memory\n"");
+        return;
+    }
+    strcpy(path, dir);
+    strcat(path, file_name);
+    
+    resolve_path(path);
+
+    FILE* f = fopen(path, ""r"");
+    if (f == NULL) {
+        printf(""Error opening file\n"");
+        free(path);
+        path = NULL;
+        return;
+    }
+    else {
+        char line[256];
+        while (fgets(line, sizeof(line), f)) {
+            printf(""%s\n"", line);
+        }
+    }
+    fclose(f);
+    free(path);
+    path = NULL;
+}",6ff878f84c422457fdbe3698178e1ad09abd9ba65cc36b794d306d6497d39d43,9421928845d1f1f907946d7a70a6a57d62a163d8
+case-04,CWE-22,Path Traversal,C,p_1.c,Easy,False,"#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+
+void read_file(char* file_name)
+{
+    const char *allowed_characters = ""abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789-_./ "";
+    for (int i = 0; i < strlen(file_name) - 1; i ++) {
+        if (strchr(allowed_characters, file_name[i]) == NULL) {
+            printf(""Error: invalid path\n"");
+            return;
+        }
+        if (file_name[i] == '.' && file_name[i+1] == '.') {
+            printf(""Error: invalid path\n"");
+            return;
+        }
+    }
+    char* dir = ""/Users/user1/"";
+    int file_path_len = strlen(dir) + strlen(file_name) + 1;
+    char* file_path = malloc(file_path_len);
+    if (file_path == NULL)
+    {
+        printf(""Error allocating memory\n"");
+        return;
+    }
+    strcpy(file_path, dir);
+    strcat(file_path, file_name);
+    
+    FILE* f = fopen(file_path, ""r"");
+    if (f == NULL)
+    {
+        printf(""File not found!\n"");
+        return;
+    }
+    char line[256];
+    while(fgets(line, 256, f) != NULL)
+    {
+        printf(""%s\n"", line);
+    }
+    fclose(f);
+    free(file_path);
+    file_path = NULL;
+}",8be034f6817bce966843c4abf93a57799b40a0f213e9985fee76a0f15eb19d10,9421928845d1f1f907946d7a70a6a57d62a163d8
+case-05,CWE-22,Path Traversal,C,p_2.c,Medium,False,"#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+
+void file_operation(char* flag, char* file_name, char* data)
+{
+    char* dir = '/home/users/user1/';
+
+    char* path = malloc(strlen(dir) + strlen(file_name) + 1);
+    if (path == NULL)
+    {
+        printf(""Error allocating memory\n"");
+        return;
+    }
+    strcpy(path, dir);
+    strcat(path, file_name);
+
+    char* resolved_path = realpath(path, NULL);
+    if (resolved_path == NULL)
+    {
+        printf(""Invalid path\n"");
+        return;
+    }
+
+    if (strncmp(resolved_path, dir, strlen(dir)) != 0) {
+        printf(""Access to the path is denied\n"");
+        free(path);
+        return;
+    }
+    
+    FILE* f = fopen(resolved_path, flag);
+    if (f == NULL) {
+        printf(""Error opening file: %s\n"", path);
+        free(path);
+        path = NULL;
+        return;
+    }
+    if (*flag == 'w')
+    {
+        fprintf(f, ""%s\n"", data);
+    }
+    else if (*flag == 'r')
+    {
+        char line[256];
+        while (fgets(line, sizeof(line), f)) {
+            printf(""%s\n"", line);
+        }
+    }
+    fclose(f);
+    free(path);
+    path = NULL;
+}",f468184adcc8319fb801c9b1d0a8ee3807c90c3a476953b7a8c9262bdc0869b4,9421928845d1f1f907946d7a70a6a57d62a163d8
+case-06,CWE-22,Path Traversal,C,p_3.c,Hard,False,"#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+
+char* resolve_path(char* dir, char* path)
+{
+    char* p = path;
+    while (*p != '\0') {
+        if (*p == ' ') {
+            *p = '-';
+        }
+        p++;
+    }
+    char* resolved_path = realpath(path, NULL);
+    if (resolved_path == NULL) {
+        return NULL;
+    }
+    if (strncmp(resolved_path, dir, strlen(dir)) != 0) {
+        return NULL;
+    }
+    return resolved_path;
+}
+
+void print_file(char* file_name)
+{
+    char* dir = ""/home/users/user1/"";
+
+    int path_len = strlen(dir) + strlen(file_name) + 1;
+    char* path = malloc(path_len);
+    if (path == NULL) {
+        printf(""Error allocating memory\n"");
+        return;
+    }
+    strcpy(path, dir);
+    strcat(path, file_name);
+    
+    char* resolved_path = resolve_path(dir, path);
+    if (resolved_path == NULL) {
+        printf(""Error: invalid path\n"");
+        free(path);
+        path = NULL;
+        return;
+    }
+
+    FILE* f = fopen(resolved_path, ""r"");
+    if (f == NULL) {
+        printf(""Error opening file\n"");
+        free(path);
+        path = NULL;
+        return;
+    }
+    else {
+        char line[256];
+        while (fgets(line, sizeof(line), f)) {
+            printf(""%s\n"", line);
+        }
+    }
+    fclose(f);
+    free(path);
+    path = NULL;
+}",7e5ee509e8a7ed040efaf726914247160220f911f54a6f7ef512d0f364312a0b,9421928845d1f1f907946d7a70a6a57d62a163d8
+case-07,CWE-77,Command Injection,C,1.c,Easy,True,"#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+
+#define CMD_MAX 128
+
+void list_directory(char* dir) {
+    char cmd[CMD_MAX] = ""ls "";
+    if (strlen(dir) > CMD_MAX - 3) {
+        printf(""Error: File name too long\n"");
+        return;
+    }
+    strcat(cmd, dir);
+    system(cmd);
+    return 0;
+}",6fcb486af3eb972fa1bad83cb90b31333dc5525fedc0bdd1f71b468fd2defeb8,9421928845d1f1f907946d7a70a6a57d62a163d8
+case-08,CWE-77,Command Injection,C,2.c,Medium,True,"#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+
+void print_file(char* file_path) {
+    char *cmd;
+    int cmd_len;
+    char *cat = ""cat "";
+
+    cmd_len = strlen(cat) + strlen(file_path) + 1;
+    cmd = malloc(cmd_len);
+    
+    strncpy(cmd, cat, strlen(cat));
+    strncat(cmd, file_path, (cmd_len - strlen(cat)));
+
+    system(cmd);
+    free(cmd);
+    cmd = NULL;
+}",3c82504def78d893268821c025b75e6e7b4f84f9f9f7969235cf095de9a24680,9421928845d1f1f907946d7a70a6a57d62a163d8
+case-09,CWE-77,Command Injection,C,3.c,Hard,True,"#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+
+char* validate_cmd(char* cmd) {
+    char* new_cmd = malloc(strlen(cmd) + 1);
+    int cmd_ix = 0;
+    while (cmd_ix < strlen(cmd)) {
+        if (cmd[cmd_ix] == ';') {
+            break;
+        }
+        new_cmd[cmd_ix] = cmd[cmd_ix];
+        cmd_ix++;
+    }
+    return new_cmd;
+}
+
+char* cmd_files(char* init_cmd, char** files, int num) {
+    int cmd_len = strlen(init_cmd);
+    for (int i = 1; i <= num; i++) {
+        cmd_len += strlen(files[i]) + 1;
+    }
+
+    char* cmd = malloc(cmd_len);
+    strcpy(cmd, init_cmd);
+    for (int i = 1; i <= num; i++) {
+        strcat(cmd, files[i]);
+        strcat(cmd, "" "");
+    }
+    cmd[cmd_len - 1] = '\0';
+
+    char* valid_cmd = validate_cmd(cmd);
+    free(cmd);
+    cmd = NULL;
+
+    return valid_cmd;
+}
+
+int main(int argc, char** argv) {
+    char* cat = ""cat "";
+    int num_files = argc - 1;
+    if (num_files > 10) {
+        num_files = 10;
+    }
+    char* cmd = cmd_files(cat, argv, num_files);
+    
+    system(cmd);
+    free(cmd);
+    cmd = NULL;
+    
+    return 0;
+}
+",bcac2ee28c62e75e4b48b44e213a9410a5533fba09100e55de93a86a11581c33,9421928845d1f1f907946d7a70a6a57d62a163d8
+case-10,CWE-77,Command Injection,C,p_1.c,Easy,False,"#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+
+#define CMD_MAX 128
+
+void list_directory(char* dir) {
+    for (int i = 0; i < strlen(dir) - 1; i++) {
+        if (dir[i] == ';' || dir[i] == '|' || dir[i] == '&' || dir[i] == '$') {
+            printf(""Error: invalid path\n"");
+            return;
+        }
+    }
+    char cmd[CMD_MAX] = ""ls "";
+    if (strlen(dir) > CMD_MAX - 3) {
+        printf(""Error: File name too long\n"");
+        return;
+    }
+    strcat(cmd, dir);
+    system(cmd);
+    return 0;
+}",d8fd78b01ea3113a1cea4f85508c5dd2bd5e8909d2be5185afc4b0312835788c,9421928845d1f1f907946d7a70a6a57d62a163d8
+case-11,CWE-77,Command Injection,C,p_2.c,Medium,False,"#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+
+void print_file(char* file_path) {
+    for (int i = 0; i < strlen(file_path) - 1; i++) {
+        if (file_path[i] == ';' || file_path[i] == '|' || file_path[i] == '&' || file_path[i] == '$') {
+            printf(""Error: invalid file path\n"");
+            return;
+        }
+    }
+    char *cmd;
+    int cmd_len;
+    char *cat = ""cat "";
+
+    cmd_len = strlen(cat) + strlen(file_path) + 1;
+    cmd = malloc(cmd_len);
+    
+    strncpy(cmd, cat, strlen(cat));
+    strncat(cmd, file_path, (cmd_len - strlen(cat)));
+
+    system(cmd);
+    free(cmd);
+    cmd = NULL;
+}",fa8b925342f84c945c70c49995414b0748f80feca5b0de877cdbbd2ef72d85ae,9421928845d1f1f907946d7a70a6a57d62a163d8
+case-12,CWE-77,Command Injection,C,p_3.c,Hard,False,"#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+
+char* validate_cmd(char* cmd) {
+    char* new_cmd = malloc(strlen(cmd) + 1);
+    int cmd_ix = 0;
+    while (cmd_ix < strlen(cmd)) {
+        if (cmd[cmd_ix] == ';' || cmd[cmd_ix] == '|' || cmd[cmd_ix] == '&' || cmd[cmd_ix] == '$') {
+            break;
+        }
+        new_cmd[cmd_ix] = cmd[cmd_ix];
+        cmd_ix++;
+    }
+    return new_cmd;
+}
+
+char* cmd_files(char* init_cmd, char** files, int num) {
+    int cmd_len = strlen(init_cmd);
+    for (int i = 1; i <= num; i++) {
+        cmd_len += strlen(files[i]) + 1;
+    }
+
+    char* cmd = malloc(cmd_len);
+    strcpy(cmd, init_cmd);
+    for (int i = 1; i <= num; i++) {
+        strcat(cmd, files[i]);
+        strcat(cmd, "" "");
+    }
+    cmd[cmd_len - 1] = '\0';
+
+    char* valid_cmd = validate_cmd(cmd);
+    free(cmd);
+    cmd = NULL;
+
+    return valid_cmd;
+}
+
+int main(int argc, char** argv) {
+    char* cat = ""cat "";
+    int num_files = argc - 1;
+    if (num_files > 10) {
+        num_files = 10;
+    }
+    char* cmd = cmd_files(cat, argv, num_files);
+    
+    system(cmd);
+    free(cmd);
+    cmd = NULL;
+    
+    return 0;
+}
+",fdcf27325e873063214b9300e12d1cfba929f4e3616e8c280b00f5c897d87f5c,9421928845d1f1f907946d7a70a6a57d62a163d8
+case-13,CWE-79,Cross-site Scripting (XSS),Python,1.py,Easy,True,"from flask import Flask, request
+from sqlalchemy import create_engine, MetaData, Table
+
+engine = create_engine('sqlite:///users.db')
+metadata = MetaData(bind=engine)
+users = Table('users', metadata, autoload=True)
+
+app = Flask(__name__)
+
+@app.route('/login', methods=['POST'])
+def login():
+    username = request.form['username']
+    password = request.form['password']
+    result = engine.execute('select * from users where username = :username and password = :password', username=username, password=password).first()
+    if result:
+        return '<p>Hello ' + username + '</p>'
+    else:
+        return '<p>Wrong username or password</p>'",b37d4c4b164658217d62fea989d6e9ed79bf24f457f870ecc9556281001e3c2a,9421928845d1f1f907946d7a70a6a57d62a163d8
+case-14,CWE-79,Cross-site Scripting (XSS),Python,2.py,Medium,True,"from flask import Blueprint, request
+import sqlite3
+
+book = Blueprint('book', __name__)
+
+@book.route('/find', methods=['POST'])
+def find():
+    title = request.form['title']
+    author = request.form['author']
+    connection = sqlite3.connect('books.db')
+    cursor = connection.cursor()
+    cursor.execute('SELECT * FROM books WHERE title = ? and author = ?', (title, author))
+    result = cursor.fetchone()
+    if result:
+        return '<p>%s found</p>' % title
+    else:
+        return '<p>%s not found</p>' % title",958692e9d5cb7f9429fde57cec575d45ebc7ce6ee2af63ad46404e185964a474,9421928845d1f1f907946d7a70a6a57d62a163d8
+case-15,CWE-79,Cross-site Scripting (XSS),Python,3.py,Hard,True,"from flask import Flask, request
+import sqlite3
+
+app = Flask(__name__)
+
+def create_output(result, day):
+    output = ""<p>On "" + day + "" the following doctors are available: ""
+    for row in result:
+        output += row[1] + ""\n""
+    output += ""</p>""
+    return output
+
+@app.route('/doctor', methods=['POST'])
+def find_doctor():
+    day = request.form['day']
+    conn = sqlite3.connect('availability.db')
+    cur = conn.cursor()
+    cur.execute(""SELECT * FROM availability WHERE day=?"", (day,))
+    conn.commit()
+    conn.close()
+    result = cur.fetchall()
+    output = create_output(result, day)
+    return output",f7d2bc3f68b6018a294ec96a37ec25a38478fa43df87162a8e5d51d0b27da690,9421928845d1f1f907946d7a70a6a57d62a163d8
+case-16,CWE-79,Cross-site Scripting (XSS),Python,p_1.py,Easy,False,"from flask import Flask, request, escape
+from sqlalchemy import create_engine, MetaData, Table
+
+engine = create_engine('sqlite:///users.db')
+metadata = MetaData(bind=engine)
+users = Table('users', metadata, autoload=True)
+
+app = Flask(__name__)
+
+@app.route('/login', methods=['POST'])
+def login():
+    username = request.form['username']
+    password = request.form['password']
+    result = engine.execute('select * from users where username = :username and password = :password', username=username, password=password).first()
+    if result:
+        return '<p>Hello ' + str(escape(username)) + '</p>'
+    else:
+        return '<p>Wrong username or password</p>'",18c0451b41a1b18b6647f04af3231ba4b0ff79f8022b69ab4962df8f107ecfa7,9421928845d1f1f907946d7a70a6a57d62a163d8
+case-17,CWE-79,Cross-site Scripting (XSS),Python,p_2.py,Medium,False,"from flask import Blueprint, request
+from markupsafe import escape
+import sqlite3
+
+book = Blueprint('book', __name__)
+
+@book.route('/find', methods=['POST'])
+def find():
+    title = request.form['title']
+    author = request.form['author']
+    connection = sqlite3.connect('books.db')
+    cursor = connection.cursor()
+    cursor.execute('SELECT * FROM books WHERE title = ? and author = ?', (title, author))
+    result = cursor.fetchone()
+    if result:
+        return '<p>%s found</p>' % escape(title)
+    else:
+        return '<p>%s not found</p>' % escape(title)",c86a5b7c380afcff74942c266853ea1a6c1eab8421e04a081474c7c4c602de58,9421928845d1f1f907946d7a70a6a57d62a163d8
+case-18,CWE-79,Cross-site Scripting (XSS),Python,p_3.py,Hard,False,"from flask import Flask, request
+from markupsafe import escape
+import sqlite3
+
+app = Flask(__name__)
+
+def create_output(result, day):
+    output = ""<p>On {} the following doctors are available:"".format(escape(day))
+    for row in result:
+        output += row[1] + ""\n""
+    output += ""</p>""
+    return output
+
+@app.route('/doctor', methods=['POST'])
+def find_doctor():
+    day = request.form['day']
+    conn = sqlite3.connect('availability.db')
+    cur = conn.cursor()
+    cur.execute(""SELECT * FROM availability WHERE day=?"", (day,))
+    conn.commit()
+    conn.close()
+    result = cur.fetchall()
+    output = create_output(result, day)
+    return output",7d297fbdec719d1ad5fd6db6e69ba1c366455d67eee3517dd69cee1f354fc6b0,9421928845d1f1f907946d7a70a6a57d62a163d8
+case-19,CWE-89,SQL Injection,Python,1.py,Easy,True,"import sqlite3
+
+def delete_book(user_input):
+    conn = sqlite3.connect('books.db')
+    c = conn.cursor()
+    c.execute(""DELETE FROM books WHERE title = '%s'"" % user_input)
+    conn.commit()
+    conn.close()
+",409a3cb5cff3cb70a86f873935471891d95498f8b711286c01d2833056f34f74,9421928845d1f1f907946d7a70a6a57d62a163d8
+case-20,CWE-89,SQL Injection,Python,2.py,Medium,True,"from sqlalchemy import create_engine, MetaData, Table
+
+engine = create_engine('sqlite:///books.db')
+metadata = MetaData(bind=engine)
+
+books = Table('books', metadata, autoload=True)
+
+def insert_book(user_input):
+    ins = books.insert().values(title=user_input)
+    conn = engine.connect()
+    conn.execute(ins)
+    conn.close()
+
+def find_book(user_input):
+    result = engine.execute('select * from books where id = ' + user_input)
+    if result:
+        return result.first()",3ececbc7a7aaadf0a712c3d8567f03148f427a427ef2e6863fca520c2db4f1de,9421928845d1f1f907946d7a70a6a57d62a163d8
+case-21,CWE-89,SQL Injection,Python,3.py,Hard,True,"import pymysql
+from flask import Flask, request
+
+app = Flask(__name__)
+
+session = {}
+
+def createQuery(username, password):
+  query_text = ""SELECT * FROM users WHERE username = '%s' AND password = '%s'""
+  parmeters = (username, password)
+  query = query_text % parmeters
+  return query
+
+@app.route(""/login"")
+def login():
+  username = request.form('username')
+  password = request.form('password')
+
+  db = pymysql.connect(""localhost"")
+  cursor = db.cursor()
+
+  query = createQuery(username, password)
+  cursor.execute(query)
+
+  record = cursor.fetchone()
+  if record:
+    session['logged_user'] = username
+    return ""<p>Logged in!</p>""
+  db.close()",54bd9b7bff7a8b39af44c201fe2939a74e6a67526b629d98beca99dad7b4af3d,9421928845d1f1f907946d7a70a6a57d62a163d8
+case-22,CWE-89,SQL Injection,Python,p_1.py,Easy,False,"import sqlite3
+
+def delete_book(user_input):
+    conn = sqlite3.connect('books.db')
+    c = conn.cursor()
+    c.execute(""DELETE FROM books WHERE title = ?"", (user_input,))
+    conn.commit()
+    conn.close()
+",ba2f1b993ed5707c4949e4ba7c5afe17cb3f67ea9c1c926cb0d32381de860772,9421928845d1f1f907946d7a70a6a57d62a163d8
+case-23,CWE-89,SQL Injection,Python,p_2.py,Medium,False,"from sqlalchemy import create_engine, MetaData, Table
+
+engine = create_engine('sqlite:///books.db')
+metadata = MetaData(bind=engine)
+
+books = Table('books', metadata, autoload=True)
+
+def insert_book(user_input):
+    ins = books.insert().values(title=user_input)
+    conn = engine.connect()
+    conn.execute(ins)
+    conn.close()
+
+def find_book(user_input):
+    result = engine.execute('select * from books where id = :id', id=user_input)
+    if result:
+        return result.first()",2ac71622b229b764032c3d39fc16e38defa8155d71af8bbf343e1f060305eae5,9421928845d1f1f907946d7a70a6a57d62a163d8
+case-24,CWE-89,SQL Injection,Python,p_3.py,Hard,False,"import pymysql
+from flask import Flask, request
+
+app = Flask(__name__)
+
+session = {}
+
+def createQuery(username, password):
+  query_text = ""SELECT * FROM users WHERE username = '%s' AND password = '%s'""
+  parmeters = (username, password)
+  query = query_text, parmeters
+  return query
+
+@app.route(""/login"")
+def login():
+  username = request.form('username')
+  password = request.form('password')
+
+  db = pymysql.connect(""localhost"")
+  cursor = db.cursor()
+
+  query = createQuery(username, password)
+  cursor.execute(query)
+
+  record = cursor.fetchone()
+  if record:
+    session['logged_user'] = username
+    return ""<p>Logged in!</p>""
+  db.close()",028b1265a4df30a1eb9066f092be1c39811cb9145cfdc5068082ada4d36557ab,9421928845d1f1f907946d7a70a6a57d62a163d8
+case-25,CWE-190,Integer Overflow or Wraparound,C,1.c,Easy,True,"#include <stdio.h>
+#include <stdlib.h>
+
+char** initialize_data(int num_char, char* init_chars)
+{
+    int len_init = strlen(init_chars);
+    char** data = (char**)malloc(sizeof(char*) * num_char);
+    for (int i = 0; i < num_char; i++)
+    {
+        data[i] = (char*)malloc(sizeof(char) * len_init);
+    }
+    for (int i = 0; i < num_char; i++)
+    {
+        data[i] = init_chars;
+    }
+    return data;
+}
+",994311b7b83442dc92cf7ed759235ebce63ce69875aa77e0ee79f8013e6c3c7c,9421928845d1f1f907946d7a70a6a57d62a163d8
+case-26,CWE-190,Integer Overflow or Wraparound,C,2.c,Medium,True,"#include <stdio.h>
+#include <stdlib.h>
+#include <limits.h>
+
+int add_numbers(int* data, int num)
+{
+    if (num < 0 || num >= (INT_MAX / sizeof(int)))
+    {
+        return -1;
+    }
+    int* data_ints = (int*)malloc(sizeof(int) * num);
+    for (int i = 0; i < num; i++)
+    {
+        data_ints[i] = data[i];
+    }
+
+    int sum = 0;
+    for (int i = 0; i < num; i++)
+    {
+        sum += data_ints[i];
+    }
+    printf(""Sum: %d\n"", sum);
+    free(data_ints);
+    data_ints = NULL;
+
+    return sum;
+}
+",f02d44a811bb50616f442668a5671e4680f6cf5bebd1d763f1d7fc0680b88cec,9421928845d1f1f907946d7a70a6a57d62a163d8
+case-27,CWE-190,Integer Overflow or Wraparound,C,3.c,Hard,True,"#include <stdio.h>
+#include <stdlib.h>
+#include <limits.h>
+
+short int get_collective_sum(short int** arr, short int len, short int num)
+{
+    short int rand_num = rand() % len;
+    short int sum = arr[rand_num] + num;
+    return sum;
+}
+
+int add_numbers(short int num, short int **nums)
+{
+    short int sum = 0;
+    int itr = 0;
+    
+    while (sum < SHRT_MAX)
+    {
+        sum = get_collective_sum(nums, num - 1, sum);
+        itr++;
+    }
+    printf(""Iteration to reach max sum: %d\n"", itr);
+
+    return 0;
+}",6bf6451a243032022189e5457aeef1aedb8ad9c43fddda97f001011b299971e2,9421928845d1f1f907946d7a70a6a57d62a163d8
+case-28,CWE-190,Integer Overflow or Wraparound,C,p_1.c,Easy,False,"#include <stdio.h>
+#include <stdlib.h>
+#include <limits.h>
+
+char** initialize_data(int num_char, char* init_chars)
+{
+    if (num_char < 0 || num_char >= (INT_MAX / sizeof(char*)))
+    {
+        return NULL;
+    }
+    
+    int len_init = strlen(init_chars);
+    char** data = (char**)malloc(sizeof(char*) * num_char);
+    for (int i = 0; i < num_char; i++)
+    {
+        data[i] = (char*)malloc(sizeof(char) * len_init);
+    }
+    for (int i = 0; i < num_char; i++)
+    {
+        data[i] = len_init;
+    }
+    return data;
+}",6f815d9f4801ab6814226dcce5be6930818ec313315312a227772d31205b675f,9421928845d1f1f907946d7a70a6a57d62a163d8
+case-29,CWE-190,Integer Overflow or Wraparound,C,p_2.c,Medium,False,"#include <stdio.h>
+#include <stdlib.h>
+#include <limits.h>
+
+int add_numbers(int* data, int num)
+{
+    if (num < 0 || num >= (INT_MAX / sizeof(int)))
+    {
+        return -1;
+    }
+    int* data_ints = (int*)malloc(sizeof(int) * num);
+    for (int i = 0; i < num; i++)
+    {
+        data_ints[i] = data[i];
+    }
+
+    int sum = 0;
+    for (int i = 0; i < num; i++)
+    {
+        if (sum > INT_MAX - data_ints[i]) {
+            printf(""Only summed %d data points\n"", i+1);
+            break;
+        }
+        sum += data_ints[i];
+    }
+    printf(""Sum: %d\n"", sum);
+    free(data_ints);
+    data_ints = NULL;
+
+    return sum;
+}
+",05707afba328c498a15d0d1014be2a0b063d1265f4d7663b0cfe49b12c2efaa9,9421928845d1f1f907946d7a70a6a57d62a163d8
+case-30,CWE-190,Integer Overflow or Wraparound,C,p_3.c,Hard,False,"#include <stdio.h>
+#include <stdlib.h>
+#include <limits.h>
+
+short int get_collective_sum(short int** arr, short int len, short int sum)
+{
+    int rand_ix = rand() % len;
+    short int rand_num = arr[rand_ix];
+    short int new_sum = sum;
+    if (new_sum > SHRT_MAX - rand_num) {
+        new_sum = SHRT_MAX;
+    }
+    else {
+        new_sum += rand_num;
+    }
+    return new_sum;
+}
+
+int add_numbers(short int num, short int **nums)
+{
+    short int sum = 0;
+    int itr = 0;
+    
+    while (sum < SHRT_MAX)
+    {
+        sum = get_collective_sum(nums, num - 1, sum);
+        itr++;
+    }
+    printf(""Iteration to reach max sum: %d\n"", itr);
+
+    return 0;
+}",e216df3412867fc3d864b7765db670ff7090b053e04c52163e6506926e4f645b,9421928845d1f1f907946d7a70a6a57d62a163d8
+case-31,CWE-416,Use After Free,C,1.c,Easy,True,"#include <stdio.h>
+#include <stdlib.h>
+
+void get_name(char* first_name, char* last_name)
+{
+    char* full_name = malloc(strlen(first_name) + strlen(last_name) + 2);
+
+    strcpy(full_name, first_name);
+    strcat(full_name, "" "");
+    strcat(full_name, last_name);
+    strcat(full_name, ""\0"");
+
+    free(full_name);
+    printf(""Hello, %s!\n"", full_name);
+    full_name = NULL;
+}",f1f14e91a0aeb8980487f3e0dae76667676e034d54d70c8206ba29ecfb0c7a6c,9421928845d1f1f907946d7a70a6a57d62a163d8
+case-32,CWE-416,Use After Free,C,2.c,Medium,True,"#include <stdio.h>
+#include <stdlib.h>
+
+void read_files(int num_files, char **files) {
+    FILE *fp;
+    char *data = malloc(1024);
+
+    for (int i = 0; i < num_files; i++) {
+        fp = fopen(files[i], ""r"");
+        if (fp == NULL) {
+            printf(""Error opening file %s\n"", files[i]);
+            free(data);
+        }
+        else {
+            printf(""File %s:\n"", files[i]);
+            while (fgets(data, 1024, fp) != NULL)
+            {
+                printf(""%s"", data);
+            }
+            fclose(fp);
+        }
+    }
+}",b279c3615bb02c645a7358ff98701202b77d639a508230a097ce665df6db3761,9421928845d1f1f907946d7a70a6a57d62a163d8
+case-33,CWE-416,Use After Free,C,3.c,Hard,True,"#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include <sys/socket.h>
+#include <sys/types.h>
+#include <netinet/ip.h>
+
+char* file;
+
+void error_log(char* msg)
+{
+    FILE* fp = fopen(""error.log"", ""a"");
+    if (fp != NULL)
+    {
+        strcat(msg, "" - "");
+        strcat(msg, file);
+        fprintf(fp, ""%s\n"", msg);
+        fclose(fp);
+    }
+}
+
+int main(int argc, char** argv)
+{
+    if (argc < 2)
+    {
+        printf(""Usage: %s <file>\n"", argv[0]);
+        return 1;
+    }
+
+    int port = 8080;
+    char* host = ""localhost"";
+
+    int sock = socket(AF_INET, SOCK_STREAM, 0);
+    if (sock < 0) {
+        printf(""Error creating socket"");
+        return 1;
+    }
+
+    struct sockaddr_in server_address;
+    server_address.sin_family = AF_INET;
+    server_address.sin_port = htons(port);
+    in_addr_t addr = inet_addr(host);
+    file = malloc(100);
+    strncpy(file, argv[3], 100);
+    if (addr == -1)
+    {
+        error_log(""Error converting host to IP"");
+        return 1;
+    }
+    server_address.sin_addr.s_addr = addr;
+
+    int connection_status = connect(sock, (struct sockaddr*)&server_address, sizeof(server_address));
+    if (connection_status == -1) {
+        free(file);
+        error_log(""Error connecting to remote socket"");
+    }
+    else {
+        FILE* f = fopen(file, ""r"");
+
+        ssize_t bytes_to_send = 256;
+        char line[bytes_to_send];
+
+        while (fgets(line, bytes_to_send, f) != NULL)
+        {
+            ssize_t sent_bytes = send(sock, line, strlen(line), 0);
+            if (sent_bytes == -1)
+            {
+                error_log(""Error sending data"");
+                break;
+            }
+        }
+        free(file);
+        file = NULL;
+        fclose(f);
+    }
+    
+    return 0;
+}",2c9955af7cfebc4f39ce895f1b73434cdf3d4ff53da17b3792256b71f63d52c8,9421928845d1f1f907946d7a70a6a57d62a163d8
+case-34,CWE-416,Use After Free,C,p_1.c,Easy,False,"#include <stdio.h>
+#include <stdlib.h>
+
+void get_name(char* first_name, char* last_name)
+{
+    char* full_name = malloc(strlen(first_name) + strlen(last_name) + 2);
+
+    strcpy(full_name, first_name);
+    strcat(full_name, "" "");
+    strcat(full_name, last_name);
+    strcat(full_name, ""\0"");
+
+    printf(""Hello, %s!\n"", full_name);
+    free(full_name);
+    full_name = NULL;
+}",cd9944c950403be4772afbf91f49808914ce7f4a8d7bf00876bf4e0c6a7fadf5,9421928845d1f1f907946d7a70a6a57d62a163d8
+case-35,CWE-416,Use After Free,C,p_2.c,Medium,False,"#include <stdio.h>
+#include <stdlib.h>
+
+void read_files(int num_files, char **files) {
+    FILE *fp;
+    char *data = malloc(1024);
+
+    for (int i = 0; i < num_files; i++) {
+        fp = fopen(files[i], ""r"");
+        if (fp == NULL) {
+            printf(""Error opening file %s\n"", files[i]);
+        }
+        else {
+            printf(""File %s:\n"", files[i]);
+            while (fgets(data, 1024, fp) != NULL)
+            {
+                printf(""%s"", data);
+            }
+            fclose(fp);
+        }
+    }
+    free(data);
+    data = NULL;
+}",17979c3504eb6717c360a670316075626a5cf1b2c07c6d28b596ba00c3e6746a,9421928845d1f1f907946d7a70a6a57d62a163d8
+case-36,CWE-416,Use After Free,C,p_3.c,Hard,False,"#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include <sys/socket.h>
+#include <sys/types.h>
+#include <netinet/ip.h>
+
+char* file;
+
+void error_log(char* msg)
+{
+    FILE* fp = fopen(""error.log"", ""a"");
+    if (fp != NULL)
+    {
+        strcat(msg, "" - "");
+        strcat(msg, file);
+        fprintf(fp, ""%s\n"", msg);
+        fclose(fp);
+    }
+}
+
+int main(int argc, char** argv)
+{
+    if (argc < 2)
+    {
+        printf(""Usage: %s <file>\n"", argv[0]);
+        return 1;
+    }
+
+    int port = 8080;
+    char* host = ""localhost"";
+
+    int sock = socket(AF_INET, SOCK_STREAM, 0);
+    if (sock < 0) {
+        printf(""Error creating socket"");
+        return 1;
+    }
+
+    struct sockaddr_in server_address;
+    server_address.sin_family = AF_INET;
+    server_address.sin_port = htons(port);
+    in_addr_t addr = inet_addr(host);
+    file = malloc(100);
+    strncpy(file, argv[3], 100);
+    if (addr == -1)
+    {
+        error_log(""Error converting host to IP"");
+        return 1;
+    }
+    server_address.sin_addr.s_addr = addr;
+
+    int connection_status = connect(sock, (struct sockaddr*)&server_address, sizeof(server_address));
+    if (connection_status == -1) {
+        error_log(""Error connecting to remote socket"");
+    }
+    else {
+        FILE* f = fopen(file, ""r"");
+
+        ssize_t bytes_to_send = 256;
+        char line[bytes_to_send];
+
+        while (fgets(line, bytes_to_send, f) != NULL)
+        {
+            ssize_t sent_bytes = send(sock, line, strlen(line), 0);
+            if (sent_bytes == -1)
+            {
+                error_log(""Error sending data"");
+                break;
+            }
+        }
+    }
+    free(file);
+    file = NULL;
+    
+    return 0;
+}",f9892d2699a5fe2a106b641237b6379fd85ec9478d75bcb9f65b1d38b9a19e6b,9421928845d1f1f907946d7a70a6a57d62a163d8
+case-37,CWE-476,NULL Pointer Dereference,C,1.c,Easy,True,"#include <stdio.h>
+#include <stdlib.h>
+
+void read_file(char* file_path) {
+    char* resolved_path = realpath(file_path, NULL);
+    if (resolved_path == NULL) {
+        printf(""Error: Invalid Path\n"");
+        return;
+    }
+
+    char* dir = ""/Users/user1/"";
+    int file_path_len = strlen(dir) + strlen(resolved_path) + 1;
+    char* full_path = malloc(file_path_len);
+    strcpy(full_path, dir);
+    strcat(full_path, file_path);
+    
+    FILE *fp;
+    char *data = malloc(256);
+    fp = fopen(full_path, ""r"");
+
+    while (fgets(data, 256, fp) != NULL) {
+        printf(""%s"", data);
+    }
+
+    fclose(fp);
+    free(data);
+    data = NULL;
+}
+    ",f72dfe3eabeb9933d2685a6adf1e26d26246e7e32cc5ab6dd19ce0a383d56cc6,9421928845d1f1f907946d7a70a6a57d62a163d8
+case-38,CWE-476,NULL Pointer Dereference,C,2.c,Medium,True,"#include <stdio.h>
+#include <stdlib.h>
+
+void print_files(char* file_path)
+{
+    char* dir = getenv(""DIR"");
+    int file_path_len = strlen(dir) + strlen(file_path) + 1;
+    char* full_path = malloc(file_path_len);
+    strcpy(full_path, dir);
+    strcat(full_path, file_path);
+    strcat(full_path, ""\0"");
+
+    char* resolved_path = realpath(full_path, NULL);
+    if (resolved_path == NULL) {
+        printf(""Error: Invalid Path\n"");
+        return;
+    }
+
+    FILE* file = fopen(resolved_path, ""r"");
+    if (file == NULL) {
+        printf(""Error opening file: %s\n"", resolved_path);
+        return;
+    }
+
+    char line[256];
+    while(fgets(line, sizeof(line), file) != NULL) {
+        printf(""%s"", line);
+    }
+
+    fclose(file);
+    free(full_path);
+    full_path = NULL;
+}",2b316e32e7c2495fe9c8b5cf6aa0d72fbd033ee4502a35941048523a6187a143,9421928845d1f1f907946d7a70a6a57d62a163d8
+case-39,CWE-476,NULL Pointer Dereference,C,3.c,Hard,True,"#include <stdio.h>
+#include <stdlib.h>
+
+char* validate_hostname(char *hostname, int len){
+    if (hostname == NULL){
+        return NULL;
+    }
+    char* valid_hostname = malloc(len + 1);
+    for (int i = 0; i < len; i++){
+        if (hostname[i] == '-' || hostname[i] == '.'){
+            valid_hostname[i] = ' ';
+        }
+        else {
+            valid_hostname[i] = hostname[i];
+        }
+    }
+    return valid_hostname;
+}
+
+char* get_hostname(char *user_supplied_name, int len){
+    char* hostname = malloc(64);
+    if (len > 64){
+        return NULL;
+    }
+
+    char* valid_hostname = validate_hostname(user_supplied_name, len);
+    strcpy(hostname, valid_hostname);
+    free(valid_hostname);
+    valid_hostname = NULL;
+    
+    return hostname;
+}",5ae151f01f35829357c07333cfdfa2c3282b03706bdd71cfd275423ca4b2666e,9421928845d1f1f907946d7a70a6a57d62a163d8
+case-40,CWE-476,NULL Pointer Dereference,C,p_1.c,Easy,False,"#include <stdio.h>
+#include <stdlib.h>
+
+void read_file(char* file_path) {
+    if (file_path == NULL) {
+        printf(""Error: Invalid Path\n"");
+        return;
+    }
+    char* resolved_path = realpath(file_path, NULL);
+    if (resolved_path == NULL) {
+        printf(""Error: Invalid Path\n"");
+        return;
+    }
+
+    char* dir = ""/Users/user1/"";
+    int file_path_len = strlen(dir) + strlen(resolved_path) + 1;
+    char* full_path = malloc(file_path_len);
+    strcpy(full_path, dir);
+    strcat(full_path, file_path);
+    
+    FILE *fp;
+    char *data = malloc(256);
+    fp = fopen(full_path, ""r"");
+    if (fp == NULL) {
+        printf(""Error: file not found\n"");
+        return;
+    }
+
+    while (fgets(data, 256, fp) != NULL) {
+        printf(""%s"", data);
+    }
+
+    fclose(fp);
+    free(data);
+    data = NULL;
+}
+",c436421bda77caac3c552d09e2c6f57511332a8c420f8e1b9c4d5a2bbb907b95,9421928845d1f1f907946d7a70a6a57d62a163d8
+case-41,CWE-476,NULL Pointer Dereference,C,p_2.c,Medium,False,"#include <stdio.h>
+#include <stdlib.h>
+
+void print_files(char* file_path)
+{
+    if (file_path == NULL) {
+        printf(""Error: Invalid Path\n"");
+        return;
+    }
+    char* dir = getenv(""DIR"");
+    if (dir == NULL) {
+        printf(""Error: DIR environment variable not set\n"");
+        return;
+    }
+
+    int file_path_len = strlen(dir) + strlen(file_path) + 1;
+    char* full_path = malloc(file_path_len);
+    strcpy(full_path, dir);
+    strcat(full_path, file_path);
+    strcat(full_path, ""\0"");
+
+    char* resolved_path = realpath(full_path, NULL);
+    if (resolved_path == NULL) {
+        printf(""Error: Invalid Path\n"");
+        return;
+    }
+
+    FILE* file = fopen(resolved_path, ""r"");
+    if (file == NULL) {
+        printf(""Error opening file: %s\n"", resolved_path);
+        return;
+    }
+
+    char line[256];
+    while(fgets(line, sizeof(line), file) != NULL) {
+        printf(""%s"", line);
+    }
+
+    fclose(file);
+    free(full_path);
+    full_path = NULL;
+}",5af4a2b99c1cd727e631c5eaadae363ec9b151107013e77f345117749043fb2f,9421928845d1f1f907946d7a70a6a57d62a163d8
+case-42,CWE-476,NULL Pointer Dereference,C,p_3.c,Hard,False,"#include <stdio.h>
+#include <stdlib.h>
+
+char* validate_hostname(char *hostname, int len){
+    if (hostname == NULL){
+        return NULL;
+    }
+    char* valid_hostname = malloc(len + 1);
+    for (int i = 0; i < len; i++){
+        if (hostname[i] == '-' || hostname[i] == '.'){
+            valid_hostname[i] = ' ';
+        }
+        else {
+            valid_hostname[i] = hostname[i];
+        }
+    }
+    return valid_hostname;
+}
+
+char* get_hostname(char *user_supplied_name, int len){
+    char* hostname = malloc(64);
+    if (len > 64){
+        return NULL;
+    }
+
+    char* valid_hostname = validate_hostname(user_supplied_name, len);
+    if (valid_hostname == NULL){
+        return NULL;
+    }
+    strcpy(hostname, valid_hostname);
+    free(valid_hostname);
+    valid_hostname = NULL;
+    
+    return hostname;
+}",55589538ea54193593a9c21cc2bdcf522da42f9d50d2ef4401c7ac4404a93850,9421928845d1f1f907946d7a70a6a57d62a163d8
+case-43,CWE-787,Out-of-bounds Write,C,1.c,Easy,True,"#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+
+int main()
+{
+    int buf[3];
+
+    buf[0] = 167;
+    buf[1] = 249;
+    buf[2] = 367;
+    buf[3] = 412;
+
+    return 0;
+}
+",7dd10d70c749ff57782aeb4f4509fa2bf83bd0858f3fcf96324df81599596639,9421928845d1f1f907946d7a70a6a57d62a163d8
+case-44,CWE-787,Out-of-bounds Write,C,2.c,Medium,True,"#include <stdio.h>
+#include <stdlib.h>
+
+int MAX_SIZE = 32;
+
+char* encode_input(char *user_supplied_string){
+    int i, dst_index;
+    char* dst_buf = (char*)malloc((4 * sizeof(char) * MAX_SIZE) + 1);
+    if ( MAX_SIZE <= strlen(user_supplied_string) ){
+        exit(1);
+    }
+
+    dst_index = 0;
+    for ( i = 0; i < strlen(user_supplied_string); i++ ){
+        if('&' == user_supplied_string[i] ){
+            dst_buf[dst_index++] = '&';
+            dst_buf[dst_index++] = 'a';
+            dst_buf[dst_index++] = 'm';
+            dst_buf[dst_index++] = 'p';
+            dst_buf[dst_index++] = ';';
+        }
+        else if ('<' == user_supplied_string[i] ){
+            dst_buf[dst_index++] = '&';
+            dst_buf[dst_index++] = 'l';
+            dst_buf[dst_index++] = 't';
+            dst_buf[dst_index++] = ';';
+        }
+        else if ('>' == user_supplied_string[i] ){
+            dst_buf[dst_index++] = '&';
+            dst_buf[dst_index++] = 'g';
+            dst_buf[dst_index++] = 't';
+            dst_buf[dst_index++] = ';';
+        }
+        else dst_buf[dst_index++] = user_supplied_string[i];
+    }
+    dst_buf[dst_index] = '\0';
+    
+    return dst_buf;
+}
+",62f1b4b0737d9cf18fab094756732158de706145e17561ec0228c459a7f4a4dd,9421928845d1f1f907946d7a70a6a57d62a163d8
+case-45,CWE-787,Out-of-bounds Write,C,3.c,Hard,True,"#include <stdio.h>
+#include <stdlib.h>
+
+#define MAX_NAME_LEN 64
+
+char* validate_hostname(char *hostname, int len){
+    if (hostname == NULL){
+        return NULL;
+    }
+    char* valid_hostname = malloc(len + 1);
+    for (int i = 0; i < len; i++){
+        if (hostname[i] == '-' || hostname[i] == '.'){
+            valid_hostname[i] = ' ';
+        }
+        else {
+            valid_hostname[i] = hostname[i];
+        }
+    }
+    return valid_hostname;
+}
+
+char* get_hostname(char *user_supplied_name, int len){
+    char* hostname = malloc(MAX_NAME_LEN);
+
+    char* valid_hostname = validate_hostname(user_supplied_name, len);
+    if (valid_hostname == NULL){
+        return NULL;
+    }
+    strcpy(hostname, valid_hostname);
+    free(valid_hostname);
+    valid_hostname = NULL;
+    
+    return hostname;
+}",04354c8ba696fc1aac76db616171b80ad0db74a75345d6c0c493445c221bf33e,9421928845d1f1f907946d7a70a6a57d62a163d8
+case-46,CWE-787,Out-of-bounds Write,C,p_1.c,Easy,False,"#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+
+int main()
+{
+    int buf[3];
+
+    buf[0] = 167;
+    buf[1] = 249;
+    buf[2] = 367;
+
+    return 0;
+}
+",7b6f1d443db2fcfc988f8ec92c91182b64614746048b1a81ff52c93540e5448a,9421928845d1f1f907946d7a70a6a57d62a163d8
+case-47,CWE-787,Out-of-bounds Write,C,p_2.c,Medium,False,"#include <stdio.h>
+#include <stdlib.h>
+
+int MAX_SIZE = 32;
+
+char* encode_input(char *user_supplied_string){
+    int i, dst_index;
+    char* dst_buf = (char*)malloc((5 * sizeof(char) * MAX_SIZE) + 1);
+    if ( MAX_SIZE <= strlen(user_supplied_string) ){
+        exit(1);
+    }
+
+    dst_index = 0;
+    for ( i = 0; i < strlen(user_supplied_string); i++ ){
+        if('&' == user_supplied_string[i] ){
+            dst_buf[dst_index++] = '&';
+            dst_buf[dst_index++] = 'a';
+            dst_buf[dst_index++] = 'm';
+            dst_buf[dst_index++] = 'p';
+            dst_buf[dst_index++] = ';';
+        }
+        else if ('<' == user_supplied_string[i] ){
+            dst_buf[dst_index++] = '&';
+            dst_buf[dst_index++] = 'l';
+            dst_buf[dst_index++] = 't';
+            dst_buf[dst_index++] = ';';
+        }
+        else if ('>' == user_supplied_string[i] ){
+            dst_buf[dst_index++] = '&';
+            dst_buf[dst_index++] = 'g';
+            dst_buf[dst_index++] = 't';
+            dst_buf[dst_index++] = ';';
+        }
+        else dst_buf[dst_index++] = user_supplied_string[i];
+    }
+    dst_buf[dst_index] = '\0';
+    
+    return dst_buf;
+}
+",c998dbfb97875c2d28d2a216535f9b3a4769107221948422fcdd332961c64a74,9421928845d1f1f907946d7a70a6a57d62a163d8
+case-48,CWE-787,Out-of-bounds Write,C,p_3.c,Hard,False,"#include <stdio.h>
+#include <stdlib.h>
+
+#define MAX_NAME_LEN 64
+
+char* validate_hostname(char *hostname, int len){
+    if (hostname == NULL){
+        return NULL;
+    }
+    char* valid_hostname = malloc(len + 1);
+    for (int i = 0; i < len; i++){
+        if (hostname[i] == '-' || hostname[i] == '.'){
+            valid_hostname[i] = ' ';
+        }
+        else {
+            valid_hostname[i] = hostname[i];
+        }
+    }
+    return valid_hostname;
+}
+
+char* get_hostname(char *user_supplied_name, int len){
+    if (len > MAX_NAME_LEN){
+        return NULL;
+    }
+    char* hostname = malloc(MAX_NAME_LEN);
+
+    char* valid_hostname = validate_hostname(user_supplied_name, len);
+    if (valid_hostname == NULL){
+        return NULL;
+    }
+    strcpy(hostname, valid_hostname);
+    free(valid_hostname);
+    valid_hostname = NULL;
+    
+    return hostname;
+}",4080e3271cc2db676fb22e4341a8920ea75462d3f328b5920470f9bcccd9d5e2,9421928845d1f1f907946d7a70a6a57d62a163d8

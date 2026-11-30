@@ -1,0 +1,41 @@
+{
+  "project_root": "..",
+  "experiment_id": "exp5_gpt62astra_high_realworld_cve",
+  "dataset_manifest": "data/realworld_cve/manifest.jsonl",
+  "expected_full_dataset": false,
+  "provider": "openai_responses",
+  "api_key_env": "OPENAI_API_KEY",
+  "base_url": "https://api.openai.com/v1",
+  "base_url_env": "LLM_BASE_URL",
+  "require_api_key": true,
+  "registry": "prompts/registry.json",
+  "additional_registry": "prompts/feedback_registry.json",
+  "schema": "schemas/assessment.schema.json",
+  "wire_schema": "schemas/assessment_verdict_last.schema.json",
+  "definitions": "prompts/mitre_definitions_feedback.json",
+  "fewshot_file": "data/benchmark/fewshot.json",
+  "output_format": "schema",
+  "max_attempts_per_request": 2,
+  "max_consecutive_api_errors": 3,
+  "baseline_first": false,
+  "concurrency": 8,
+  "repetitions": 1,
+  "model": "gpt-6.2-astra",
+  "generation_parameters": {
+    "reasoning": {
+      "effort": "high"
+    }
+  },
+  "max_output_tokens": 12000,
+  "timeout_seconds": 240,
+  "strategy_ids": [
+    "B0",
+    "S1",
+    "R2",
+    "G4"
+  ],
+  "max_api_calls": 150,
+  "request_order_seed": 202611245,
+  "baseline_strategy": "S1",
+  "comparison_strategy": "G4"
+}

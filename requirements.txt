@@ -1,0 +1,5 @@
+# Python 3.10+ (Google Colab default). sta_common and scripts/evaluate_all.py need only the stdlib.
+google-genai==3.3.0          # shared LLM client (sta_common/llm.py, Method2)
+pandas                       # Method2 notebook, Method3 report helpers
+tree-sitter==0.25.2          # Method3 C parsing
+tree-sitter-c==0.24.1

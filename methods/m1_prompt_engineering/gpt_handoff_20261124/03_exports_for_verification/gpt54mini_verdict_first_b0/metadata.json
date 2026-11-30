@@ -1,0 +1,9 @@
+{
+  "mode": "live",
+  "source_run_id": "gpt_feedback_20261120",
+  "protocol_hash": "ca626e39062dc3b680dc81593f65a5b3110e8df484dff0e4945b852b518c6935",
+  "strategy_id": "B0",
+  "count": 144,
+  "gold_labels_included": false,
+  "note": "Preserve generation_record_id and original verdict. Store verification status and revised verdict separately. Code has no display line-number prefix."
+}

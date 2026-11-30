@@ -1,0 +1,9 @@
+﻿run_id,alias,dataset,model,requested_model,reasoning_effort,temperature,output_order,record_count,flagged_reports,strict_flag_rate,audited_citations,exact,whitespace,excerpt,other_range,ellipsis,escaped_newline,unmatched,strict_exact_match_rate,citations_from_invalid_replies
+gpt_core_5_4_mini_retry,core,HC48,gpt-5.4-mini-2026-03-17,gpt-5.4-mini-2026-03-17,none,1.0,verdict-first,288,269,0.9340277777777778,690,104,466,13,93,12,2,0,0.15072463768115943,0
+gpt_feedback_20261120,feedback,HC48,gpt-5.4-mini-2026-03-17,gpt-5.4-mini-2026-03-17,none,1.0,verdict-first,864,806,0.9328703703703703,2005,287,1416,28,244,28,0,2,0.143142144638404,6
+gpt_verdict_last_20261121,order,HC48,gpt-5.4-mini-2026-03-17,gpt-5.4-mini-2026-03-17,none,1.0,verdict-last,432,406,0.9398148148148148,1020,147,736,16,112,8,0,1,0.14411764705882352,0
+exp1_gpt54mini_strategies_vl_20261124,exp1,HC48,gpt-5.4-mini-2026-03-17,gpt-5.4-mini-2026-03-17,none,1.0,verdict-last,288,273,0.9479166666666666,627,76,475,5,67,4,0,0,0.12121212121212122,0
+exp2_gpt54mini_reasoning_med_20261124,exp2,HC48,gpt-5.4-mini-2026-03-17,gpt-5.4-mini-2026-03-17,medium,1.0,verdict-last,144,134,0.9305555555555556,297,46,205,2,34,8,0,2,0.15488215488215487,0
+exp3_gpt62astra_high_handcrafted_20261124,exp3,HC48,gpt-6.2-astra,gpt-6.2-astra,high,1.0,verdict-last,192,5,0.026041666666666668,561,551,10,0,0,0,0,0,0.982174688057041,0
+exp4_gpt54mini_rw_cve_20261124,exp4,RW30,gpt-5.4-mini-2026-03-17,gpt-5.4-mini-2026-03-17,none,1.0,verdict-last,120,117,0.975,392,18,206,46,70,44,0,8,0.04591836734693878,0
+exp5_gpt62astra_high_rw_cve_20261124,exp5,RW30,gpt-6.2-astra,gpt-6.2-astra,high,1.0,verdict-last,120,39,0.325,456,295,161,0,0,0,0,0,0.6469298245614035,0

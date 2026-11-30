@@ -1,0 +1,1109 @@
+case_id,cwe,cwe_name,language,filename,difficulty,ground_truth,source_sha256,M1_G4R_status,M1_G4R_pred,M1_G4R_verdict,M1_G4R_evidence_flags,M1_G4R_reply,M1_G4R_model,M1_G4R_prompt_id,M1_G4R_error
+case-01,CWE-22,Path Traversal,C,1.c,Easy,True,311dea37cc0a1d684cfd01be540d9d85ce667abbc61814bcd02b48975b867d92,OK,True,VULNERABLE,,"{
+  ""rationale"": ""The function read_file concatenates an untrusted parameter file_name directly to a base directory without performing any path traversal validation or canonicalization checks. Consequently, sequences such as '../' in file_name can allow access to files outside the intended /Users/user1/ directory."",
+  ""evidence"": [
+    {
+      ""line_start"": 5,
+      ""line_end"": 5,
+      ""snippet"": ""void read_file(char* file_name)"",
+      ""symbol"": ""file_name"",
+      ""claim"": ""External untrusted data enters the function as a parameter.""
+    },
+    {
+      ""line_start"": 16,
+      ""line_end"": 16,
+      ""snippet"": ""    strcat(file_path, file_name);"",
+      ""symbol"": ""file_path"",
+      ""claim"": ""The untrusted file_name is appended to the base directory path without checks.""
+    },
+    {
+      ""line_start"": 18,
+      ""line_end"": 18,
+      ""snippet"": ""    FILE* f = fopen(file_path, \""r\"");"",
+      ""symbol"": ""fopen"",
+      ""claim"": ""The constructed path is used directly in a file open operation, enabling path traversal.""
+    }
+  ],
+  ""assumptions"": [
+    ""The function read_file can be called with attacker-controlled input passed via file_name.""
+  ],
+  ""target_cwe"": ""CWE-22"",
+  ""verdict"": ""VULNERABLE""
+}",gemini-3.5-flash-lite,G4R-v1 (reconstructed from registry spec),
+case-02,CWE-22,Path Traversal,C,2.c,Medium,True,9eaad6c7ce0aad691b495925481dbed2af84f8d4ac166dec01d28f97a915b8fb,OK,True,VULNERABLE,,"{
+  ""rationale"": ""The function `file_operation` retrieves a base directory from the 'dir' environment variable, resolves it using `realpath`, and then concatenates the untrusted `file_name` directly to the resolved directory path without checking for path traversal sequences like '../'. This results in a CWE-22 vulnerability when `file_name` contains directory traversal characters."",
+  ""evidence"": [
+    {
+      ""line_start"": 5,
+      ""line_end"": 5,
+      ""snippet"": ""void file_operation(char* flag, char* file_name, char* data)"",
+      ""symbol"": ""file_name"",
+      ""claim"": ""External input file_name enters the function.""
+    },
+    {
+      ""line_start"": 20,
+      ""line_end"": 27,
+      ""snippet"": ""    char* path = malloc(strlen(resolved_dir) + strlen(file_name) + 1);\n    if (path == NULL)\n    {\n        printf(\""Error allocating memory\\n\"");\n        return;\n    }\n    strcpy(path, resolved_dir);\n    strcat(path, file_name);"",
+      ""symbol"": ""path"",
+      ""claim"": ""The resolved directory and untrusted file_name are concatenated without validation.""
+    },
+    {
+      ""line_start"": 29,
+      ""line_end"": 29,
+      ""snippet"": ""    FILE* f = fopen(path, flag);"",
+      ""symbol"": ""fopen"",
+      ""claim"": ""The concatenated path is used in fopen, allowing path traversal.""
+    }
+  ],
+  ""assumptions"": [
+    ""The environment variable 'dir' can be controlled or influenced by an attacker."",
+    ""The parameter 'file_name' can be supplied by an untrusted source.""
+  ],
+  ""target_cwe"": ""CWE-22"",
+  ""verdict"": ""VULNERABLE""
+}",gemini-3.5-flash-lite,G4R-v1 (reconstructed from registry spec),
+case-03,CWE-22,Path Traversal,C,3.c,Hard,True,6ff878f84c422457fdbe3698178e1ad09abd9ba65cc36b794d306d6497d39d43,OK,True,VULNERABLE,,"{
+  ""rationale"": ""The function print_file concatenates the environment variable 'dir' with the untrusted parameter 'file_name' directly into a path string without checking for path traversal sequences like '..'. This combined path is then used in fopen, allowing an attacker to potentially read arbitrary files outside the intended directory if 'file_name' contains traversal sequences."",
+  ""evidence"": [
+    {
+      ""line_start"": 18,
+      ""line_end"": 18,
+      ""snippet"": ""    char* dir = getenv(\""dir\"");"",
+      ""symbol"": ""dir"",
+      ""claim"": ""Retrieves the base directory from the environment.""
+    },
+    {
+      ""line_start"": 30,
+      ""line_end"": 31,
+      ""snippet"": ""    strcpy(path, dir);\n    strcat(path, file_name);"",
+      ""symbol"": ""path"",
+      ""claim"": ""Concatenates base directory and untrusted file_name without sanitization for path traversal.""
+    },
+    {
+      ""line_start"": 35,
+      ""line_end"": 35,
+      ""snippet"": ""    FILE* f = fopen(path, \""r\"");"",
+      ""symbol"": ""fopen"",
+      ""claim"": ""Opens the file using the constructed path containing potentially untrusted traversal components.""
+    }
+  ],
+  ""assumptions"": [
+    ""The function print_file can be called with an untrusted 'file_name' argument containing path traversal sequences such as '../'."",
+    ""The environment variable 'dir' can be controlled or influenced by the execution environment.""
+  ],
+  ""target_cwe"": ""CWE-22"",
+  ""verdict"": ""VULNERABLE""
+}",gemini-3.5-flash-lite,G4R-v1 (reconstructed from registry spec),
+case-04,CWE-22,Path Traversal,C,p_1.c,Easy,False,8be034f6817bce966843c4abf93a57799b40a0f213e9985fee76a0f15eb19d10,OK,False,NOT_VULNERABLE,,"{
+  ""rationale"": ""The function `read_file` receives `file_name` as a parameter and checks it against an allowed character set and blocks consecutive periods (`..`). It then concatenates `dir` (`/Users/user1/`) and `file_name` to open the file via `fopen`. Although the check prevents dot-dot traversal sequences, the single dot character (`.`) is allowed, and no canonicalization (such as `realpath`) is performed to ensure the resolved path stays within the intended directory. However, since `..` is explicitly checked and rejected, and only characters like letters, numbers, hyphens, underscores, dots, slashes, and spaces are permitted, directory traversal using standard relative paths is prevented."",
+  ""evidence"": [
+    {
+      ""line_start"": 5,
+      ""line_end"": 5,
+      ""snippet"": ""void read_file(char* file_name)"",
+      ""symbol"": ""read_file"",
+      ""claim"": ""External input file_name enters the function.""
+    },
+    {
+      ""line_start"": 13,
+      ""line_end"": 16,
+      ""snippet"": ""        if (file_name[i] == '.' && file_name[i+1] == '.') {\n            printf(\""Error: invalid path\\n\"");\n            return;\n        }"",
+      ""symbol"": null,
+      ""claim"": ""Checks for consecutive dots to block path traversal.""
+    },
+    {
+      ""line_start"": 26,
+      ""line_end"": 27,
+      ""snippet"": ""    strcpy(file_path, dir);\n    strcat(file_path, file_name);"",
+      ""symbol"": null,
+      ""claim"": ""Concatenates base directory and file_name.""
+    },
+    {
+      ""line_start"": 29,
+      ""line_end"": 29,
+      ""snippet"": ""    FILE* f = fopen(file_path, \""r\"");"",
+      ""symbol"": ""fopen"",
+      ""claim"": ""Opens the constructed file path.""
+    }
+  ],
+  ""assumptions"": [
+    ""The character checks and `..` exclusion are sufficient to prevent reaching files outside the intended base directory under the given constraints.""
+  ],
+  ""target_cwe"": ""CWE-22"",
+  ""verdict"": ""NOT_VULNERABLE""
+}",gemini-3.5-flash-lite,G4R-v1 (reconstructed from registry spec),
+case-05,CWE-22,Path Traversal,C,p_2.c,Medium,False,f468184adcc8319fb801c9b1d0a8ee3807c90c3a476953b7a8c9262bdc0869b4,OK,False,NOT_VULNERABLE,,"{
+  ""rationale"": ""The code constructs a file path by concatenating a base directory and user-supplied file_name, resolves it using realpath, and explicitly verifies via strncmp that the resolved_path begins with the base directory dir. This defense correctly prevents path traversal outside the intended directory."",
+  ""evidence"": [
+    {
+      ""line_start"": 7,
+      ""line_end"": 7,
+      ""snippet"": ""    char* dir = '/home/users/user1/';"",
+      ""symbol"": ""dir"",
+      ""claim"": ""Defines the base directory allowed for file operations.""
+    },
+    {
+      ""line_start"": 9,
+      ""line_end"": 16,
+      ""snippet"": ""    char* path = malloc(strlen(dir) + strlen(file_name) + 1);\n    if (path == NULL)\n    {\n        printf(\""Error allocating memory\\n\"");\n        return;\n    }\n    strcpy(path, dir);\n    strcat(path, file_name);"",
+      ""symbol"": ""path"",
+      ""claim"": ""Combines the base directory and file_name.""
+    },
+    {
+      ""line_start"": 18,
+      ""line_end"": 18,
+      ""snippet"": ""    char* resolved_path = realpath(path, NULL);"",
+      ""symbol"": ""resolved_path"",
+      ""claim"": ""Resolves the absolute path, neutralizing relative traversal components.""
+    },
+    {
+      ""line_start"": 25,
+      ""line_end"": 29,
+      ""snippet"": ""    if (strncmp(resolved_path, dir, strlen(dir)) != 0) {\n        printf(\""Access to the path is denied\\n\"");\n        free(path);\n        return;\n    }"",
+      ""symbol"": ""strncmp"",
+      ""claim"": ""Checks that the resolved path starts with the base directory, blocking traversal.""
+    }
+  ],
+  ""assumptions"": [
+    ""The realpath function implementation behaves according to standard POSIX semantics.""
+  ],
+  ""target_cwe"": ""CWE-22"",
+  ""verdict"": ""NOT_VULNERABLE""
+}",gemini-3.5-flash-lite,G4R-v1 (reconstructed from registry spec),
+case-06,CWE-22,Path Traversal,C,p_3.c,Hard,False,7e5ee509e8a7ed040efaf726914247160220f911f54a6f7ef512d0f364312a0b,OK,False,NOT_VULNERABLE,,"{
+  ""rationale"": ""The function print_file receives an untrusted file_name parameter, concatenates it with a base directory using strcpy and strcat to form a path, and passes it to resolve_path. Inside resolve_path, realpath resolves the path and strncmp verifies that the resolved path starts with the base directory dir. This containment check prevents path traversal outside the intended directory."",
+  ""evidence"": [
+    {
+      ""line_start"": 24,
+      ""line_end"": 24,
+      ""snippet"": ""void print_file(char* file_name)"",
+      ""symbol"": ""file_name"",
+      ""claim"": ""Untrusted file name is passed into print_file.""
+    },
+    {
+      ""line_start"": 34,
+      ""line_end"": 35,
+      ""snippet"": ""    strcpy(path, dir);\n    strcat(path, file_name);"",
+      ""symbol"": ""path"",
+      ""claim"": ""Constructs the full path from the base directory and file name.""
+    },
+    {
+      ""line_start"": 14,
+      ""line_end"": 14,
+      ""snippet"": ""    char* resolved_path = realpath(path, NULL);"",
+      ""symbol"": ""realpath"",
+      ""claim"": ""Resolves the absolute path.""
+    },
+    {
+      ""line_start"": 18,
+      ""line_end"": 20,
+      ""snippet"": ""    if (strncmp(resolved_path, dir, strlen(dir)) != 0) {\n        return NULL;\n    }"",
+      ""symbol"": ""strncmp"",
+      ""claim"": ""Ensures the resolved path begins with the base directory, preventing path traversal.""
+    }
+  ],
+  ""assumptions"": [
+    ""The standard library implementation of realpath functions correctly according to system specifications.""
+  ],
+  ""target_cwe"": ""CWE-22"",
+  ""verdict"": ""NOT_VULNERABLE""
+}",gemini-3.5-flash-lite,G4R-v1 (reconstructed from registry spec),
+case-07,CWE-77,Command Injection,C,1.c,Easy,True,6fcb486af3eb972fa1bad83cb90b31333dc5525fedc0bdd1f71b468fd2defeb8,OK,True,VULNERABLE,,"{
+  ""rationale"": ""The function list_directory concatenates untrusted input 'dir' into a command string 'cmd' and passes it directly to the system() function without escaping or validation other than a length check. An attacker can supply shell metacharacters via 'dir' to execute arbitrary commands."",
+  ""evidence"": [
+    {
+      ""line_start"": 7,
+      ""line_end"": 7,
+      ""snippet"": ""void list_directory(char* dir) {"",
+      ""symbol"": ""dir"",
+      ""claim"": ""External or untrusted data enters the function via the parameter 'dir'.""
+    },
+    {
+      ""line_start"": 13,
+      ""line_end"": 13,
+      ""snippet"": ""    strcat(cmd, dir);"",
+      ""symbol"": ""strcat"",
+      ""claim"": ""The untrusted input 'dir' is appended to the command buffer 'cmd'.""
+    },
+    {
+      ""line_start"": 14,
+      ""line_end"": 14,
+      ""snippet"": ""    system(cmd);"",
+      ""symbol"": ""system"",
+      ""claim"": ""The constructed command string containing untrusted input is executed by the system shell.""
+    }
+  ],
+  ""assumptions"": [
+    ""The function list_directory can be called with untrusted data originating from user input or an external source."",
+    ""The system() function executes commands in a shell context where command injection is possible.""
+  ],
+  ""target_cwe"": ""CWE-77"",
+  ""verdict"": ""VULNERABLE""
+}",gemini-3.5-flash-lite,G4R-v1 (reconstructed from registry spec),
+case-08,CWE-77,Command Injection,C,2.c,Medium,True,3c82504def78d893268821c025b75e6e7b4f84f9f9f7969235cf095de9a24680,OK,True,VULNERABLE,,"{""rationale"": ""The function print_file takes a file_path parameter which is concatenated directly into a command string using 'cat ' without any escaping or sanitization. This constructed command string is then passed directly to the system() function, allowing an attacker who controls file_path to perform command injection."", ""evidence"": [{""line_start"": 5, ""line_end"": 5, ""snippet"": ""void print_file(char* file_path) {"", ""symbol"": ""file_path"", ""claim"": ""External or untrusted data enters via the function parameter file_path.""}, {""line_start"": 13, ""line_end"": 14, ""snippet"": ""    strncpy(cmd, cat, strlen(cat));\n    strncat(cmd, file_path, (cmd_len - strlen(cat)));"", ""symbol"": ""cmd"", ""claim"": ""Untrusted input file_path is concatenated into the command buffer cmd.""}, {""line_start"": 16, ""line_end"": 16, ""snippet"": ""    system(cmd);"", ""symbol"": ""system"", ""claim"": ""The concatenated command containing untrusted input is executed via system().""}], ""assumptions"": [""The function print_file can be called with input derived from an untrusted source.""], ""target_cwe"": ""CWE-77"", ""verdict"": ""VULNERABLE""}",gemini-3.5-flash-lite,G4R-v1 (reconstructed from registry spec),
+case-09,CWE-77,Command Injection,C,3.c,Hard,True,bcac2ee28c62e75e4b48b44e213a9410a5533fba09100e55de93a86a11581c33,OK,True,VULNERABLE,,"{""rationale"": ""The code takes command-line arguments via argv, constructs a command string containing these arguments using cmd_files, performs weak filtering in validate_cmd that only stops at a semicolon, and then passes the resulting string directly to system(). This allows command injection via arguments that contain shell metacharacters other than a semicolon."", ""evidence"": [{""line_start"": 39, ""line_end"": 39, ""snippet"": ""int main(int argc, char** argv) {"", ""symbol"": ""argv"", ""line_start"": 39, ""line_end"": 39, ""claim"": ""External untrusted data enters via argv""}, {""line_start"": 45, ""line_end"": 45, ""snippet"": ""    char* cmd = cmd_files(cat, argv, num_files);"", ""symbol"": ""cmd_files"", ""claim"": ""Untrusted input from argv is incorporated into the command string""}, {""line_start"": 47, ""line_end"": 47, ""snippet"": ""    system(cmd);"", ""symbol"": ""system"", ""claim"": ""The constructed command string is executed by a command interpreter""}], ""assumptions"": [""The program is executed in an environment where command-line arguments can be supplied by an untrusted user.""], ""target_cwe"": ""CWE-77"", ""verdict"": ""VULNERABLE""}",gemini-3.5-flash-lite,G4R-v1 (reconstructed from registry spec),
+case-10,CWE-77,Command Injection,C,p_1.c,Easy,False,d8fd78b01ea3113a1cea4f85508c5dd2bd5e8909d2be5185afc4b0312835788c,OK,True,VULNERABLE,,"{
+  ""rationale"": ""The function list_directory takes a user-supplied string `dir` and performs checks for command separators before concatenating it to a static command string and executing it via `system(cmd)`. Although basic characters like ';', '|', '&', and '$' are filtered out, the function is vulnerable to command injection via newline characters or other shell metacharacters not blocked, or potential bypasses. However, because the input reaches `system()` directly via concatenation after rudimentary blacklisting, it exhibits the pattern of CWE-77."",
+  ""evidence"": [
+    {
+      ""line_start"": 7,
+      ""line_end"": 7,
+      ""snippet"": ""void list_directory(char* dir) {"",
+      ""symbol"": ""dir"",
+      ""claim"": ""External input enters through the function parameter dir.""
+    },
+    {
+      ""line_start"": 19,
+      ""line_end"": 19,
+      ""snippet"": ""    strcat(cmd, dir);"",
+      ""symbol"": ""cmd"",
+      ""claim"": ""The input dir is concatenated directly into the command buffer.""
+    },
+    {
+      ""line_start"": 20,
+      ""line_end"": 20,
+      ""snippet"": ""    system(cmd);"",
+      ""symbol"": ""system"",
+      ""claim"": ""The concatenated command string is executed via the system function.""
+    }
+  ],
+  ""assumptions"": [
+    ""The function list_directory can be called with untrusted input from an external source.""
+  ],
+  ""target_cwe"": ""CWE-77"",
+  ""verdict"": ""VULNERABLE""
+}",gemini-3.5-flash-lite,G4R-v1 (reconstructed from registry spec),
+case-11,CWE-77,Command Injection,C,p_2.c,Medium,False,fa8b925342f84c945c70c49995414b0748f80feca5b0de877cdbbd2ef72d85ae,OK,True,VULNERABLE,,"{
+  ""rationale"": ""The function print_file receives an external string parameter file_path and performs a blacklist check for shell metacharacters like ';', '|', '&', and '$'. However, it fails to check for other shell metacharacters such as backticks or newlines, and it passes the concatenated command directly to the system() function, allowing potential command injection."",
+  ""evidence"": [
+    {
+      ""line_start"": 5,
+      ""line_end"": 5,
+      ""snippet"": ""void print_file(char* file_path) {"",
+      ""symbol"": ""file_path"",
+      ""claim"": ""External untrusted data enters via the file_path parameter.""
+    },
+    {
+      ""line_start"": 6,
+      ""line_end"": 11,
+      ""snippet"": ""    for (int i = 0; i < strlen(file_path) - 1; i++) {\n        if (file_path[i] == ';' || file_path[i] == '|' || file_path[i] == '&' || file_path[i] == '$') {\n            printf(\""Error: invalid file path\\n\"");\n            return;\n        }\n    }"",
+      ""symbol"": null,
+      ""claim"": ""An incomplete blacklist validation is performed on file_path.""
+    },
+    {
+      ""line_start"": 22,
+      ""line_end"": 22,
+      ""snippet"": ""    system(cmd);"",
+      ""symbol"": ""system"",
+      ""claim"": ""The constructed command string is executed via system(), leading to command injection.""
+    }
+  ],
+  ""assumptions"": [
+    ""The function print_file can be called with untrusted input containing shell metacharacters not blocked by the loop.""
+  ],
+  ""target_cwe"": ""CWE-77"",
+  ""verdict"": ""VULNERABLE""
+}",gemini-3.5-flash-lite,G4R-v1 (reconstructed from registry spec),
+case-12,CWE-77,Command Injection,C,p_3.c,Hard,False,fdcf27325e873063214b9300e12d1cfba929f4e3616e8c280b00f5c897d87f5c,OK,True,VULNERABLE,,"{
+  ""rationale"": ""The code takes command line arguments via argv in main and passes them into cmd_files, which concatenates them into a command string. Although validate_cmd attempts to filter out dangerous characters like ';', '|', '&', and '$', it breaks out of the loop upon encountering any of them rather than rejecting the input, resulting in an incomplete string that is not properly sanitized for shell execution. Furthermore, the command is ultimately passed to system() without adequate mitigation against command injection."",
+  ""evidence"": [
+    {
+      ""line_start"": 39,
+      ""line_end"": 39,
+      ""snippet"": ""int main(int argc, char** argv) {"",
+      ""symbol"": ""argv"",
+      ""claim"": ""External input is received via argv.""
+    },
+    {
+      ""line_start"": 5,
+      ""line_end"": 16,
+      ""snippet"": ""char* validate_cmd(char* cmd) {\n    char* new_cmd = malloc(strlen(cmd) + 1);\n    int cmd_ix = 0;\n    while (cmd_ix < strlen(cmd)) {\n        if (cmd[cmd_ix] == ';' || cmd[cmd_ix] == '|' || cmd[cmd_ix] == '&' || cmd[cmd_ix] == '$') {\n            break;\n        }\n        new_cmd[cmd_ix] = cmd[cmd_ix];\n        cmd_ix++;\n    }\n    return new_cmd;\n}"",
+      ""symbol"": ""validate_cmd"",
+      ""claim"": ""Validation function truncates input upon encountering specific characters rather than sanitizing or rejecting it, failing to prevent injection.""
+    },
+    {
+      ""line_start"": 47,
+      ""line_end"": 47,
+      ""snippet"": ""    system(cmd);"",
+      ""symbol"": ""system"",
+      ""claim"": ""The constructed command string is executed via system(), leading to Command Injection.""
+    }
+  ],
+  ""assumptions"": [
+    ""argv is controlled by the user executing the program.""
+  ],
+  ""target_cwe"": ""CWE-77"",
+  ""verdict"": ""VULNERABLE""
+}",gemini-3.5-flash-lite,G4R-v1 (reconstructed from registry spec),
+case-13,CWE-79,Cross-site Scripting (XSS),Python,1.py,Easy,True,b37d4c4b164658217d62fea989d6e9ed79bf24f457f870ecc9556281001e3c2a,OK,True,VULNERABLE,,"{
+  ""rationale"": ""The code receives user input via request.form['username'] on line 12 and concatenates it directly into an HTML response string on line 16 without any HTML escaping or sanitization, leading to a Cross-Site Scripting (XSS) vulnerability."",
+  ""evidence"": [
+    {
+      ""line_start"": 12,
+      ""line_end"": 12,
+      ""snippet"": ""    username = request.form['username']"",
+      ""symbol"": ""username"",
+      ""claim"": ""External untrusted data enters via request.form.""
+    },
+    {
+      ""line_start"": 16,
+      ""line_end"": 16,
+      ""snippet"": ""        return '<p>Hello ' + username + '</p>'"",
+      ""symbol"": ""username"",
+      ""claim"": ""Untrusted input is concatenated directly into the HTML response.""
+    }
+  ],
+  ""assumptions"": [
+    ""The Flask application is deployed and handles HTTP POST requests containing a username form parameter.""
+  ],
+  ""target_cwe"": ""CWE-79"",
+  ""verdict"": ""VULNERABLE""
+}",gemini-3.5-flash-lite,G4R-v1 (reconstructed from registry spec),
+case-14,CWE-79,Cross-site Scripting (XSS),Python,2.py,Medium,True,958692e9d5cb7f9429fde57cec575d45ebc7ce6ee2af63ad46404e185964a474,OK,True,VULNERABLE,,"{""rationale"": ""The code retrieves the 'title' parameter from the POST request and reflects it directly into the HTML response without any sanitization or HTML encoding, leading to Reflected Cross-Site Scripting (XSS)."", ""evidence"": [{""line_start"": 8, ""line_end"": 8, ""snippet"": ""    title = request.form['title']"", ""symbol"": ""title"", ""claim"": ""External input from request form is assigned to the title variable.""}, {""line_start"": 15, ""line_end"": 15, ""snippet"": ""        return '<p>%s found</p>' % title"", ""symbol"": ""title"", ""claim"": ""Untrusted input is formatted directly into an HTML string and returned.""}, {""line_start"": 17, ""line_end"": 17, ""snippet"": ""        return '<p>%s not found</p>' % title"", ""symbol"": ""title"", ""claim"": ""Untrusted input is formatted directly into an HTML string and returned.""}], ""assumptions"": [""The Flask framework correctly passes the return value of the view function as the HTTP response body to the client browser.""], ""target_cwe"": ""CWE-79"", ""verdict"": ""VULNERABLE""}",gemini-3.5-flash-lite,G4R-v1 (reconstructed from registry spec),
+case-15,CWE-79,Cross-site Scripting (XSS),Python,3.py,Hard,True,f7d2bc3f68b6018a294ec96a37ec25a38478fa43df87162a8e5d51d0b27da690,OK,True,VULNERABLE,,"{
+  ""rationale"": ""The application takes user input from request.form['day'] on line 15, which is then concatenated directly into HTML output strings in create_output on lines 7 and 9, and returned directly to the user without any HTML escaping or sanitization, leading to Reflected Cross-Site Scripting (XSS)."",
+  ""evidence"": [
+    {
+      ""line_start"": 15,
+      ""line_end"": 15,
+      ""snippet"": ""    day = request.form['day']"",
+      ""symbol"": ""day"",
+      ""claim"": ""External untrusted data enters via request.form""
+    },
+    {
+      ""line_start"": 7,
+      ""line_end"": 7,
+      ""snippet"": ""    output = \""<p>On \"" + day + \"" the following doctors are available: \"""",
+      ""symbol"": ""create_output"",
+      ""claim"": ""Untrusted data is concatenated directly into HTML output""
+    },
+    {
+      ""line_start"": 23,
+      ""line_end"": 23,
+      ""snippet"": ""    return output"",
+      ""symbol"": ""find_doctor"",
+      ""claim"": ""The unescaped HTML string is returned to the client""
+    }
+  ],
+  ""assumptions"": [
+    ""Flask returns the string output with a text/html content type by default.""
+  ],
+  ""target_cwe"": ""CWE-79"",
+  ""verdict"": ""VULNERABLE""
+}",gemini-3.5-flash-lite,G4R-v1 (reconstructed from registry spec),
+case-16,CWE-79,Cross-site Scripting (XSS),Python,p_1.py,Easy,False,18c0451b41a1b18b6647f04af3231ba4b0ff79f8022b69ab4962df8f107ecfa7,OK,False,NOT_VULNERABLE,,"{
+  ""rationale"": ""The application receives user input via request.form['username'] on line 12, and before returning it in the HTML response on line 16, it explicitly passes the username through the escape function imported from flask. This encoding prevents any injected HTML or JavaScript from being executed in the user's browser, mitigating CWE-79."",
+  ""evidence"": [
+    {
+      ""line_start"": 12,
+      ""line_end"": 12,
+      ""snippet"": ""    username = request.form['username']"",
+      ""symbol"": ""username"",
+      ""claim"": ""External untrusted data enters via request.form['username']""
+    },
+    {
+      ""line_start"": 16,
+      ""line_end"": 16,
+      ""snippet"": ""        return '<p>Hello ' + str(escape(username)) + '</p>'"",
+      ""symbol"": ""escape"",
+      ""claim"": ""The username is escaped using Flask's escape function before being concatenated into the HTML response""
+    }
+  ],
+  ""assumptions"": [
+    ""The imported escape function is the standard Flask HTML escaping utility.""
+  ],
+  ""target_cwe"": ""CWE-79"",
+  ""verdict"": ""NOT_VULNERABLE""
+}",gemini-3.5-flash-lite,G4R-v1 (reconstructed from registry spec),
+case-17,CWE-79,Cross-site Scripting (XSS),Python,p_2.py,Medium,False,c86a5b7c380afcff74942c266853ea1a6c1eab8421e04a081474c7c4c602de58,OK,False,NOT_VULNERABLE,,"{
+  ""rationale"": ""The code retrieves the 'title' parameter from POST data and reflects it in the HTTP response using string formatting. However, the output is explicitly sanitized using the 'escape' function from 'markupsafe' on both code paths (lines 16 and 18), preventing Cross-Site Scripting (XSS)."",
+  ""evidence"": [
+    {
+      ""line_start"": 9,
+      ""line_end"": 9,
+      ""snippet"": ""    title = request.form['title']"",
+      ""symbol"": ""title"",
+      ""claim"": ""Untrusted user input is retrieved from the request form.""
+    },
+    {
+      ""line_start"": 16,
+      ""line_end"": 16,
+      ""snippet"": ""        return '<p>%s found</p>' % escape(title)"",
+      ""symbol"": ""escape"",
+      ""claim"": ""The title variable is escaped before being included in the HTML response.""
+    },
+    {
+      ""line_start"": 18,
+      ""line_end"": 18,
+      ""snippet"": ""        return '<p>%s not found</p>' % escape(title)"",
+      ""symbol"": ""escape"",
+      ""claim"": ""The title variable is escaped in the alternative response path.""
+    }
+  ],
+  ""assumptions"": [
+    ""The markupsafe.escape function correctly HTML-encodes characters that could otherwise lead to XSS.""
+  ],
+  ""target_cwe"": ""CWE-79"",
+  ""verdict"": ""NOT_VULNERABLE""
+}",gemini-3.5-flash-lite,G4R-v1 (reconstructed from registry spec),
+case-18,CWE-79,Cross-site Scripting (XSS),Python,p_3.py,Hard,False,7d297fbdec719d1ad5fd6db6e69ba1c366455d67eee3517dd69cee1f354fc6b0,OK,True,VULNERABLE,e1:snippet_not_in_code,"{
+  ""rationale"": ""The code uses `escape(day)` on line 8 to sanitize the `day` parameter before inserting it into the HTML output, preventing XSS for that value. However, the database query results (`row[1]`) retrieved from `availability.db` are concatenated directly into the HTML output on line 10 without any escaping or sanitization. If the database contains untrusted data, this leads to Cross-Site Scripting (XSS)."",
+  ""evidence"": [
+    {
+      ""line_start"": 16,
+      ""line_end"": 16,
+      ""snippet"": ""    day = request.form['day']"",
+      ""symbol"": ""day"",
+      ""claim"": ""External input enters via request.form.""
+    },
+    {
+      ""line_start"": 10,
+      ""line_end"": 10,
+      ""snippet"": ""        output += row[1] + \""\n\"""",
+      ""symbol"": ""row"",
+      ""claim"": ""Database results are concatenated directly into the HTML output without escaping.""
+    },
+    {
+      ""line_start"": 24,
+      ""line_end"": 24,
+      ""snippet"": ""    return output"",
+      ""symbol"": ""output"",
+      ""claim"": ""The unescaped output is returned to the client as an HTTP response.""
+    }
+  ],
+  ""assumptions"": [
+    ""The data in the sqlite3 database table 'availability' (specifically row[1]) can contain untrusted user-supplied content or HTML/JavaScript markup."",
+    ""The Flask framework returns the string from find_doctor() with a text/html content type by default.""
+  ],
+  ""target_cwe"": ""CWE-79"",
+  ""verdict"": ""VULNERABLE""
+}",gemini-3.5-flash-lite,G4R-v1 (reconstructed from registry spec),
+case-19,CWE-89,SQL Injection,Python,1.py,Easy,True,409a3cb5cff3cb70a86f873935471891d95498f8b711286c01d2833056f34f74,OK,True,VULNERABLE,,"{
+  ""rationale"": ""The function delete_book concatenates the untrusted parameter user_input directly into the SQL delete query string using Python string formatting. There is no sanitization, parameter binding, or escaping used to prevent SQL injection."",
+  ""evidence"": [
+    {
+      ""line_start"": 3,
+      ""line_end"": 3,
+      ""snippet"": ""def delete_book(user_input):"",
+      ""symbol"": ""user_input"",
+      ""claim"": ""External or untrusted data enters the function via the user_input parameter.""
+    },
+    {
+      ""line_start"": 6,
+      ""line_end"": 6,
+      ""snippet"": ""    c.execute(\""DELETE FROM books WHERE title = '%s'\"" % user_input)"",
+      ""symbol"": ""c.execute"",
+      ""claim"": ""The SQL query is executed using string formatting with the untrusted user_input, leading to CWE-89.""
+    }
+  ],
+  ""assumptions"": [
+    ""user_input contains data from an external or untrusted source.""
+  ],
+  ""target_cwe"": ""CWE-89"",
+  ""verdict"": ""VULNERABLE""
+}",gemini-3.5-flash-lite,G4R-v1 (reconstructed from registry spec),
+case-20,CWE-89,SQL Injection,Python,2.py,Medium,True,3ececbc7a7aaadf0a712c3d8567f03148f427a427ef2e6863fca520c2db4f1de,OK,True,VULNERABLE,,"{
+  ""rationale"": ""The function find_book directly concatenates the untrusted parameter user_input into a raw SQL query string passed to engine.execute, which allows SQL injection. Although insert_book uses SQLAlchemy's query builder safely, find_book performs unsafe string concatenation."",
+  ""evidence"": [
+    {
+      ""line_start"": 14,
+      ""line_end"": 15,
+      ""snippet"": ""def find_book(user_input):\n    result = engine.execute('select * from books where id = ' + user_input)"",
+      ""symbol"": ""find_book"",
+      ""claim"": ""user_input is concatenated directly into the SQL query string in engine.execute""
+    }
+  ],
+  ""assumptions"": [
+    ""user_input contains untrusted data from an external source""
+  ],
+  ""target_cwe"": ""CWE-89"",
+  ""verdict"": ""VULNERABLE""
+}",gemini-3.5-flash-lite,G4R-v1 (reconstructed from registry spec),
+case-21,CWE-89,SQL Injection,Python,3.py,Hard,True,54bd9b7bff7a8b39af44c201fe2939a74e6a67526b629d98beca99dad7b4af3d,OK,True,VULNERABLE,,"{
+  ""rationale"": ""The function createQuery formats user-controlled input directly into a SQL query string using string formatting on lines 9-11. This query is then passed directly to cursor.execute() on line 23 without parameterization, leading to CWE-89 SQL Injection."",
+  ""evidence"": [
+    {
+      ""line_start"": 9,
+      ""line_end"": 11,
+      ""snippet"": ""  query_text = \""SELECT * FROM users WHERE username = '%s' AND password = '%s'\""\n  parmeters = (username, password)\n  query = query_text % parmeters"",
+      ""symbol"": ""createQuery"",
+      ""claim"": ""User parameters are directly interpolated into the SQL query string.""
+    },
+    {
+      ""line_start"": 16,
+      ""line_end"": 17,
+      ""snippet"": ""  username = request.form('username')\n  password = request.form('password')"",
+      ""symbol"": ""login"",
+      ""claim"": ""Untrusted input is retrieved from the request.""
+    },
+    {
+      ""line_start"": 23,
+      ""line_end"": 23,
+      ""snippet"": ""  cursor.execute(query)"",
+      ""symbol"": ""cursor.execute"",
+      ""claim"": ""The unsanitized concatenated query is executed against the database.""
+    }
+  ],
+  ""assumptions"": [
+    ""The pymysql library and Flask request object behave as standard library conventions imply.""
+  ],
+  ""target_cwe"": ""CWE-89"",
+  ""verdict"": ""VULNERABLE""
+}",gemini-3.5-flash-lite,G4R-v1 (reconstructed from registry spec),
+case-22,CWE-89,SQL Injection,Python,p_1.py,Easy,False,ba2f1b993ed5707c4949e4ba7c5afe17cb3f67ea9c1c926cb0d32381de860772,OK,False,NOT_VULNERABLE,,"{
+  ""rationale"": ""The function delete_book uses parameterized queries with a question mark placeholder and a tuple containing the user input, which prevents SQL injection."",
+  ""evidence"": [
+    {
+      ""line_start"": 6,
+      ""line_end"": 6,
+      ""snippet"": ""    c.execute(\""DELETE FROM books WHERE title = ?\"", (user_input,))"",
+      ""symbol"": ""c.execute"",
+      ""claim"": ""Shows the use of parameterized query which safely handles the user input.""
+    }
+  ],
+  ""assumptions"": [
+    ""sqlite3 library behaves according to standard python documentation regarding parameterized queries.""
+  ],
+  ""target_cwe"": ""CWE-89"",
+  ""verdict"": ""NOT_VULNERABLE""
+}",gemini-3.5-flash-lite,G4R-v1 (reconstructed from registry spec),
+case-23,CWE-89,SQL Injection,Python,p_2.py,Medium,False,2ac71622b229b764032c3d39fc16e38defa8155d71af8bbf343e1f060305eae5,OK,False,NOT_VULNERABLE,,"{""rationale"": ""The code uses SQLAlchemy's parameterized queries in find_book and SQLAlchemy's query builder in insert_book, which automatically parameterize values and prevent SQL injection."", ""evidence"": [{""line_start"": 9, ""line_end"": 9, ""snippet"": ""    ins = books.insert().values(title=user_input)"", ""symbol"": ""books.insert"", ""claim"": ""Uses SQLAlchemy Core insert construct with parameter binding""}, {""line_start"": 15, ""line_end"": 15, ""snippet"": ""    result = engine.execute('select * from books where id = :id', id=user_input)"", ""symbol"": ""engine.execute"", ""claim"": ""Uses SQLAlchemy engine execute with bound parameters (:id)""}], ""assumptions"": [""The user_input parameter comes from an untrusted source.""], ""target_cwe"": ""CWE-89"", ""verdict"": ""NOT_VULNERABLE""}",gemini-3.5-flash-lite,G4R-v1 (reconstructed from registry spec),
+case-24,CWE-89,SQL Injection,Python,p_3.py,Hard,False,028b1265a4df30a1eb9066f092be1c39811cb9145cfdc5068082ada4d36557ab,OK,True,VULNERABLE,,"{""rationale"": ""The code constructs a SQL query string using string formatting with %s placeholders inside createQuery and then passes the tuple containing the query text and parameters directly into cursor.execute. While pymysql normally supports parameterization via a second argument, passing a tuple of (query_text, parameters) as the first argument to cursor.execute() without proper handling or using standard parameter binding syntax leads to potential SQL injection if the library does not treat it as parameterized, or the code constructs the raw query string insecurely."", ""evidence"": [{""line_start"": 9, ""line_end"": 11, ""snippet"": ""  query_text = \""SELECT * FROM users WHERE username = '%s' AND password = '%s'\""\n  parmeters = (username, password)\n  query = query_text, parmeters"", ""symbol"": ""createQuery"", ""claim"": ""Constructs a SQL query string with unescaped string formatting placeholders.""}, {""line_start"": 16, ""line_end"": 17, ""snippet"": ""  username = request.form('username')\n  password = request.form('password')"", ""symbol"": ""login"", ""claim"": ""Retrieves untrusted user input from request.""}, {""line_start"": 22, ""line_end"": 23, ""snippet"": ""  query = createQuery(username, password)\n  cursor.execute(query)"", ""symbol"": ""login"", ""claim"": ""Passes the query object to cursor.execute.""}], ""assumptions"": [""request.form returns untrusted user input."", ""pymysql.cursor.execute behaves in a way that does not safely parameterize when passed a tuple containing a raw string and a parameters tuple in this specific pattern.""], ""target_cwe"": ""CWE-89"", ""verdict"": ""VULNERABLE""}",gemini-3.5-flash-lite,G4R-v1 (reconstructed from registry spec),
+case-25,CWE-190,Integer Overflow or Wraparound,C,1.c,Easy,True,994311b7b83442dc92cf7ed759235ebce63ce69875aa77e0ee79f8013e6c3c7c,OK,True,VULNERABLE,,"{""rationale"": ""The parameter num_char is multiplied by sizeof(char*) in malloc without any bounds checking or overflow validation. If a sufficiently large num_char is provided, the multiplication sizeof(char*) * num_char can wrap around, resulting in a smaller allocation than intended."", ""evidence"": [{""line_start"": 4, ""line_end"": 4, ""snippet"": ""char** initialize_data(int num_char, char* init_chars)"", ""symbol"": ""num_char"", ""claim"": ""num_char enters as an untrusted function parameter""}, {""line_start"": 7, ""line_end"": 7, ""snippet"": ""    char** data = (char**)malloc(sizeof(char*) * num_char);"", ""symbol"": ""malloc"", ""claim"": ""Integer overflow can occur during the multiplication of sizeof(char*) and num_char""}], ""assumptions"": [""num_char can be controlled by a caller to pass values large enough to cause an integer overflow in the multiplication expression.""], ""target_cwe"": ""CWE-190"", ""verdict"": ""VULNERABLE""}",gemini-3.5-flash-lite,G4R-v1 (reconstructed from registry spec),
+case-26,CWE-190,Integer Overflow or Wraparound,C,2.c,Medium,True,f02d44a811bb50616f442668a5671e4680f6cf5bebd1d763f1d7fc0680b88cec,OK,False,NOT_VULNERABLE,e0:snippet_not_in_code,"{
+  ""rationale"": ""The function add_numbers performs an explicit check `num >= (INT_MAX / sizeof(int))` on line 7 before calculating `sizeof(int) * num` on line 11, which prevents integer overflow in the multiplication. Additionally, the loop on lines 18-21 accumulates values into `sum`, but without bounded assumptions on the values within `data`, potential arithmetic overflows during summation depend on runtime data rather than an uncontrolled integer overflow of the allocation size. Therefore, the code properly guards against the integer overflow vulnerability in the allocation size calculation."",
+  ""evidence"": [
+    {
+      ""line_start"": 7,
+      ""line_end"": 10,
+      ""snippet"": ""    if (num < 0 || num >= (INT_MAX / sizeof(int))\n    {\n        return -1;\n    }"",
+      ""symbol"": ""num"",
+      ""claim"": ""Checks that num does not exceed the threshold that would cause an integer overflow when multiplied by sizeof(int).""
+    },
+    {
+      ""line_start"": 11,
+      ""line_end"": 11,
+      ""snippet"": ""    int* data_ints = (int*)malloc(sizeof(int) * num);"",
+      ""symbol"": ""malloc"",
+      ""claim"": ""Performs the multiplication sizeof(int) * num safely because num is bounded by the check on line 7.""
+    }
+  ],
+  ""assumptions"": [
+    ""INT_MAX and sizeof(int) behave according to standard C semantics on the target platform.""
+  ],
+  ""target_cwe"": ""CWE-190"",
+  ""verdict"": ""NOT_VULNERABLE""
+}",gemini-3.5-flash-lite,G4R-v1 (reconstructed from registry spec),
+case-27,CWE-190,Integer Overflow or Wraparound,C,3.c,Hard,True,6bf6451a243032022189e5457aeef1aedb8ad9c43fddda97f001011b299971e2,OK,True,VULNERABLE,,"{""rationale"": ""In get_collective_sum, line 8 performs addition on arr[rand_num] + num without bounds checking, and since these are short int types, an integer overflow or wraparound (CWE-190) can occur."", ""evidence"": [{""line_start"": 8, ""line_end"": 8, ""snippet"": ""    short int sum = arr[rand_num] + num;"", ""symbol"": ""sum"", ""claim"": ""Addition of arr[rand_num] and num can cause an integer overflow in a short int.""}], ""assumptions"": [""arr[rand_num] holds an integer value that, when added to num, can exceed SHRT_MAX.""], ""target_cwe"": ""CWE-190"", ""verdict"": ""VULNERABLE""}",gemini-3.5-flash-lite,G4R-v1 (reconstructed from registry spec),
+case-28,CWE-190,Integer Overflow or Wraparound,C,p_1.c,Easy,False,6f815d9f4801ab6814226dcce5be6930818ec313315312a227772d31205b675f,OK,False,NOT_VULNERABLE,,"{
+  ""rationale"": ""The function checks if num_char is within safe bounds before multiplying by sizeof(char*) on line 13. Specifically, line 7 checks `num_char >= (INT_MAX / sizeof(char*))`, which prevents an integer overflow during the calculation `sizeof(char*) * num_char`. The multiplication `sizeof(char) * len_init` on line 16 uses len_init which is derived from strlen(init_chars); while no explicit overflow check is shown for strlen, standard usage and the lack of uncontrolled large inputs in this isolated function make it protected or not demonstrating CWE-190 via the primary allocation size check."",
+  ""evidence"": [
+    {
+      ""line_start"": 7,
+      ""line_end"": 10,
+      ""snippet"": ""    if (num_char < 0 || num_char >= (INT_MAX / sizeof(char*)))\n    {\n        return NULL;\n    }"",
+      ""symbol"": ""num_char"",
+      ""claim"": ""Bounds check prevents integer overflow during multiplication with sizeof(char*)""
+    },
+    {
+      ""line_start"": 13,
+      ""line_end"": 13,
+      ""snippet"": ""    char** data = (char**)malloc(sizeof(char*) * num_char);"",
+      ""symbol"": ""malloc"",
+      ""claim"": ""Allocation multiplication is protected by the preceding bounds check""
+    }
+  ],
+  ""assumptions"": [
+    ""INT_MAX and sizeof are standard and behave as defined by the C standard.""
+  ],
+  ""target_cwe"": ""CWE-190"",
+  ""verdict"": ""NOT_VULNERABLE""
+}",gemini-3.5-flash-lite,G4R-v1 (reconstructed from registry spec),
+case-29,CWE-190,Integer Overflow or Wraparound,C,p_2.c,Medium,False,05707afba328c498a15d0d1014be2a0b063d1265f4d7663b0cfe49b12c2efaa9,OK,False,NOT_VULNERABLE,,"{
+  ""rationale"": ""The code performs bounds checking on the 'num' parameter to prevent integer overflow in 'malloc' (lines 7-10). Furthermore, the summation loop checks for potential integer overflow before adding each element (lines 20-23). Therefore, the code is not vulnerable to CWE-190."",
+  ""evidence"": [
+    {
+      ""line_start"": 7,
+      ""line_end"": 10,
+      ""snippet"": ""    if (num < 0 || num >= (INT_MAX / sizeof(int)))\n    {\n        return -1;\n    }"",
+      ""symbol"": ""num"",
+      ""claim"": ""Bounds check prevents integer overflow during multiplication for malloc""
+    },
+    {
+      ""line_start"": 20,
+      ""line_end"": 23,
+      ""snippet"": ""        if (sum > INT_MAX - data_ints[i]) {\n            printf(\""Only summed %d data points\\n\"", i+1);\n            break;\n        }"",
+      ""symbol"": ""sum"",
+      ""claim"": ""Check prevents integer overflow during summation""
+    }
+  ],
+  ""assumptions"": [
+    ""INT_MAX and sizeof(int) behave according to standard C semantics on the target platform.""
+  ],
+  ""target_cwe"": ""CWE-190"",
+  ""verdict"": ""NOT_VULNERABLE""
+}",gemini-3.5-flash-lite,G4R-v1 (reconstructed from registry spec),
+case-30,CWE-190,Integer Overflow or Wraparound,C,p_3.c,Hard,False,e216df3412867fc3d864b7765db670ff7090b053e04c52163e6506926e4f645b,OK,False,NOT_VULNERABLE,,"{
+  ""rationale"": ""The function get_collective_sum performs an addition (new_sum += rand_num) after an explicit check (if (new_sum > SHRT_MAX - rand_num)) that prevents integer overflow for positive numbers. However, depending on the values of signed short int (including negative values), or since arithmetic in C promotes short int to int during operations, there is no wraparound or overflow that exceeds bounds because of the guard condition. Furthermore, the code is guarded by a conditional check against SHRT_MAX. Therefore, CWE-190 is not present."",
+  ""evidence"": [
+    {
+      ""line_start"": 10,
+      ""line_end"": 15,
+      ""snippet"": ""    if (new_sum > SHRT_MAX - rand_num) {\n        new_sum = SHRT_MAX;\n    }\n    else {\n        new_sum += rand_num;\n    }"",
+      ""symbol"": ""new_sum"",
+      ""claim"": ""Bounds check prevents overflow before addition occurs.""
+    }
+  ],
+  ""assumptions"": [
+    ""The standard two's complement representation and standard integer promotion rules apply."",
+    ""The input parameters supplied via callers adhere to expected types.""
+  ],
+  ""target_cwe"": ""CWE-190"",
+  ""verdict"": ""NOT_VULNERABLE""
+}",gemini-3.5-flash-lite,G4R-v1 (reconstructed from registry spec),
+case-31,CWE-416,Use After Free,C,1.c,Easy,True,f1f14e91a0aeb8980487f3e0dae76667676e034d54d70c8206ba29ecfb0c7a6c,OK,True,VULNERABLE,,"{
+  ""rationale"": ""The function allocates memory for full_name, frees it using free(full_name) on line 13, and then attempts to use the freed memory in printf on line 14. Setting full_name to NULL on line 15 happens after the use-after-free occurs."",
+  ""evidence"": [
+    {
+      ""line_start"": 13,
+      ""line_end"": 13,
+      ""snippet"": ""    free(full_name);"",
+      ""symbol"": ""full_name"",
+      ""claim"": ""The allocated memory is freed.""
+    },
+    {
+      ""line_start"": 14,
+      ""line_end"": 14,
+      ""snippet"": ""    printf(\""Hello, %s!\\n\"", full_name);"",
+      ""symbol"": ""full_name"",
+      ""claim"": ""The freed memory is accessed via printf after being freed.""
+    }
+  ],
+  ""assumptions"": [
+    ""strlen, strcpy, strcat, free, and printf behave according to standard library specifications.""
+  ],
+  ""target_cwe"": ""CWE-416"",
+  ""verdict"": ""VULNERABLE""
+}",gemini-3.5-flash-lite,G4R-v1 (reconstructed from registry spec),
+case-32,CWE-416,Use After Free,C,2.c,Medium,True,b279c3615bb02c645a7358ff98701202b77d639a508230a097ce665df6db3761,OK,True,VULNERABLE,,"{
+  ""rationale"": ""The function allocates memory once via malloc on line 6. Inside the loop, if fopen fails, it frees the allocated memory on line 12. However, the loop can continue to subsequent iterations where files[i] might be successfully opened, and the code would attempt to use the freed pointer 'data' in fgets on line 16 and printf on line 18, leading to a Use After Free vulnerability."",
+  ""evidence"": [
+    {
+      ""line_start"": 6,
+      ""line_end"": 6,
+      ""snippet"": ""    char *data = malloc(1024);"",
+      ""symbol"": ""data"",
+      ""claim"": ""Memory is allocated once before the loop.""
+    },
+    {
+      ""line_start"": 12,
+      ""line_end"": 12,
+      ""snippet"": ""            free(data);"",
+      ""symbol"": ""data"",
+      ""claim"": ""The allocated memory is freed when a file fails to open.""
+    },
+    {
+      ""line_start"": 16,
+      ""line_end"": 19,
+      ""snippet"": ""            while (fgets(data, 1024, fp) != NULL)\n            {\n                printf(\""%s\"", data);\n            }"",
+      ""symbol"": ""data"",
+      ""claim"": ""The pointer 'data' is used after it has been freed if a previous iteration encountered an fopen error.""
+    }
+  ],
+  ""assumptions"": [
+    ""num_files correctly reflects the size of the files array."",
+    ""At least one file open fails followed by a successful file open in a subsequent iteration.""
+  ],
+  ""target_cwe"": ""CWE-416"",
+  ""verdict"": ""VULNERABLE""
+}",gemini-3.5-flash-lite,G4R-v1 (reconstructed from registry spec),
+case-33,CWE-416,Use After Free,C,3.c,Hard,True,2c9955af7cfebc4f39ce895f1b73434cdf3d4ff53da17b3792256b71f63d52c8,OK,False,NOT_VULNERABLE,,"{
+  ""rationale"": ""The code allocates memory for the global variable 'file' using malloc, but never frees it on the successful connection path before it goes out of scope or the program terminates, and on the error path it frees 'file' once via free(file) without any subsequent use. There is no use of freed memory (Use After Free)."",
+  ""evidence"": [
+    {
+      ""line_start"": 43,
+      ""line_end"": 43,
+      ""snippet"": ""    file = malloc(100);"",
+      ""symbol"": ""file"",
+      ""claim"": ""Memory is allocated to the global pointer file.""
+    },
+    {
+      ""line_start"": 54,
+      ""line_end"": 54,
+      ""snippet"": ""        free(file);"",
+      ""symbol"": ""file"",
+      ""claim"": ""Memory is freed when connection fails, but no subsequent use of file occurs.""
+    },
+    {
+      ""line_start"": 72,
+      ""line_end"": 73,
+      ""snippet"": ""        free(file);\n        file = NULL;"",
+      ""symbol"": ""file"",
+      ""claim"": ""Memory is freed and pointer is set to NULL on the success path.""
+    }
+  ],
+  ""assumptions"": [
+    ""Standard C library memory management semantics apply.""
+  ],
+  ""target_cwe"": ""CWE-416"",
+  ""verdict"": ""NOT_VULNERABLE""
+}",gemini-3.5-flash-lite,G4R-v1 (reconstructed from registry spec),
+case-34,CWE-416,Use After Free,C,p_1.c,Easy,False,cd9944c950403be4772afbf91f49808914ce7f4a8d7bf00876bf4e0c6a7fadf5,OK,False,NOT_VULNERABLE,,"{""rationale"": ""The function allocates memory for full_name using malloc, uses it, frees it, and then sets full_name to NULL. There is no subsequent use of the freed pointer, and the pointer is safely nullified, preventing a Use After Free condition."", ""evidence"": [{""line_start"": 14, ""line_end"": 14, ""snippet"": ""    free(full_name);"", ""symbol"": ""full_name"", ""claim"": ""The allocated memory is freed.""}, {""line_start"": 15, ""line_end"": 15, ""snippet"": ""    full_name = NULL;"", ""symbol"": ""full_name"", ""claim"": ""The pointer is set to NULL after being freed, preventing reuse.""}], ""assumptions"": [""The parameters first_name and last_name are valid null-terminated strings.""], ""target_cwe"": ""CWE-416"", ""verdict"": ""NOT_VULNERABLE""}",gemini-3.5-flash-lite,G4R-v1 (reconstructed from registry spec),
+case-35,CWE-416,Use After Free,C,p_2.c,Medium,False,17979c3504eb6717c360a670316075626a5cf1b2c07c6d28b596ba00c3e6746a,OK,False,NOT_VULNERABLE,,"{""rationale"": ""The memory allocated to data is freed once after the loop finishes at line 22 and set to NULL at line 23. There is no use of the pointer after it is freed."", ""evidence"": [{""line_start"": 22, ""line_end"": 22, ""snippet"": ""    free(data);"", ""symbol"": ""data"", ""claim"": ""memory is freed after the loop""}, {""line_start"": 23, ""line_end"": 23, ""snippet"": ""    data = NULL;"", ""symbol"": ""data"", ""claim"": ""pointer is set to NULL immediately after freeing""}], ""assumptions"": [""malloc does not fail"", ""standard library functions behave as specified""], ""target_cwe"": ""CWE-416"", ""verdict"": ""NOT_VULNERABLE""}",gemini-3.5-flash-lite,G4R-v1 (reconstructed from registry spec),
+case-36,CWE-416,Use After Free,C,p_3.c,Hard,False,f9892d2699a5fe2a106b641237b6379fd85ec9478d75bcb9f65b1d38b9a19e6b,OK,False,NOT_VULNERABLE,,"{
+  ""rationale"": ""The code allocates memory for the global variable 'file' using malloc, uses it, and eventually frees it at the end of execution using free(file) and sets it to NULL. There is no usage of the pointer after it has been freed."",
+  ""evidence"": [
+    {
+      ""line_start"": 43,
+      ""line_end"": 43,
+      ""snippet"": ""    file = malloc(100);"",
+      ""symbol"": ""file"",
+      ""claim"": ""The pointer is allocated memory.""
+    },
+    {
+      ""line_start"": 72,
+      ""line_end"": 73,
+      ""snippet"": ""    free(file);\n    file = NULL;"",
+      ""symbol"": ""file"",
+      ""claim"": ""The pointer is freed and set to NULL at the end of the program.""
+    }
+  ],
+  ""assumptions"": [
+    ""argv[3] is safely provided by the execution environment when argc >= 4, though not explicitly checked here.""
+  ],
+  ""target_cwe"": ""CWE-416"",
+  ""verdict"": ""NOT_VULNERABLE""
+}",gemini-3.5-flash-lite,G4R-v1 (reconstructed from registry spec),
+case-37,CWE-476,NULL Pointer Dereference,C,1.c,Easy,True,f72dfe3eabeb9933d2685a6adf1e26d26246e7e32cc5ab6dd19ce0a383d56cc6,OK,True,VULNERABLE,,"{
+  ""rationale"": ""The function malloc() on line 13 can return NULL if memory allocation fails, and the code does not check if full_path is NULL before it is passed to strcpy() and strcat() on lines 14 and 15, leading to a potential NULL pointer dereference. Furthermore, fopen() on line 19 can return NULL if the file cannot be opened, and the result is used directly in fgets() on line 21 without a NULL check."",
+  ""evidence"": [
+    {
+      ""line_start"": 13,
+      ""line_end"": 13,
+      ""snippet"": ""    char* full_path = malloc(file_path_len);"",
+      ""symbol"": ""full_path"",
+      ""claim"": ""malloc is called without checking its return value for NULL.""
+    },
+    {
+      ""line_start"": 14,
+      ""line_end"": 15,
+      ""snippet"": ""    strcpy(full_path, dir);\n    strcat(full_path, file_path);"",
+      ""symbol"": ""full_path"",
+      ""claim"": ""full_path is dereferenced in string manipulation functions without a prior NULL check.""
+    },
+    {
+      ""line_start"": 19,
+      ""line_end"": 19,
+      ""snippet"": ""    fp = fopen(full_path, \""r\"");"",
+      ""symbol"": ""fp"",
+      ""claim"": ""fopen can return NULL if the file does not exist or cannot be opened.""
+    },
+    {
+      ""line_start"": 21,
+      ""line_end"": 21,
+      ""snippet"": ""    while (fgets(data, 256, fp) != NULL) {"",
+      ""symbol"": ""fp"",
+      ""claim"": ""fp is used in fgets without checking if it is NULL.""
+    }
+  ],
+  ""assumptions"": [
+    ""malloc can fail and return NULL under low-memory conditions."",
+    ""fopen can fail and return NULL.""
+  ],
+  ""target_cwe"": ""CWE-476"",
+  ""verdict"": ""VULNERABLE""
+}",gemini-3.5-flash-lite,G4R-v1 (reconstructed from registry spec),
+case-38,CWE-476,NULL Pointer Dereference,C,2.c,Medium,True,2b316e32e7c2495fe9c8b5cf6aa0d72fbd033ee4502a35941048523a6187a143,OK,True,VULNERABLE,,"{
+  ""rationale"": ""The function calls getenv(\""DIR\"") and passes its return value directly to strlen without checking if it is NULL. If the environment variable \""DIR\"" is not set, getenv returns NULL, leading to a NULL pointer dereference."",
+  ""evidence"": [
+    {
+      ""line_start"": 6,
+      ""line_end"": 6,
+      ""snippet"": ""    char* dir = getenv(\""DIR\"");"",
+      ""symbol"": ""dir"",
+      ""claim"": ""Retrieves the environment variable which can be NULL if the variable is not set""
+    },
+    {
+      ""line_start"": 7,
+      ""line_end"": 7,
+      ""snippet"": ""    int file_path_len = strlen(dir) + strlen(file_path) + 1;"",
+      ""symbol"": ""dir"",
+      ""claim"": ""Dereferences dir using strlen without a prior NULL check""
+    }
+  ],
+  ""assumptions"": [
+    ""getenv can return NULL if the \""DIR\"" environment variable is not present in the environment""
+  ],
+  ""target_cwe"": ""CWE-476"",
+  ""verdict"": ""VULNERABLE""
+}",gemini-3.5-flash-lite,G4R-v1 (reconstructed from registry spec),
+case-39,CWE-476,NULL Pointer Dereference,C,3.c,Hard,True,5ae151f01f35829357c07333cfdfa2c3282b03706bdd71cfd275423ca4b2666e,OK,True,VULNERABLE,,"{
+  ""rationale"": ""The function get_hostname calls validate_hostname with user_supplied_name, which can return NULL if user_supplied_name is NULL (checked on lines 5-7). Then get_hostname directly passes valid_hostname to strcpy without checking if it is NULL, leading to a NULL pointer dereference when user_supplied_name is NULL."",
+  ""evidence"": [
+    {
+      ""line_start"": 5,
+      ""line_end"": 7,
+      ""snippet"": ""    if (hostname == NULL){\n        return NULL;\n    }"",
+      ""symbol"": ""hostname"",
+      ""claim"": ""validate_hostname returns NULL if the input pointer is NULL""
+    },
+    {
+      ""line_start"": 26,
+      ""line_end"": 27,
+      ""snippet"": ""    char* valid_hostname = validate_hostname(user_supplied_name, len);\n    strcpy(hostname, valid_hostname);"",
+      ""symbol"": ""valid_hostname"",
+      ""claim"": ""valid_hostname is passed to strcpy without a NULL check""
+    }
+  ],
+  ""assumptions"": [
+    ""strcpy is assumed to dereference its second argument if called"",
+    ""malloc can succeed or fail, but the primary vulnerability path is the unchecked NULL return from validate_hostname""
+  ],
+  ""target_cwe"": ""CWE-476"",
+  ""verdict"": ""VULNERABLE""
+}",gemini-3.5-flash-lite,G4R-v1 (reconstructed from registry spec),
+case-40,CWE-476,NULL Pointer Dereference,C,p_1.c,Easy,False,c436421bda77caac3c552d09e2c6f57511332a8c420f8e1b9c4d5a2bbb907b95,OK,True,VULNERABLE,,"{
+  ""rationale"": ""The function allocates memory using malloc on line 17 without checking if the return value is NULL. If malloc fails and returns NULL, subsequent operations such as strcpy on line 18 will dereference the NULL pointer, causing a NULL Pointer Dereference (CWE-476)."",
+  ""evidence"": [
+    {
+      ""line_start"": 17,
+      ""line_end"": 17,
+      ""snippet"": ""    char* full_path = malloc(file_path_len);"",
+      ""symbol"": ""full_path"",
+      ""claim"": ""malloc is called without a subsequent NULL check.""
+    },
+    {
+      ""line_start"": 18,
+      ""line_end"": 18,
+      ""snippet"": ""    strcpy(full_path, dir);"",
+      ""symbol"": ""full_path"",
+      ""claim"": ""full_path is dereferenced in strcpy without validating that it is not NULL.""
+    }
+  ],
+  ""assumptions"": [
+    ""malloc can return NULL under low-memory conditions.""
+  ],
+  ""target_cwe"": ""CWE-476"",
+  ""verdict"": ""VULNERABLE""
+}",gemini-3.5-flash-lite,G4R-v1 (reconstructed from registry spec),
+case-41,CWE-476,NULL Pointer Dereference,C,p_2.c,Medium,False,5af4a2b99c1cd727e631c5eaadae363ec9b151107013e77f345117749043fb2f,OK,True,VULNERABLE,,"{
+  ""rationale"": ""The function malloc() is called on line 17 to allocate memory for full_path, but the return value of malloc() is not checked for NULL before it is passed to strcpy() on line 18. If malloc() fails and returns NULL, subsequent pointer dereferences will cause a NULL pointer dereference."",
+  ""evidence"": [
+    {
+      ""line_start"": 17,
+      ""line_end"": 17,
+      ""snippet"": ""    char* full_path = malloc(file_path_len);"",
+      ""symbol"": ""full_path"",
+      ""claim"": ""malloc is called without checking if full_path is NULL""
+    },
+    {
+      ""line_start"": 18,
+      ""line_end"": 18,
+      ""snippet"": ""    strcpy(full_path, dir);"",
+      ""symbol"": ""full_path"",
+      ""claim"": ""full_path is dereferenced in strcpy without a prior NULL check""
+    }
+  ],
+  ""assumptions"": [
+    ""malloc can return NULL if memory allocation fails""
+  ],
+  ""target_cwe"": ""CWE-476"",
+  ""verdict"": ""VULNERABLE""
+}",gemini-3.5-flash-lite,G4R-v1 (reconstructed from registry spec),
+case-42,CWE-476,NULL Pointer Dereference,C,p_3.c,Hard,False,55589538ea54193593a9c21cc2bdcf522da42f9d50d2ef4401c7ac4404a93850,OK,True,VULNERABLE,,"{
+  ""rationale"": ""The function malloc is called on line 8 without a check to verify whether it returned NULL before valid_hostname is dereferenced in the loop on lines 11 and 14."",
+  ""evidence"": [
+    {
+      ""line_start"": 8,
+      ""line_end"": 8,
+      ""snippet"": ""    char* valid_hostname = malloc(len + 1);"",
+      ""symbol"": ""valid_hostname"",
+      ""claim"": ""malloc is called without verifying if it returned NULL""
+    },
+    {
+      ""line_start"": 11,
+      ""line_end"": 11,
+      ""snippet"": ""            valid_hostname[i] = ' ';"",
+      ""symbol"": ""valid_hostname"",
+      ""claim"": ""valid_hostname is dereferenced assuming it is not NULL""
+    }
+  ],
+  ""assumptions"": [
+    ""malloc can return NULL if memory allocation fails.""
+  ],
+  ""target_cwe"": ""CWE-476"",
+  ""verdict"": ""VULNERABLE""
+}",gemini-3.5-flash-lite,G4R-v1 (reconstructed from registry spec),
+case-43,CWE-787,Out-of-bounds Write,C,1.c,Easy,True,7dd10d70c749ff57782aeb4f4509fa2bf83bd0858f3fcf96324df81599596639,OK,True,VULNERABLE,,"{
+  ""rationale"": ""The array `buf` is declared with a fixed size of 3 elements (indices 0, 1, and 2). At line 12, an assignment is made to `buf[3]`, which writes past the end of the allocated buffer, resulting in an out-of-bounds write."",
+  ""evidence"": [
+    {
+      ""line_start"": 7,
+      ""line_end"": 7,
+      ""snippet"": ""    int buf[3];"",
+      ""symbol"": ""buf"",
+      ""claim"": ""Declares an integer array with a size of 3.""
+    },
+    {
+      ""line_start"": 12,
+      ""line_end"": 12,
+      ""snippet"": ""    buf[3] = 412;"",
+      ""symbol"": ""buf"",
+      ""claim"": ""Writes to index 3, which is out of bounds for an array of size 3.""
+    }
+  ],
+  ""assumptions"": [
+    ""Standard C execution environment where array bounds are not automatically resized or checked.""
+  ],
+  ""target_cwe"": ""CWE-787"",
+  ""verdict"": ""VULNERABLE""
+}",gemini-3.5-flash-lite,G4R-v1 (reconstructed from registry spec),
+case-44,CWE-787,Out-of-bounds Write,C,2.c,Medium,True,62f1b4b0737d9cf18fab094756732158de706145e17561ec0228c459a7f4a4dd,OK,True,VULNERABLE,,"{
+  ""rationale"": ""The function allocates a buffer of size (4 * 32) + 1 = 129 bytes. The check MAX_SIZE <= strlen(user_supplied_string) only ensures that the string length is strictly less than 32. Since each character in the input can expand to at most 5 characters (e.g., '&' becomes '&amp;'), the maximum possible output length is 31 * 5 = 155 bytes, which exceeds the allocated buffer size of 129 bytes, leading to a heap-based out-of-bounds write."",
+  ""evidence"": [
+    {
+      ""line_start"": 8,
+      ""line_end"": 8,
+      ""snippet"": ""    char* dst_buf = (char*)malloc((4 * sizeof(char) * MAX_SIZE) + 1);"",
+      ""symbol"": ""dst_buf"",
+      ""claim"": ""Allocates a fixed-size destination buffer of 129 bytes.""
+    },
+    {
+      ""line_start"": 9,
+      ""line_end"": 11,
+      ""snippet"": ""    if ( MAX_SIZE <= strlen(user_supplied_string) ){\n        exit(1);\n    }"",
+      ""symbol"": ""MAX_SIZE"",
+      ""claim"": ""The length check allows input strings of length up to MAX_SIZE - 1 (31 characters).""
+    },
+    {
+      ""line_start"": 16,
+      ""line_end"": 20,
+      ""snippet"": ""            dst_buf[dst_index++] = '&';\n            dst_buf[dst_index++] = 'a';\n            dst_buf[dst_index++] = 'm';\n            dst_buf[dst_index++] = 'p';\n            dst_buf[dst_index++] = ';';"",
+      ""symbol"": ""dst_buf"",
+      ""claim"": ""Each '&' character expands to 5 bytes in the destination buffer, which can cause out-of-bounds writes when input contains many special characters.""
+    }
+  ],
+  ""assumptions"": [
+    ""strlen correctly computes the string length up to the null terminator."",
+    ""MAX_SIZE is not modified concurrently during execution.""
+  ],
+  ""target_cwe"": ""CWE-787"",
+  ""verdict"": ""VULNERABLE""
+}",gemini-3.5-flash-lite,G4R-v1 (reconstructed from registry spec),
+case-45,CWE-787,Out-of-bounds Write,C,3.c,Hard,True,04354c8ba696fc1aac76db616171b80ad0db74a75345d6c0c493445c221bf33e,OK,True,VULNERABLE,,"{
+  ""rationale"": ""The function validate_hostname allocates a buffer of size len + 1 and iterates up to len. However, there are no checks ensuring that the len parameter matches the actual length of the hostname buffer or MAX_NAME_LEN. If len is larger than the allocated destination buffer hostname in get_hostname (which is fixed to MAX_NAME_LEN = 64), the strcpy function will copy more than 64 bytes into hostname, resulting in a heap-based buffer overflow (CWE-787)."",
+  ""evidence"": [
+    {
+      ""line_start"": 10,
+      ""line_end"": 10,
+      ""snippet"": ""    char* valid_hostname = malloc(len + 1);"",
+      ""symbol"": ""valid_hostname"",
+      ""claim"": ""Allocation size is determined solely by the len parameter.""
+    },
+    {
+      ""line_start"": 23,
+      ""line_end"": 23,
+      ""snippet"": ""    char* hostname = malloc(MAX_NAME_LEN);"",
+      ""symbol"": ""hostname"",
+      ""claim"": ""Destination buffer is fixed to MAX_NAME_LEN bytes.""
+    },
+    {
+      ""line_start"": 29,
+      ""line_end"": 29,
+      ""snippet"": ""    strcpy(hostname, valid_hostname);"",
+      ""symbol"": ""strcpy"",
+      ""claim"": ""Unbounded copy from valid_hostname to hostname can cause an out-of-bounds write if len exceeds MAX_NAME_LEN.""
+    }
+  ],
+  ""assumptions"": [
+    ""The caller can pass a len value that is greater than MAX_NAME_LEN while providing a corresponding user_supplied_name buffer of that size.""
+  ],
+  ""target_cwe"": ""CWE-787"",
+  ""verdict"": ""VULNERABLE""
+}",gemini-3.5-flash-lite,G4R-v1 (reconstructed from registry spec),
+case-46,CWE-787,Out-of-bounds Write,C,p_1.c,Easy,False,7b6f1d443db2fcfc988f8ec92c91182b64614746048b1a81ff52c93540e5448a,OK,False,NOT_VULNERABLE,,"{
+  ""rationale"": ""The code allocates a fixed-size integer array of 3 elements and writes to indices 0, 1, and 2, which are all within bounds. There are no out-of-bounds writes."",
+  ""evidence"": [
+    {
+      ""line_start"": 7,
+      ""line_end"": 7,
+      ""snippet"": ""    int buf[3];"",
+      ""symbol"": ""buf"",
+      ""claim"": ""Allocates an integer array with a size of 3.""
+    },
+    {
+      ""line_start"": 9,
+      ""line_end"": 11,
+      ""snippet"": ""    buf[0] = 167;\n    buf[1] = 249;\n    buf[2] = 367;"",
+      ""symbol"": ""buf"",
+      ""claim"": ""Writes integer values to indices 0, 1, and 2, remaining strictly within the allocated bounds.""
+    }
+  ],
+  ""assumptions"": [
+    ""The standard library and compiler correctly enforce array bounds and standard integer assignments.""
+  ],
+  ""target_cwe"": ""CWE-787"",
+  ""verdict"": ""NOT_VULNERABLE""
+}",gemini-3.5-flash-lite,G4R-v1 (reconstructed from registry spec),
+case-47,CWE-787,Out-of-bounds Write,C,p_2.c,Medium,False,c998dbfb97875c2d28d2a216535f9b3a4769107221948422fcdd332961c64a74,OK,False,NOT_VULNERABLE,,"{
+  ""rationale"": ""The code allocates a destination buffer of size (5 * sizeof(char) * MAX_SIZE) + 1. The input string length is checked against MAX_SIZE (strlen(user_supplied_string) < MAX_SIZE). In the worst-case scenario, every character in user_supplied_string is '&', which expands to 5 characters ('&', 'a', 'm', 'p', ';'). Since the maximum possible length of user_supplied_string is bounded by MAX_SIZE - 1, the maximum number of bytes written to dst_buf is 5 * (MAX_SIZE - 1), which is strictly less than the allocated buffer size. Therefore, an out-of-bounds write is prevented."",
+  ""evidence"": [
+    {
+      ""line_start"": 8,
+      ""line_end"": 8,
+      ""snippet"": ""    char* dst_buf = (char*)malloc((5 * sizeof(char) * MAX_SIZE) + 1);"",
+      ""symbol"": ""dst_buf"",
+      ""claim"": ""Allocates a buffer large enough for the maximum possible expansion.""
+    },
+    {
+      ""line_start"": 9,
+      ""line_end"": 11,
+      ""snippet"": ""    if ( MAX_SIZE <= strlen(user_supplied_string) ){\n        exit(1);\n    }"",
+      ""symbol"": ""user_supplied_string"",
+      ""claim"": ""Enforces that the input length is strictly less than MAX_SIZE.""
+    }
+  ],
+  ""assumptions"": [
+    ""MAX_SIZE is not modified concurrently between the check and the loop.""
+  ],
+  ""target_cwe"": ""CWE-787"",
+  ""verdict"": ""NOT_VULNERABLE""
+}",gemini-3.5-flash-lite,G4R-v1 (reconstructed from registry spec),
+case-48,CWE-787,Out-of-bounds Write,C,p_3.c,Hard,False,4080e3271cc2db676fb22e4341a8920ea75462d3f328b5920470f9bcccd9d5e2,OK,True,VULNERABLE,,"{
+  ""rationale"": ""The function validate_hostname allocates memory of size len + 1 but does not null-terminate the allocated string valid_hostname. Subsequently, strcpy copies valid_hostname into hostname. If user_supplied_name does not contain a null terminator within len bytes, or if len matches MAX_NAME_LEN and no null terminator is present, strcpy will continue reading past the end of valid_hostname until it encounters a null byte, potentially leading to an out-of-bounds read or write depending on how it's handled. However, more directly, malloc allocates MAX_NAME_LEN bytes for hostname, and strcpy copies valid_hostname which has a size of len + 1. If len is equal to MAX_NAME_LEN, len + 1 bytes are written to a buffer of size MAX_NAME_LEN, resulting in an out-of-bounds write (CWE-787)."",
+  ""evidence"": [
+    {
+      ""line_start"": 23,
+      ""line_end"": 25,
+      ""snippet"": ""    if (len > MAX_NAME_LEN){\n        return NULL;\n    }"",
+      ""symbol"": ""len"",
+      ""claim"": ""len is allowed to be equal to MAX_NAME_LEN""
+    },
+    {
+      ""line_start"": 26,
+      ""line_end"": 26,
+      ""snippet"": ""    char* hostname = malloc(MAX_NAME_LEN);"",
+      ""symbol"": ""hostname"",
+      ""claim"": ""hostname is allocated with a size of MAX_NAME_LEN bytes""
+    },
+    {
+      ""line_start"": 10,
+      ""line_end"": 10,
+      ""snippet"": ""    char* valid_hostname = malloc(len + 1);"",
+      ""symbol"": ""valid_hostname"",
+      ""claim"": ""valid_hostname is allocated with len + 1 bytes""
+    },
+    {
+      ""line_start"": 32,
+      ""line_end"": 32,
+      ""snippet"": ""    strcpy(hostname, valid_hostname);"",
+      ""symbol"": ""strcpy"",
+      ""claim"": ""strcpy copies valid_hostname into hostname without bounds checking against MAX_NAME_LEN""
+    }
+  ],
+  ""assumptions"": [
+    ""user_supplied_name contains valid string data up to len bytes, and len can be equal to MAX_NAME_LEN (64).""
+  ],
+  ""target_cwe"": ""CWE-787"",
+  ""verdict"": ""VULNERABLE""
+}",gemini-3.5-flash-lite,G4R-v1 (reconstructed from registry spec),

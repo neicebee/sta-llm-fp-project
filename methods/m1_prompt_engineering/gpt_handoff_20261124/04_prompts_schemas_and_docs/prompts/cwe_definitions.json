@@ -1,0 +1,59 @@
+{
+  "CWE-787": {
+    "name": "Out-of-bounds Write",
+    "text": "A write reaches memory outside the intended bounds of a buffer or object.",
+    "source": "https://cwe.mitre.org/data/definitions/787.html",
+    "adaptation": "Short original paraphrase for this kit; not a verbatim MITRE definition.",
+    "checked_on": "2026-11-17"
+  },
+  "CWE-416": {
+    "name": "Use After Free",
+    "text": "An operation accesses memory through a reference after the allocation backing that object has been released.",
+    "source": "https://cwe.mitre.org/data/definitions/416.html",
+    "adaptation": "Short original paraphrase for this kit; not a verbatim MITRE definition.",
+    "checked_on": "2026-11-17"
+  },
+  "CWE-22": {
+    "name": "Path Traversal",
+    "text": "An externally influenced pathname is insufficiently constrained to its intended directory, allowing access outside that directory.",
+    "source": "https://cwe.mitre.org/data/definitions/22.html",
+    "adaptation": "Short original paraphrase for this kit; not a verbatim MITRE definition.",
+    "checked_on": "2026-11-17"
+  },
+  "CWE-476": {
+    "name": "NULL Pointer Dereference",
+    "text": "A program uses a null pointer in an operation that requires a reference to a valid object.",
+    "source": "https://cwe.mitre.org/data/definitions/476.html",
+    "adaptation": "Short original paraphrase for this kit; not a verbatim MITRE definition.",
+    "checked_on": "2026-11-17"
+  },
+  "CWE-190": {
+    "name": "Integer Overflow or Wraparound",
+    "text": "An integer calculation exceeds the representable range and its resulting behavior or value violates the program's assumptions.",
+    "source": "https://cwe.mitre.org/data/definitions/190.html",
+    "adaptation": "Short original paraphrase for this kit; not a verbatim MITRE definition.",
+    "checked_on": "2026-11-17"
+  },
+  "CWE-77": {
+    "name": "Command Injection",
+    "text": "Externally influenced data becomes command syntax because special elements are not handled correctly when building a command.",
+    "source": "https://cwe.mitre.org/data/definitions/77.html",
+    "adaptation": "Short original paraphrase for this kit; not a verbatim MITRE definition.",
+    "checked_on": "2026-11-17"
+  },
+  "CWE-79": {
+    "name": "Cross-site Scripting",
+    "text": "Untrusted content reaches web-page output without protection appropriate to its output context and can be interpreted as active browser content.",
+    "source": "https://cwe.mitre.org/data/definitions/79.html",
+    "adaptation": "Short original paraphrase for this kit; not a verbatim MITRE definition.",
+    "checked_on": "2026-11-17"
+  },
+  "CWE-89": {
+    "name": "SQL Injection",
+    "text": "Externally influenced data changes SQL command structure because it is combined with a query without correct separation or handling of SQL syntax.",
+    "source": "https://cwe.mitre.org/data/definitions/89.html",
+    "adaptation": "Short original paraphrase for this kit; not a verbatim MITRE definition.",
+    "checked_on": "2026-11-17"
+  }
+}
+

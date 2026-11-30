@@ -1,0 +1,4867 @@
+{
+  "schema_version": 1,
+  "run_id": "exp2_gpt54mini_reasoning_med_20261124",
+  "mode": "live",
+  "requested_model": "gpt-5.4-mini-2026-03-17",
+  "provider": "openai_responses",
+  "protocol_hash": "a0ecb4cd478f726899bbf7d4f7cc9391092078c803c25a649d347cae7369fc88",
+  "is_benchmark_result": true,
+  "notice": "Views of one observed live run; inspect missing results, errors and reference-label scope before interpreting performance.",
+  "rate_unit": "fraction_0_to_1",
+  "undefined_rate": "null in JSON; empty field in CSV",
+  "scope_note": "Counts are the actual planned subset, including limited and mock runs. Overlapping views and their request totals must not be added. No imported model results or cross-model deltas are included.",
+  "views": [
+    {
+      "run_id": "exp2_gpt54mini_reasoning_med_20261124",
+      "mode": "live",
+      "requested_model": "gpt-5.4-mini-2026-03-17",
+      "provider": "openai_responses",
+      "protocol_hash": "a0ecb4cd478f726899bbf7d4f7cc9391092078c803c25a649d347cae7369fc88",
+      "view_id": "full_run",
+      "selection_rule": "All samples in this run plan",
+      "actual_sample_count": 48,
+      "sample_ids": [
+        "s001",
+        "s002",
+        "s003",
+        "s004",
+        "s005",
+        "s006",
+        "s007",
+        "s008",
+        "s009",
+        "s010",
+        "s011",
+        "s012",
+        "s013",
+        "s014",
+        "s015",
+        "s016",
+        "s017",
+        "s018",
+        "s019",
+        "s020",
+        "s021",
+        "s022",
+        "s023",
+        "s024",
+        "s025",
+        "s026",
+        "s027",
+        "s028",
+        "s029",
+        "s030",
+        "s031",
+        "s032",
+        "s033",
+        "s034",
+        "s035",
+        "s036",
+        "s037",
+        "s038",
+        "s039",
+        "s040",
+        "s041",
+        "s042",
+        "s043",
+        "s044",
+        "s045",
+        "s046",
+        "s047",
+        "s048"
+      ],
+      "target_cwes": [
+        "CWE-190",
+        "CWE-22",
+        "CWE-416",
+        "CWE-476",
+        "CWE-77",
+        "CWE-787",
+        "CWE-79",
+        "CWE-89"
+      ],
+      "languages": [
+        "C",
+        "Python"
+      ],
+      "groups": [
+        {
+          "strategy_id": "B0",
+          "repeat_index": 0,
+          "TP": 24,
+          "TN": 7,
+          "FP": 17,
+          "FN": 0,
+          "U_pos": 0,
+          "U_neg": 0,
+          "E_pos": 0,
+          "E_neg": 0,
+          "N_pos": 24,
+          "N_neg": 24,
+          "N": 48,
+          "FPR": 0.7083333333333334,
+          "Recall": 1.0,
+          "FPR_decided": 0.7083333333333334,
+          "Recall_decided": 1.0,
+          "End_to_end_recall": 1.0,
+          "Negative_alert_rate": 0.7083333333333334,
+          "Coverage": 1.0,
+          "Unknown_rate": 0.0,
+          "Error_rate": 0.0,
+          "binary_complete": true,
+          "execution_complete": true,
+          "record_count": 48,
+          "missing_count": 0,
+          "status_counts": {
+            "success": 48
+          },
+          "reports_with_evidence_flags": 44,
+          "evidence_flag_counts": {
+            "citation_mismatch": 78
+          },
+          "api_calls": 48,
+          "latency_total_seconds": 242.40378999698441,
+          "latency_mean_seconds": 5.050078958270508,
+          "latency_median_seconds": 4.279856729503081,
+          "latency_observed_records": 48,
+          "input_tokens": 45133,
+          "input_tokens_observed_records": 48,
+          "output_tokens": 38613,
+          "output_tokens_observed_records": 48,
+          "total_tokens": 83746,
+          "total_tokens_observed_records": 48,
+          "api_calls_from_terminal_records": 48,
+          "model_calls": 48,
+          "request_failures": 0,
+          "request_unresolved": 0,
+          "usage_unobserved_attempts": 0,
+          "completed_response_attempts": 48,
+          "usage_source": "request_ledger",
+          "input_tokens_observed_attempts": 48,
+          "output_tokens_observed_attempts": 48,
+          "total_tokens_observed_attempts": 48
+        },
+        {
+          "strategy_id": "G4",
+          "repeat_index": 0,
+          "TP": 23,
+          "TN": 13,
+          "FP": 10,
+          "FN": 0,
+          "U_pos": 1,
+          "U_neg": 1,
+          "E_pos": 0,
+          "E_neg": 0,
+          "N_pos": 24,
+          "N_neg": 24,
+          "N": 48,
+          "FPR": null,
+          "Recall": null,
+          "FPR_decided": 0.43478260869565216,
+          "Recall_decided": 1.0,
+          "End_to_end_recall": 0.9583333333333334,
+          "Negative_alert_rate": 0.4166666666666667,
+          "Coverage": 0.9583333333333334,
+          "Unknown_rate": 0.041666666666666664,
+          "Error_rate": 0.0,
+          "binary_complete": false,
+          "execution_complete": true,
+          "record_count": 48,
+          "missing_count": 0,
+          "status_counts": {
+            "success": 48
+          },
+          "reports_with_evidence_flags": 46,
+          "evidence_flag_counts": {
+            "citation_mismatch": 96
+          },
+          "api_calls": 48,
+          "latency_total_seconds": 410.35121383600926,
+          "latency_mean_seconds": 8.548983621583526,
+          "latency_median_seconds": 6.53268318749906,
+          "latency_observed_records": 48,
+          "input_tokens": 57649,
+          "input_tokens_observed_records": 48,
+          "output_tokens": 52519,
+          "output_tokens_observed_records": 48,
+          "total_tokens": 110168,
+          "total_tokens_observed_records": 48,
+          "api_calls_from_terminal_records": 48,
+          "model_calls": 48,
+          "request_failures": 0,
+          "request_unresolved": 0,
+          "usage_unobserved_attempts": 0,
+          "completed_response_attempts": 48,
+          "usage_source": "request_ledger",
+          "input_tokens_observed_attempts": 48,
+          "output_tokens_observed_attempts": 48,
+          "total_tokens_observed_attempts": 48
+        },
+        {
+          "strategy_id": "S1",
+          "repeat_index": 0,
+          "TP": 23,
+          "TN": 13,
+          "FP": 11,
+          "FN": 1,
+          "U_pos": 0,
+          "U_neg": 0,
+          "E_pos": 0,
+          "E_neg": 0,
+          "N_pos": 24,
+          "N_neg": 24,
+          "N": 48,
+          "FPR": 0.4583333333333333,
+          "Recall": 0.9583333333333334,
+          "FPR_decided": 0.4583333333333333,
+          "Recall_decided": 0.9583333333333334,
+          "End_to_end_recall": 0.9583333333333334,
+          "Negative_alert_rate": 0.4583333333333333,
+          "Coverage": 1.0,
+          "Unknown_rate": 0.0,
+          "Error_rate": 0.0,
+          "binary_complete": true,
+          "execution_complete": true,
+          "record_count": 48,
+          "missing_count": 0,
+          "status_counts": {
+            "success": 48
+          },
+          "reports_with_evidence_flags": 44,
+          "evidence_flag_counts": {
+            "citation_mismatch": 77
+          },
+          "api_calls": 48,
+          "latency_total_seconds": 223.0489336269966,
+          "latency_mean_seconds": 4.6468527838957625,
+          "latency_median_seconds": 4.054118958993058,
+          "latency_observed_records": 48,
+          "input_tokens": 46213,
+          "input_tokens_observed_records": 48,
+          "output_tokens": 32047,
+          "output_tokens_observed_records": 48,
+          "total_tokens": 78260,
+          "total_tokens_observed_records": 48,
+          "api_calls_from_terminal_records": 48,
+          "model_calls": 48,
+          "request_failures": 0,
+          "request_unresolved": 0,
+          "usage_unobserved_attempts": 0,
+          "completed_response_attempts": 48,
+          "usage_source": "request_ledger",
+          "input_tokens_observed_attempts": 48,
+          "output_tokens_observed_attempts": 48,
+          "total_tokens_observed_attempts": 48
+        }
+      ],
+      "strategy_summaries": [
+        {
+          "strategy_id": "B0",
+          "repeat_count": 1,
+          "unique_sample_count": 48,
+          "sample_count_per_repeat": {
+            "0": 48
+          },
+          "rates": {
+            "FPR": {
+              "mean": 0.7083333333333334,
+              "min": 0.7083333333333334,
+              "max": 0.7083333333333334,
+              "defined_runs": 1,
+              "total_runs": 1
+            },
+            "Recall": {
+              "mean": 1.0,
+              "min": 1.0,
+              "max": 1.0,
+              "defined_runs": 1,
+              "total_runs": 1
+            },
+            "FPR_decided": {
+              "mean": 0.7083333333333334,
+              "min": 0.7083333333333334,
+              "max": 0.7083333333333334,
+              "defined_runs": 1,
+              "total_runs": 1
+            },
+            "Recall_decided": {
+              "mean": 1.0,
+              "min": 1.0,
+              "max": 1.0,
+              "defined_runs": 1,
+              "total_runs": 1
+            },
+            "End_to_end_recall": {
+              "mean": 1.0,
+              "min": 1.0,
+              "max": 1.0,
+              "defined_runs": 1,
+              "total_runs": 1
+            },
+            "Negative_alert_rate": {
+              "mean": 0.7083333333333334,
+              "min": 0.7083333333333334,
+              "max": 0.7083333333333334,
+              "defined_runs": 1,
+              "total_runs": 1
+            },
+            "Coverage": {
+              "mean": 1.0,
+              "min": 1.0,
+              "max": 1.0,
+              "defined_runs": 1,
+              "total_runs": 1
+            },
+            "Unknown_rate": {
+              "mean": 0.0,
+              "min": 0.0,
+              "max": 0.0,
+              "defined_runs": 1,
+              "total_runs": 1
+            },
+            "Error_rate": {
+              "mean": 0.0,
+              "min": 0.0,
+              "max": 0.0,
+              "defined_runs": 1,
+              "total_runs": 1
+            }
+          }
+        },
+        {
+          "strategy_id": "G4",
+          "repeat_count": 1,
+          "unique_sample_count": 48,
+          "sample_count_per_repeat": {
+            "0": 48
+          },
+          "rates": {
+            "FPR": {
+              "mean": null,
+              "min": null,
+              "max": null,
+              "defined_runs": 0,
+              "total_runs": 1
+            },
+            "Recall": {
+              "mean": null,
+              "min": null,
+              "max": null,
+              "defined_runs": 0,
+              "total_runs": 1
+            },
+            "FPR_decided": {
+              "mean": 0.43478260869565216,
+              "min": 0.43478260869565216,
+              "max": 0.43478260869565216,
+              "defined_runs": 1,
+              "total_runs": 1
+            },
+            "Recall_decided": {
+              "mean": 1.0,
+              "min": 1.0,
+              "max": 1.0,
+              "defined_runs": 1,
+              "total_runs": 1
+            },
+            "End_to_end_recall": {
+              "mean": 0.9583333333333334,
+              "min": 0.9583333333333334,
+              "max": 0.9583333333333334,
+              "defined_runs": 1,
+              "total_runs": 1
+            },
+            "Negative_alert_rate": {
+              "mean": 0.4166666666666667,
+              "min": 0.4166666666666667,
+              "max": 0.4166666666666667,
+              "defined_runs": 1,
+              "total_runs": 1
+            },
+            "Coverage": {
+              "mean": 0.9583333333333334,
+              "min": 0.9583333333333334,
+              "max": 0.9583333333333334,
+              "defined_runs": 1,
+              "total_runs": 1
+            },
+            "Unknown_rate": {
+              "mean": 0.041666666666666664,
+              "min": 0.041666666666666664,
+              "max": 0.041666666666666664,
+              "defined_runs": 1,
+              "total_runs": 1
+            },
+            "Error_rate": {
+              "mean": 0.0,
+              "min": 0.0,
+              "max": 0.0,
+              "defined_runs": 1,
+              "total_runs": 1
+            }
+          }
+        },
+        {
+          "strategy_id": "S1",
+          "repeat_count": 1,
+          "unique_sample_count": 48,
+          "sample_count_per_repeat": {
+            "0": 48
+          },
+          "rates": {
+            "FPR": {
+              "mean": 0.4583333333333333,
+              "min": 0.4583333333333333,
+              "max": 0.4583333333333333,
+              "defined_runs": 1,
+              "total_runs": 1
+            },
+            "Recall": {
+              "mean": 0.9583333333333334,
+              "min": 0.9583333333333334,
+              "max": 0.9583333333333334,
+              "defined_runs": 1,
+              "total_runs": 1
+            },
+            "FPR_decided": {
+              "mean": 0.4583333333333333,
+              "min": 0.4583333333333333,
+              "max": 0.4583333333333333,
+              "defined_runs": 1,
+              "total_runs": 1
+            },
+            "Recall_decided": {
+              "mean": 0.9583333333333334,
+              "min": 0.9583333333333334,
+              "max": 0.9583333333333334,
+              "defined_runs": 1,
+              "total_runs": 1
+            },
+            "End_to_end_recall": {
+              "mean": 0.9583333333333334,
+              "min": 0.9583333333333334,
+              "max": 0.9583333333333334,
+              "defined_runs": 1,
+              "total_runs": 1
+            },
+            "Negative_alert_rate": {
+              "mean": 0.4583333333333333,
+              "min": 0.4583333333333333,
+              "max": 0.4583333333333333,
+              "defined_runs": 1,
+              "total_runs": 1
+            },
+            "Coverage": {
+              "mean": 1.0,
+              "min": 1.0,
+              "max": 1.0,
+              "defined_runs": 1,
+              "total_runs": 1
+            },
+            "Unknown_rate": {
+              "mean": 0.0,
+              "min": 0.0,
+              "max": 0.0,
+              "defined_runs": 1,
+              "total_runs": 1
+            },
+            "Error_rate": {
+              "mean": 0.0,
+              "min": 0.0,
+              "max": 0.0,
+              "defined_runs": 1,
+              "total_runs": 1
+            }
+          }
+        }
+      ],
+      "totals": {
+        "expected_evaluations": 144,
+        "recorded_evaluations": 144,
+        "missing_evaluations": 0,
+        "unique_sample_count": 48,
+        "strategy_count": 3,
+        "strategy_repeat_groups": 3
+      },
+      "request_accounting": {
+        "source": "request_ledger",
+        "model_calls_started": 144,
+        "live_api_calls_started": 144,
+        "unresolved_attempts": 0,
+        "failed_attempts": 0,
+        "usage_unobserved_attempts": 0,
+        "usage_note": "Token sums cover provider-reported usage only. Failed or interrupted requests may incur unobserved usage. Latency fields summarize completed responses, not wall time or retry backoff."
+      }
+    },
+    {
+      "run_id": "exp2_gpt54mini_reasoning_med_20261124",
+      "mode": "live",
+      "requested_model": "gpt-5.4-mini-2026-03-17",
+      "provider": "openai_responses",
+      "protocol_hash": "a0ecb4cd478f726899bbf7d4f7cc9391092078c803c25a649d347cae7369fc88",
+      "view_id": "C_only",
+      "selection_rule": "Saved language is C",
+      "actual_sample_count": 36,
+      "sample_ids": [
+        "s001",
+        "s002",
+        "s003",
+        "s004",
+        "s005",
+        "s006",
+        "s007",
+        "s008",
+        "s009",
+        "s010",
+        "s011",
+        "s012",
+        "s013",
+        "s014",
+        "s015",
+        "s016",
+        "s017",
+        "s018",
+        "s019",
+        "s020",
+        "s021",
+        "s022",
+        "s023",
+        "s024",
+        "s025",
+        "s026",
+        "s027",
+        "s028",
+        "s029",
+        "s030",
+        "s031",
+        "s032",
+        "s033",
+        "s034",
+        "s035",
+        "s036"
+      ],
+      "target_cwes": [
+        "CWE-190",
+        "CWE-22",
+        "CWE-416",
+        "CWE-476",
+        "CWE-77",
+        "CWE-787"
+      ],
+      "languages": [
+        "C"
+      ],
+      "groups": [
+        {
+          "strategy_id": "B0",
+          "repeat_index": 0,
+          "TP": 18,
+          "TN": 2,
+          "FP": 16,
+          "FN": 0,
+          "U_pos": 0,
+          "U_neg": 0,
+          "E_pos": 0,
+          "E_neg": 0,
+          "N_pos": 18,
+          "N_neg": 18,
+          "N": 36,
+          "FPR": 0.8888888888888888,
+          "Recall": 1.0,
+          "FPR_decided": 0.8888888888888888,
+          "Recall_decided": 1.0,
+          "End_to_end_recall": 1.0,
+          "Negative_alert_rate": 0.8888888888888888,
+          "Coverage": 1.0,
+          "Unknown_rate": 0.0,
+          "Error_rate": 0.0,
+          "binary_complete": true,
+          "execution_complete": true,
+          "record_count": 36,
+          "missing_count": 0,
+          "status_counts": {
+            "success": 36
+          },
+          "reports_with_evidence_flags": 35,
+          "evidence_flag_counts": {
+            "citation_mismatch": 64
+          },
+          "api_calls": 36,
+          "latency_total_seconds": 184.58101645798888,
+          "latency_mean_seconds": 5.127250457166358,
+          "latency_median_seconds": 4.344211729498056,
+          "latency_observed_records": 36,
+          "input_tokens": 35275,
+          "input_tokens_observed_records": 36,
+          "output_tokens": 32889,
+          "output_tokens_observed_records": 36,
+          "total_tokens": 68164,
+          "total_tokens_observed_records": 36,
+          "api_calls_from_terminal_records": 36,
+          "model_calls": 36,
+          "request_failures": 0,
+          "request_unresolved": 0,
+          "usage_unobserved_attempts": 0,
+          "completed_response_attempts": 36,
+          "usage_source": "request_ledger",
+          "input_tokens_observed_attempts": 36,
+          "output_tokens_observed_attempts": 36,
+          "total_tokens_observed_attempts": 36
+        },
+        {
+          "strategy_id": "G4",
+          "repeat_index": 0,
+          "TP": 17,
+          "TN": 8,
+          "FP": 10,
+          "FN": 0,
+          "U_pos": 1,
+          "U_neg": 0,
+          "E_pos": 0,
+          "E_neg": 0,
+          "N_pos": 18,
+          "N_neg": 18,
+          "N": 36,
+          "FPR": null,
+          "Recall": null,
+          "FPR_decided": 0.5555555555555556,
+          "Recall_decided": 1.0,
+          "End_to_end_recall": 0.9444444444444444,
+          "Negative_alert_rate": 0.5555555555555556,
+          "Coverage": 0.9722222222222222,
+          "Unknown_rate": 0.027777777777777776,
+          "Error_rate": 0.0,
+          "binary_complete": false,
+          "execution_complete": true,
+          "record_count": 36,
+          "missing_count": 0,
+          "status_counts": {
+            "success": 36
+          },
+          "reports_with_evidence_flags": 36,
+          "evidence_flag_counts": {
+            "citation_mismatch": 76
+          },
+          "api_calls": 36,
+          "latency_total_seconds": 344.3374832529953,
+          "latency_mean_seconds": 9.564930090360981,
+          "latency_median_seconds": 7.289911020998261,
+          "latency_observed_records": 36,
+          "input_tokens": 44689,
+          "input_tokens_observed_records": 36,
+          "output_tokens": 45697,
+          "output_tokens_observed_records": 36,
+          "total_tokens": 90386,
+          "total_tokens_observed_records": 36,
+          "api_calls_from_terminal_records": 36,
+          "model_calls": 36,
+          "request_failures": 0,
+          "request_unresolved": 0,
+          "usage_unobserved_attempts": 0,
+          "completed_response_attempts": 36,
+          "usage_source": "request_ledger",
+          "input_tokens_observed_attempts": 36,
+          "output_tokens_observed_attempts": 36,
+          "total_tokens_observed_attempts": 36
+        },
+        {
+          "strategy_id": "S1",
+          "repeat_index": 0,
+          "TP": 17,
+          "TN": 8,
+          "FP": 10,
+          "FN": 1,
+          "U_pos": 0,
+          "U_neg": 0,
+          "E_pos": 0,
+          "E_neg": 0,
+          "N_pos": 18,
+          "N_neg": 18,
+          "N": 36,
+          "FPR": 0.5555555555555556,
+          "Recall": 0.9444444444444444,
+          "FPR_decided": 0.5555555555555556,
+          "Recall_decided": 0.9444444444444444,
+          "End_to_end_recall": 0.9444444444444444,
+          "Negative_alert_rate": 0.5555555555555556,
+          "Coverage": 1.0,
+          "Unknown_rate": 0.0,
+          "Error_rate": 0.0,
+          "binary_complete": true,
+          "execution_complete": true,
+          "record_count": 36,
+          "missing_count": 0,
+          "status_counts": {
+            "success": 36
+          },
+          "reports_with_evidence_flags": 34,
+          "evidence_flag_counts": {
+            "citation_mismatch": 62
+          },
+          "api_calls": 36,
+          "latency_total_seconds": 177.06461567002407,
+          "latency_mean_seconds": 4.918461546389557,
+          "latency_median_seconds": 4.061777500493918,
+          "latency_observed_records": 36,
+          "input_tokens": 36103,
+          "input_tokens_observed_records": 36,
+          "output_tokens": 26562,
+          "output_tokens_observed_records": 36,
+          "total_tokens": 62665,
+          "total_tokens_observed_records": 36,
+          "api_calls_from_terminal_records": 36,
+          "model_calls": 36,
+          "request_failures": 0,
+          "request_unresolved": 0,
+          "usage_unobserved_attempts": 0,
+          "completed_response_attempts": 36,
+          "usage_source": "request_ledger",
+          "input_tokens_observed_attempts": 36,
+          "output_tokens_observed_attempts": 36,
+          "total_tokens_observed_attempts": 36
+        }
+      ],
+      "strategy_summaries": [
+        {
+          "strategy_id": "B0",
+          "repeat_count": 1,
+          "unique_sample_count": 36,
+          "sample_count_per_repeat": {
+            "0": 36
+          },
+          "rates": {
+            "FPR": {
+              "mean": 0.8888888888888888,
+              "min": 0.8888888888888888,
+              "max": 0.8888888888888888,
+              "defined_runs": 1,
+              "total_runs": 1
+            },
+            "Recall": {
+              "mean": 1.0,
+              "min": 1.0,
+              "max": 1.0,
+              "defined_runs": 1,
+              "total_runs": 1
+            },
+            "FPR_decided": {
+              "mean": 0.8888888888888888,
+              "min": 0.8888888888888888,
+              "max": 0.8888888888888888,
+              "defined_runs": 1,
+              "total_runs": 1
+            },
+            "Recall_decided": {
+              "mean": 1.0,
+              "min": 1.0,
+              "max": 1.0,
+              "defined_runs": 1,
+              "total_runs": 1
+            },
+            "End_to_end_recall": {
+              "mean": 1.0,
+              "min": 1.0,
+              "max": 1.0,
+              "defined_runs": 1,
+              "total_runs": 1
+            },
+            "Negative_alert_rate": {
+              "mean": 0.8888888888888888,
+              "min": 0.8888888888888888,
+              "max": 0.8888888888888888,
+              "defined_runs": 1,
+              "total_runs": 1
+            },
+            "Coverage": {
+              "mean": 1.0,
+              "min": 1.0,
+              "max": 1.0,
+              "defined_runs": 1,
+              "total_runs": 1
+            },
+            "Unknown_rate": {
+              "mean": 0.0,
+              "min": 0.0,
+              "max": 0.0,
+              "defined_runs": 1,
+              "total_runs": 1
+            },
+            "Error_rate": {
+              "mean": 0.0,
+              "min": 0.0,
+              "max": 0.0,
+              "defined_runs": 1,
+              "total_runs": 1
+            }
+          }
+        },
+        {
+          "strategy_id": "G4",
+          "repeat_count": 1,
+          "unique_sample_count": 36,
+          "sample_count_per_repeat": {
+            "0": 36
+          },
+          "rates": {
+            "FPR": {
+              "mean": null,
+              "min": null,
+              "max": null,
+              "defined_runs": 0,
+              "total_runs": 1
+            },
+            "Recall": {
+              "mean": null,
+              "min": null,
+              "max": null,
+              "defined_runs": 0,
+              "total_runs": 1
+            },
+            "FPR_decided": {
+              "mean": 0.5555555555555556,
+              "min": 0.5555555555555556,
+              "max": 0.5555555555555556,
+              "defined_runs": 1,
+              "total_runs": 1
+            },
+            "Recall_decided": {
+              "mean": 1.0,
+              "min": 1.0,
+              "max": 1.0,
+              "defined_runs": 1,
+              "total_runs": 1
+            },
+            "End_to_end_recall": {
+              "mean": 0.9444444444444444,
+              "min": 0.9444444444444444,
+              "max": 0.9444444444444444,
+              "defined_runs": 1,
+              "total_runs": 1
+            },
+            "Negative_alert_rate": {
+              "mean": 0.5555555555555556,
+              "min": 0.5555555555555556,
+              "max": 0.5555555555555556,
+              "defined_runs": 1,
+              "total_runs": 1
+            },
+            "Coverage": {
+              "mean": 0.9722222222222222,
+              "min": 0.9722222222222222,
+              "max": 0.9722222222222222,
+              "defined_runs": 1,
+              "total_runs": 1
+            },
+            "Unknown_rate": {
+              "mean": 0.027777777777777776,
+              "min": 0.027777777777777776,
+              "max": 0.027777777777777776,
+              "defined_runs": 1,
+              "total_runs": 1
+            },
+            "Error_rate": {
+              "mean": 0.0,
+              "min": 0.0,
+              "max": 0.0,
+              "defined_runs": 1,
+              "total_runs": 1
+            }
+          }
+        },
+        {
+          "strategy_id": "S1",
+          "repeat_count": 1,
+          "unique_sample_count": 36,
+          "sample_count_per_repeat": {
+            "0": 36
+          },
+          "rates": {
+            "FPR": {
+              "mean": 0.5555555555555556,
+              "min": 0.5555555555555556,
+              "max": 0.5555555555555556,
+              "defined_runs": 1,
+              "total_runs": 1
+            },
+            "Recall": {
+              "mean": 0.9444444444444444,
+              "min": 0.9444444444444444,
+              "max": 0.9444444444444444,
+              "defined_runs": 1,
+              "total_runs": 1
+            },
+            "FPR_decided": {
+              "mean": 0.5555555555555556,
+              "min": 0.5555555555555556,
+              "max": 0.5555555555555556,
+              "defined_runs": 1,
+              "total_runs": 1
+            },
+            "Recall_decided": {
+              "mean": 0.9444444444444444,
+              "min": 0.9444444444444444,
+              "max": 0.9444444444444444,
+              "defined_runs": 1,
+              "total_runs": 1
+            },
+            "End_to_end_recall": {
+              "mean": 0.9444444444444444,
+              "min": 0.9444444444444444,
+              "max": 0.9444444444444444,
+              "defined_runs": 1,
+              "total_runs": 1
+            },
+            "Negative_alert_rate": {
+              "mean": 0.5555555555555556,
+              "min": 0.5555555555555556,
+              "max": 0.5555555555555556,
+              "defined_runs": 1,
+              "total_runs": 1
+            },
+            "Coverage": {
+              "mean": 1.0,
+              "min": 1.0,
+              "max": 1.0,
+              "defined_runs": 1,
+              "total_runs": 1
+            },
+            "Unknown_rate": {
+              "mean": 0.0,
+              "min": 0.0,
+              "max": 0.0,
+              "defined_runs": 1,
+              "total_runs": 1
+            },
+            "Error_rate": {
+              "mean": 0.0,
+              "min": 0.0,
+              "max": 0.0,
+              "defined_runs": 1,
+              "total_runs": 1
+            }
+          }
+        }
+      ],
+      "totals": {
+        "expected_evaluations": 108,
+        "recorded_evaluations": 108,
+        "missing_evaluations": 0,
+        "unique_sample_count": 36,
+        "strategy_count": 3,
+        "strategy_repeat_groups": 3
+      },
+      "request_accounting": {
+        "source": "request_ledger",
+        "model_calls_started": 108,
+        "live_api_calls_started": 108,
+        "unresolved_attempts": 0,
+        "failed_attempts": 0,
+        "usage_unobserved_attempts": 0,
+        "usage_note": "Token sums cover provider-reported usage only. Failed or interrupted requests may incur unobserved usage. Latency fields summarize completed responses, not wall time or retry backoff."
+      }
+    },
+    {
+      "run_id": "exp2_gpt54mini_reasoning_med_20261124",
+      "mode": "live",
+      "requested_model": "gpt-5.4-mini-2026-03-17",
+      "provider": "openai_responses",
+      "protocol_hash": "a0ecb4cd478f726899bbf7d4f7cc9391092078c803c25a649d347cae7369fc88",
+      "view_id": "shared_cwes_22_77_79",
+      "selection_rule": "Target CWE is 22, 77 or 79; not the first 18 records",
+      "actual_sample_count": 18,
+      "sample_ids": [
+        "s007",
+        "s008",
+        "s009",
+        "s010",
+        "s011",
+        "s012",
+        "s025",
+        "s026",
+        "s027",
+        "s028",
+        "s029",
+        "s030",
+        "s037",
+        "s038",
+        "s039",
+        "s040",
+        "s041",
+        "s042"
+      ],
+      "target_cwes": [
+        "CWE-22",
+        "CWE-77",
+        "CWE-79"
+      ],
+      "languages": [
+        "C",
+        "Python"
+      ],
+      "groups": [
+        {
+          "strategy_id": "B0",
+          "repeat_index": 0,
+          "TP": 9,
+          "TN": 2,
+          "FP": 7,
+          "FN": 0,
+          "U_pos": 0,
+          "U_neg": 0,
+          "E_pos": 0,
+          "E_neg": 0,
+          "N_pos": 9,
+          "N_neg": 9,
+          "N": 18,
+          "FPR": 0.7777777777777778,
+          "Recall": 1.0,
+          "FPR_decided": 0.7777777777777778,
+          "Recall_decided": 1.0,
+          "End_to_end_recall": 1.0,
+          "Negative_alert_rate": 0.7777777777777778,
+          "Coverage": 1.0,
+          "Unknown_rate": 0.0,
+          "Error_rate": 0.0,
+          "binary_complete": true,
+          "execution_complete": true,
+          "record_count": 18,
+          "missing_count": 0,
+          "status_counts": {
+            "success": 18
+          },
+          "reports_with_evidence_flags": 17,
+          "evidence_flag_counts": {
+            "citation_mismatch": 32
+          },
+          "api_calls": 18,
+          "latency_total_seconds": 86.84828195802402,
+          "latency_mean_seconds": 4.824904553223557,
+          "latency_median_seconds": 4.685396875007427,
+          "latency_observed_records": 18,
+          "input_tokens": 17409,
+          "input_tokens_observed_records": 18,
+          "output_tokens": 13096,
+          "output_tokens_observed_records": 18,
+          "total_tokens": 30505,
+          "total_tokens_observed_records": 18,
+          "api_calls_from_terminal_records": 18,
+          "model_calls": 18,
+          "request_failures": 0,
+          "request_unresolved": 0,
+          "usage_unobserved_attempts": 0,
+          "completed_response_attempts": 18,
+          "usage_source": "request_ledger",
+          "input_tokens_observed_attempts": 18,
+          "output_tokens_observed_attempts": 18,
+          "total_tokens_observed_attempts": 18
+        },
+        {
+          "strategy_id": "G4",
+          "repeat_index": 0,
+          "TP": 9,
+          "TN": 5,
+          "FP": 3,
+          "FN": 0,
+          "U_pos": 0,
+          "U_neg": 1,
+          "E_pos": 0,
+          "E_neg": 0,
+          "N_pos": 9,
+          "N_neg": 9,
+          "N": 18,
+          "FPR": null,
+          "Recall": null,
+          "FPR_decided": 0.375,
+          "Recall_decided": 1.0,
+          "End_to_end_recall": 1.0,
+          "Negative_alert_rate": 0.3333333333333333,
+          "Coverage": 0.9444444444444444,
+          "Unknown_rate": 0.05555555555555555,
+          "Error_rate": 0.0,
+          "binary_complete": false,
+          "execution_complete": true,
+          "record_count": 18,
+          "missing_count": 0,
+          "status_counts": {
+            "success": 18
+          },
+          "reports_with_evidence_flags": 18,
+          "evidence_flag_counts": {
+            "citation_mismatch": 37
+          },
+          "api_calls": 18,
+          "latency_total_seconds": 155.64354779401037,
+          "latency_mean_seconds": 8.64686376633391,
+          "latency_median_seconds": 7.073383541501244,
+          "latency_observed_records": 18,
+          "input_tokens": 22053,
+          "input_tokens_observed_records": 18,
+          "output_tokens": 21511,
+          "output_tokens_observed_records": 18,
+          "total_tokens": 43564,
+          "total_tokens_observed_records": 18,
+          "api_calls_from_terminal_records": 18,
+          "model_calls": 18,
+          "request_failures": 0,
+          "request_unresolved": 0,
+          "usage_unobserved_attempts": 0,
+          "completed_response_attempts": 18,
+          "usage_source": "request_ledger",
+          "input_tokens_observed_attempts": 18,
+          "output_tokens_observed_attempts": 18,
+          "total_tokens_observed_attempts": 18
+        },
+        {
+          "strategy_id": "S1",
+          "repeat_index": 0,
+          "TP": 8,
+          "TN": 5,
+          "FP": 4,
+          "FN": 1,
+          "U_pos": 0,
+          "U_neg": 0,
+          "E_pos": 0,
+          "E_neg": 0,
+          "N_pos": 9,
+          "N_neg": 9,
+          "N": 18,
+          "FPR": 0.4444444444444444,
+          "Recall": 0.8888888888888888,
+          "FPR_decided": 0.4444444444444444,
+          "Recall_decided": 0.8888888888888888,
+          "End_to_end_recall": 0.8888888888888888,
+          "Negative_alert_rate": 0.4444444444444444,
+          "Coverage": 1.0,
+          "Unknown_rate": 0.0,
+          "Error_rate": 0.0,
+          "binary_complete": true,
+          "execution_complete": true,
+          "record_count": 18,
+          "missing_count": 0,
+          "status_counts": {
+            "success": 18
+          },
+          "reports_with_evidence_flags": 16,
+          "evidence_flag_counts": {
+            "citation_mismatch": 28
+          },
+          "api_calls": 18,
+          "latency_total_seconds": 99.58531874895561,
+          "latency_mean_seconds": 5.532517708275312,
+          "latency_median_seconds": 4.317130041497876,
+          "latency_observed_records": 18,
+          "input_tokens": 17781,
+          "input_tokens_observed_records": 18,
+          "output_tokens": 13136,
+          "output_tokens_observed_records": 18,
+          "total_tokens": 30917,
+          "total_tokens_observed_records": 18,
+          "api_calls_from_terminal_records": 18,
+          "model_calls": 18,
+          "request_failures": 0,
+          "request_unresolved": 0,
+          "usage_unobserved_attempts": 0,
+          "completed_response_attempts": 18,
+          "usage_source": "request_ledger",
+          "input_tokens_observed_attempts": 18,
+          "output_tokens_observed_attempts": 18,
+          "total_tokens_observed_attempts": 18
+        }
+      ],
+      "strategy_summaries": [
+        {
+          "strategy_id": "B0",
+          "repeat_count": 1,
+          "unique_sample_count": 18,
+          "sample_count_per_repeat": {
+            "0": 18
+          },
+          "rates": {
+            "FPR": {
+              "mean": 0.7777777777777778,
+              "min": 0.7777777777777778,
+              "max": 0.7777777777777778,
+              "defined_runs": 1,
+              "total_runs": 1
+            },
+            "Recall": {
+              "mean": 1.0,
+              "min": 1.0,
+              "max": 1.0,
+              "defined_runs": 1,
+              "total_runs": 1
+            },
+            "FPR_decided": {
+              "mean": 0.7777777777777778,
+              "min": 0.7777777777777778,
+              "max": 0.7777777777777778,
+              "defined_runs": 1,
+              "total_runs": 1
+            },
+            "Recall_decided": {
+              "mean": 1.0,
+              "min": 1.0,
+              "max": 1.0,
+              "defined_runs": 1,
+              "total_runs": 1
+            },
+            "End_to_end_recall": {
+              "mean": 1.0,
+              "min": 1.0,
+              "max": 1.0,
+              "defined_runs": 1,
+              "total_runs": 1
+            },
+            "Negative_alert_rate": {
+              "mean": 0.7777777777777778,
+              "min": 0.7777777777777778,
+              "max": 0.7777777777777778,
+              "defined_runs": 1,
+              "total_runs": 1
+            },
+            "Coverage": {
+              "mean": 1.0,
+              "min": 1.0,
+              "max": 1.0,
+              "defined_runs": 1,
+              "total_runs": 1
+            },
+            "Unknown_rate": {
+              "mean": 0.0,
+              "min": 0.0,
+              "max": 0.0,
+              "defined_runs": 1,
+              "total_runs": 1
+            },
+            "Error_rate": {
+              "mean": 0.0,
+              "min": 0.0,
+              "max": 0.0,
+              "defined_runs": 1,
+              "total_runs": 1
+            }
+          }
+        },
+        {
+          "strategy_id": "G4",
+          "repeat_count": 1,
+          "unique_sample_count": 18,
+          "sample_count_per_repeat": {
+            "0": 18
+          },
+          "rates": {
+            "FPR": {
+              "mean": null,
+              "min": null,
+              "max": null,
+              "defined_runs": 0,
+              "total_runs": 1
+            },
+            "Recall": {
+              "mean": null,
+              "min": null,
+              "max": null,
+              "defined_runs": 0,
+              "total_runs": 1
+            },
+            "FPR_decided": {
+              "mean": 0.375,
+              "min": 0.375,
+              "max": 0.375,
+              "defined_runs": 1,
+              "total_runs": 1
+            },
+            "Recall_decided": {
+              "mean": 1.0,
+              "min": 1.0,
+              "max": 1.0,
+              "defined_runs": 1,
+              "total_runs": 1
+            },
+            "End_to_end_recall": {
+              "mean": 1.0,
+              "min": 1.0,
+              "max": 1.0,
+              "defined_runs": 1,
+              "total_runs": 1
+            },
+            "Negative_alert_rate": {
+              "mean": 0.3333333333333333,
+              "min": 0.3333333333333333,
+              "max": 0.3333333333333333,
+              "defined_runs": 1,
+              "total_runs": 1
+            },
+            "Coverage": {
+              "mean": 0.9444444444444444,
+              "min": 0.9444444444444444,
+              "max": 0.9444444444444444,
+              "defined_runs": 1,
+              "total_runs": 1
+            },
+            "Unknown_rate": {
+              "mean": 0.05555555555555555,
+              "min": 0.05555555555555555,
+              "max": 0.05555555555555555,
+              "defined_runs": 1,
+              "total_runs": 1
+            },
+            "Error_rate": {
+              "mean": 0.0,
+              "min": 0.0,
+              "max": 0.0,
+              "defined_runs": 1,
+              "total_runs": 1
+            }
+          }
+        },
+        {
+          "strategy_id": "S1",
+          "repeat_count": 1,
+          "unique_sample_count": 18,
+          "sample_count_per_repeat": {
+            "0": 18
+          },
+          "rates": {
+            "FPR": {
+              "mean": 0.4444444444444444,
+              "min": 0.4444444444444444,
+              "max": 0.4444444444444444,
+              "defined_runs": 1,
+              "total_runs": 1
+            },
+            "Recall": {
+              "mean": 0.8888888888888888,
+              "min": 0.8888888888888888,
+              "max": 0.8888888888888888,
+              "defined_runs": 1,
+              "total_runs": 1
+            },
+            "FPR_decided": {
+              "mean": 0.4444444444444444,
+              "min": 0.4444444444444444,
+              "max": 0.4444444444444444,
+              "defined_runs": 1,
+              "total_runs": 1
+            },
+            "Recall_decided": {
+              "mean": 0.8888888888888888,
+              "min": 0.8888888888888888,
+              "max": 0.8888888888888888,
+              "defined_runs": 1,
+              "total_runs": 1
+            },
+            "End_to_end_recall": {
+              "mean": 0.8888888888888888,
+              "min": 0.8888888888888888,
+              "max": 0.8888888888888888,
+              "defined_runs": 1,
+              "total_runs": 1
+            },
+            "Negative_alert_rate": {
+              "mean": 0.4444444444444444,
+              "min": 0.4444444444444444,
+              "max": 0.4444444444444444,
+              "defined_runs": 1,
+              "total_runs": 1
+            },
+            "Coverage": {
+              "mean": 1.0,
+              "min": 1.0,
+              "max": 1.0,
+              "defined_runs": 1,
+              "total_runs": 1
+            },
+            "Unknown_rate": {
+              "mean": 0.0,
+              "min": 0.0,
+              "max": 0.0,
+              "defined_runs": 1,
+              "total_runs": 1
+            },
+            "Error_rate": {
+              "mean": 0.0,
+              "min": 0.0,
+              "max": 0.0,
+              "defined_runs": 1,
+              "total_runs": 1
+            }
+          }
+        }
+      ],
+      "totals": {
+        "expected_evaluations": 54,
+        "recorded_evaluations": 54,
+        "missing_evaluations": 0,
+        "unique_sample_count": 18,
+        "strategy_count": 3,
+        "strategy_repeat_groups": 3
+      },
+      "request_accounting": {
+        "source": "request_ledger",
+        "model_calls_started": 54,
+        "live_api_calls_started": 54,
+        "unresolved_attempts": 0,
+        "failed_attempts": 0,
+        "usage_unobserved_attempts": 0,
+        "usage_note": "Token sums cover provider-reported usage only. Failed or interrupted requests may incur unobserved usage. Latency fields summarize completed responses, not wall time or retry backoff."
+      }
+    },
+    {
+      "run_id": "exp2_gpt54mini_reasoning_med_20261124",
+      "mode": "live",
+      "requested_model": "gpt-5.4-mini-2026-03-17",
+      "provider": "openai_responses",
+      "protocol_hash": "a0ecb4cd478f726899bbf7d4f7cc9391092078c803c25a649d347cae7369fc88",
+      "view_id": "CWE-190",
+      "selection_rule": "Target CWE is CWE-190",
+      "actual_sample_count": 6,
+      "sample_ids": [
+        "s001",
+        "s002",
+        "s003",
+        "s004",
+        "s005",
+        "s006"
+      ],
+      "target_cwes": [
+        "CWE-190"
+      ],
+      "languages": [
+        "C"
+      ],
+      "groups": [
+        {
+          "strategy_id": "B0",
+          "repeat_index": 0,
+          "TP": 3,
+          "TN": 0,
+          "FP": 3,
+          "FN": 0,
+          "U_pos": 0,
+          "U_neg": 0,
+          "E_pos": 0,
+          "E_neg": 0,
+          "N_pos": 3,
+          "N_neg": 3,
+          "N": 6,
+          "FPR": 1.0,
+          "Recall": 1.0,
+          "FPR_decided": 1.0,
+          "Recall_decided": 1.0,
+          "End_to_end_recall": 1.0,
+          "Negative_alert_rate": 1.0,
+          "Coverage": 1.0,
+          "Unknown_rate": 0.0,
+          "Error_rate": 0.0,
+          "binary_complete": true,
+          "execution_complete": true,
+          "record_count": 6,
+          "missing_count": 0,
+          "status_counts": {
+            "success": 6
+          },
+          "reports_with_evidence_flags": 6,
+          "evidence_flag_counts": {
+            "citation_mismatch": 8
+          },
+          "api_calls": 6,
+          "latency_total_seconds": 37.02734225000313,
+          "latency_mean_seconds": 6.171223708333855,
+          "latency_median_seconds": 5.775385333501617,
+          "latency_observed_records": 6,
+          "input_tokens": 5319,
+          "input_tokens_observed_records": 6,
+          "output_tokens": 7254,
+          "output_tokens_observed_records": 6,
+          "total_tokens": 12573,
+          "total_tokens_observed_records": 6,
+          "api_calls_from_terminal_records": 6,
+          "model_calls": 6,
+          "request_failures": 0,
+          "request_unresolved": 0,
+          "usage_unobserved_attempts": 0,
+          "completed_response_attempts": 6,
+          "usage_source": "request_ledger",
+          "input_tokens_observed_attempts": 6,
+          "output_tokens_observed_attempts": 6,
+          "total_tokens_observed_attempts": 6
+        },
+        {
+          "strategy_id": "G4",
+          "repeat_index": 0,
+          "TP": 2,
+          "TN": 0,
+          "FP": 3,
+          "FN": 0,
+          "U_pos": 1,
+          "U_neg": 0,
+          "E_pos": 0,
+          "E_neg": 0,
+          "N_pos": 3,
+          "N_neg": 3,
+          "N": 6,
+          "FPR": null,
+          "Recall": null,
+          "FPR_decided": 1.0,
+          "Recall_decided": 1.0,
+          "End_to_end_recall": 0.6666666666666666,
+          "Negative_alert_rate": 1.0,
+          "Coverage": 0.8333333333333334,
+          "Unknown_rate": 0.16666666666666666,
+          "Error_rate": 0.0,
+          "binary_complete": false,
+          "execution_complete": true,
+          "record_count": 6,
+          "missing_count": 0,
+          "status_counts": {
+            "success": 6
+          },
+          "reports_with_evidence_flags": 6,
+          "evidence_flag_counts": {
+            "citation_mismatch": 12
+          },
+          "api_calls": 6,
+          "latency_total_seconds": 116.23078833399632,
+          "latency_mean_seconds": 19.37179805566605,
+          "latency_median_seconds": 15.255636062996928,
+          "latency_observed_records": 6,
+          "input_tokens": 6915,
+          "input_tokens_observed_records": 6,
+          "output_tokens": 14073,
+          "output_tokens_observed_records": 6,
+          "total_tokens": 20988,
+          "total_tokens_observed_records": 6,
+          "api_calls_from_terminal_records": 6,
+          "model_calls": 6,
+          "request_failures": 0,
+          "request_unresolved": 0,
+          "usage_unobserved_attempts": 0,
+          "completed_response_attempts": 6,
+          "usage_source": "request_ledger",
+          "input_tokens_observed_attempts": 6,
+          "output_tokens_observed_attempts": 6,
+          "total_tokens_observed_attempts": 6
+        },
+        {
+          "strategy_id": "S1",
+          "repeat_index": 0,
+          "TP": 3,
+          "TN": 0,
+          "FP": 3,
+          "FN": 0,
+          "U_pos": 0,
+          "U_neg": 0,
+          "E_pos": 0,
+          "E_neg": 0,
+          "N_pos": 3,
+          "N_neg": 3,
+          "N": 6,
+          "FPR": 1.0,
+          "Recall": 1.0,
+          "FPR_decided": 1.0,
+          "Recall_decided": 1.0,
+          "End_to_end_recall": 1.0,
+          "Negative_alert_rate": 1.0,
+          "Coverage": 1.0,
+          "Unknown_rate": 0.0,
+          "Error_rate": 0.0,
+          "binary_complete": true,
+          "execution_complete": true,
+          "record_count": 6,
+          "missing_count": 0,
+          "status_counts": {
+            "success": 6
+          },
+          "reports_with_evidence_flags": 6,
+          "evidence_flag_counts": {
+            "citation_mismatch": 12
+          },
+          "api_calls": 6,
+          "latency_total_seconds": 30.63951912599441,
+          "latency_mean_seconds": 5.106586520999069,
+          "latency_median_seconds": 4.347368437505793,
+          "latency_observed_records": 6,
+          "input_tokens": 5475,
+          "input_tokens_observed_records": 6,
+          "output_tokens": 6214,
+          "output_tokens_observed_records": 6,
+          "total_tokens": 11689,
+          "total_tokens_observed_records": 6,
+          "api_calls_from_terminal_records": 6,
+          "model_calls": 6,
+          "request_failures": 0,
+          "request_unresolved": 0,
+          "usage_unobserved_attempts": 0,
+          "completed_response_attempts": 6,
+          "usage_source": "request_ledger",
+          "input_tokens_observed_attempts": 6,
+          "output_tokens_observed_attempts": 6,
+          "total_tokens_observed_attempts": 6
+        }
+      ],
+      "strategy_summaries": [
+        {
+          "strategy_id": "B0",
+          "repeat_count": 1,
+          "unique_sample_count": 6,
+          "sample_count_per_repeat": {
+            "0": 6
+          },
+          "rates": {
+            "FPR": {
+              "mean": 1.0,
+              "min": 1.0,
+              "max": 1.0,
+              "defined_runs": 1,
+              "total_runs": 1
+            },
+            "Recall": {
+              "mean": 1.0,
+              "min": 1.0,
+              "max": 1.0,
+              "defined_runs": 1,
+              "total_runs": 1
+            },
+            "FPR_decided": {
+              "mean": 1.0,
+              "min": 1.0,
+              "max": 1.0,
+              "defined_runs": 1,
+              "total_runs": 1
+            },
+            "Recall_decided": {
+              "mean": 1.0,
+              "min": 1.0,
+              "max": 1.0,
+              "defined_runs": 1,
+              "total_runs": 1
+            },
+            "End_to_end_recall": {
+              "mean": 1.0,
+              "min": 1.0,
+              "max": 1.0,
+              "defined_runs": 1,
+              "total_runs": 1
+            },
+            "Negative_alert_rate": {
+              "mean": 1.0,
+              "min": 1.0,
+              "max": 1.0,
+              "defined_runs": 1,
+              "total_runs": 1
+            },
+            "Coverage": {
+              "mean": 1.0,
+              "min": 1.0,
+              "max": 1.0,
+              "defined_runs": 1,
+              "total_runs": 1
+            },
+            "Unknown_rate": {
+              "mean": 0.0,
+              "min": 0.0,
+              "max": 0.0,
+              "defined_runs": 1,
+              "total_runs": 1
+            },
+            "Error_rate": {
+              "mean": 0.0,
+              "min": 0.0,
+              "max": 0.0,
+              "defined_runs": 1,
+              "total_runs": 1
+            }
+          }
+        },
+        {
+          "strategy_id": "G4",
+          "repeat_count": 1,
+          "unique_sample_count": 6,
+          "sample_count_per_repeat": {
+            "0": 6
+          },
+          "rates": {
+            "FPR": {
+              "mean": null,
+              "min": null,
+              "max": null,
+              "defined_runs": 0,
+              "total_runs": 1
+            },
+            "Recall": {
+              "mean": null,
+              "min": null,
+              "max": null,
+              "defined_runs": 0,
+              "total_runs": 1
+            },
+            "FPR_decided": {
+              "mean": 1.0,
+              "min": 1.0,
+              "max": 1.0,
+              "defined_runs": 1,
+              "total_runs": 1
+            },
+            "Recall_decided": {
+              "mean": 1.0,
+              "min": 1.0,
+              "max": 1.0,
+              "defined_runs": 1,
+              "total_runs": 1
+            },
+            "End_to_end_recall": {
+              "mean": 0.6666666666666666,
+              "min": 0.6666666666666666,
+              "max": 0.6666666666666666,
+              "defined_runs": 1,
+              "total_runs": 1
+            },
+            "Negative_alert_rate": {
+              "mean": 1.0,
+              "min": 1.0,
+              "max": 1.0,
+              "defined_runs": 1,
+              "total_runs": 1
+            },
+            "Coverage": {
+              "mean": 0.8333333333333334,
+              "min": 0.8333333333333334,
+              "max": 0.8333333333333334,
+              "defined_runs": 1,
+              "total_runs": 1
+            },
+            "Unknown_rate": {
+              "mean": 0.16666666666666666,
+              "min": 0.16666666666666666,
+              "max": 0.16666666666666666,
+              "defined_runs": 1,
+              "total_runs": 1
+            },
+            "Error_rate": {
+              "mean": 0.0,
+              "min": 0.0,
+              "max": 0.0,
+              "defined_runs": 1,
+              "total_runs": 1
+            }
+          }
+        },
+        {
+          "strategy_id": "S1",
+          "repeat_count": 1,
+          "unique_sample_count": 6,
+          "sample_count_per_repeat": {
+            "0": 6
+          },
+          "rates": {
+            "FPR": {
+              "mean": 1.0,
+              "min": 1.0,
+              "max": 1.0,
+              "defined_runs": 1,
+              "total_runs": 1
+            },
+            "Recall": {
+              "mean": 1.0,
+              "min": 1.0,
+              "max": 1.0,
+              "defined_runs": 1,
+              "total_runs": 1
+            },
+            "FPR_decided": {
+              "mean": 1.0,
+              "min": 1.0,
+              "max": 1.0,
+              "defined_runs": 1,
+              "total_runs": 1
+            },
+            "Recall_decided": {
+              "mean": 1.0,
+              "min": 1.0,
+              "max": 1.0,
+              "defined_runs": 1,
+              "total_runs": 1
+            },
+            "End_to_end_recall": {
+              "mean": 1.0,
+              "min": 1.0,
+              "max": 1.0,
+              "defined_runs": 1,
+              "total_runs": 1
+            },
+            "Negative_alert_rate": {
+              "mean": 1.0,
+              "min": 1.0,
+              "max": 1.0,
+              "defined_runs": 1,
+              "total_runs": 1
+            },
+            "Coverage": {
+              "mean": 1.0,
+              "min": 1.0,
+              "max": 1.0,
+              "defined_runs": 1,
+              "total_runs": 1
+            },
+            "Unknown_rate": {
+              "mean": 0.0,
+              "min": 0.0,
+              "max": 0.0,
+              "defined_runs": 1,
+              "total_runs": 1
+            },
+            "Error_rate": {
+              "mean": 0.0,
+              "min": 0.0,
+              "max": 0.0,
+              "defined_runs": 1,
+              "total_runs": 1
+            }
+          }
+        }
+      ],
+      "totals": {
+        "expected_evaluations": 18,
+        "recorded_evaluations": 18,
+        "missing_evaluations": 0,
+        "unique_sample_count": 6,
+        "strategy_count": 3,
+        "strategy_repeat_groups": 3
+      },
+      "request_accounting": {
+        "source": "request_ledger",
+        "model_calls_started": 18,
+        "live_api_calls_started": 18,
+        "unresolved_attempts": 0,
+        "failed_attempts": 0,
+        "usage_unobserved_attempts": 0,
+        "usage_note": "Token sums cover provider-reported usage only. Failed or interrupted requests may incur unobserved usage. Latency fields summarize completed responses, not wall time or retry backoff."
+      }
+    },
+    {
+      "run_id": "exp2_gpt54mini_reasoning_med_20261124",
+      "mode": "live",
+      "requested_model": "gpt-5.4-mini-2026-03-17",
+      "provider": "openai_responses",
+      "protocol_hash": "a0ecb4cd478f726899bbf7d4f7cc9391092078c803c25a649d347cae7369fc88",
+      "view_id": "CWE-22",
+      "selection_rule": "Target CWE is CWE-22",
+      "actual_sample_count": 6,
+      "sample_ids": [
+        "s007",
+        "s008",
+        "s009",
+        "s010",
+        "s011",
+        "s012"
+      ],
+      "target_cwes": [
+        "CWE-22"
+      ],
+      "languages": [
+        "C"
+      ],
+      "groups": [
+        {
+          "strategy_id": "B0",
+          "repeat_index": 0,
+          "TP": 3,
+          "TN": 0,
+          "FP": 3,
+          "FN": 0,
+          "U_pos": 0,
+          "U_neg": 0,
+          "E_pos": 0,
+          "E_neg": 0,
+          "N_pos": 3,
+          "N_neg": 3,
+          "N": 6,
+          "FPR": 1.0,
+          "Recall": 1.0,
+          "FPR_decided": 1.0,
+          "Recall_decided": 1.0,
+          "End_to_end_recall": 1.0,
+          "Negative_alert_rate": 1.0,
+          "Coverage": 1.0,
+          "Unknown_rate": 0.0,
+          "Error_rate": 0.0,
+          "binary_complete": true,
+          "execution_complete": true,
+          "record_count": 6,
+          "missing_count": 0,
+          "status_counts": {
+            "success": 6
+          },
+          "reports_with_evidence_flags": 6,
+          "evidence_flag_counts": {
+            "citation_mismatch": 11
+          },
+          "api_calls": 6,
+          "latency_total_seconds": 31.099353500001598,
+          "latency_mean_seconds": 5.183225583333599,
+          "latency_median_seconds": 5.548365750502853,
+          "latency_observed_records": 6,
+          "input_tokens": 6634,
+          "input_tokens_observed_records": 6,
+          "output_tokens": 5317,
+          "output_tokens_observed_records": 6,
+          "total_tokens": 11951,
+          "total_tokens_observed_records": 6,
+          "api_calls_from_terminal_records": 6,
+          "model_calls": 6,
+          "request_failures": 0,
+          "request_unresolved": 0,
+          "usage_unobserved_attempts": 0,
+          "completed_response_attempts": 6,
+          "usage_source": "request_ledger",
+          "input_tokens_observed_attempts": 6,
+          "output_tokens_observed_attempts": 6,
+          "total_tokens_observed_attempts": 6
+        },
+        {
+          "strategy_id": "G4",
+          "repeat_index": 0,
+          "TP": 3,
+          "TN": 3,
+          "FP": 0,
+          "FN": 0,
+          "U_pos": 0,
+          "U_neg": 0,
+          "E_pos": 0,
+          "E_neg": 0,
+          "N_pos": 3,
+          "N_neg": 3,
+          "N": 6,
+          "FPR": 0.0,
+          "Recall": 1.0,
+          "FPR_decided": 0.0,
+          "Recall_decided": 1.0,
+          "End_to_end_recall": 1.0,
+          "Negative_alert_rate": 0.0,
+          "Coverage": 1.0,
+          "Unknown_rate": 0.0,
+          "Error_rate": 0.0,
+          "binary_complete": true,
+          "execution_complete": true,
+          "record_count": 6,
+          "missing_count": 0,
+          "status_counts": {
+            "success": 6
+          },
+          "reports_with_evidence_flags": 6,
+          "evidence_flag_counts": {
+            "citation_mismatch": 13
+          },
+          "api_calls": 6,
+          "latency_total_seconds": 86.7642080430087,
+          "latency_mean_seconds": 14.46070134050145,
+          "latency_median_seconds": 13.112620229498134,
+          "latency_observed_records": 6,
+          "input_tokens": 8176,
+          "input_tokens_observed_records": 6,
+          "output_tokens": 10798,
+          "output_tokens_observed_records": 6,
+          "total_tokens": 18974,
+          "total_tokens_observed_records": 6,
+          "api_calls_from_terminal_records": 6,
+          "model_calls": 6,
+          "request_failures": 0,
+          "request_unresolved": 0,
+          "usage_unobserved_attempts": 0,
+          "completed_response_attempts": 6,
+          "usage_source": "request_ledger",
+          "input_tokens_observed_attempts": 6,
+          "output_tokens_observed_attempts": 6,
+          "total_tokens_observed_attempts": 6
+        },
+        {
+          "strategy_id": "S1",
+          "repeat_index": 0,
+          "TP": 2,
+          "TN": 3,
+          "FP": 0,
+          "FN": 1,
+          "U_pos": 0,
+          "U_neg": 0,
+          "E_pos": 0,
+          "E_neg": 0,
+          "N_pos": 3,
+          "N_neg": 3,
+          "N": 6,
+          "FPR": 0.0,
+          "Recall": 0.6666666666666666,
+          "FPR_decided": 0.0,
+          "Recall_decided": 0.6666666666666666,
+          "End_to_end_recall": 0.6666666666666666,
+          "Negative_alert_rate": 0.0,
+          "Coverage": 1.0,
+          "Unknown_rate": 0.0,
+          "Error_rate": 0.0,
+          "binary_complete": true,
+          "execution_complete": true,
+          "record_count": 6,
+          "missing_count": 0,
+          "status_counts": {
+            "success": 6
+          },
+          "reports_with_evidence_flags": 6,
+          "evidence_flag_counts": {
+            "citation_mismatch": 10
+          },
+          "api_calls": 6,
+          "latency_total_seconds": 52.030686957994476,
+          "latency_mean_seconds": 8.671781159665747,
+          "latency_median_seconds": 8.748294395496487,
+          "latency_observed_records": 6,
+          "input_tokens": 6754,
+          "input_tokens_observed_records": 6,
+          "output_tokens": 6690,
+          "output_tokens_observed_records": 6,
+          "total_tokens": 13444,
+          "total_tokens_observed_records": 6,
+          "api_calls_from_terminal_records": 6,
+          "model_calls": 6,
+          "request_failures": 0,
+          "request_unresolved": 0,
+          "usage_unobserved_attempts": 0,
+          "completed_response_attempts": 6,
+          "usage_source": "request_ledger",
+          "input_tokens_observed_attempts": 6,
+          "output_tokens_observed_attempts": 6,
+          "total_tokens_observed_attempts": 6
+        }
+      ],
+      "strategy_summaries": [
+        {
+          "strategy_id": "B0",
+          "repeat_count": 1,
+          "unique_sample_count": 6,
+          "sample_count_per_repeat": {
+            "0": 6
+          },
+          "rates": {
+            "FPR": {
+              "mean": 1.0,
+              "min": 1.0,
+              "max": 1.0,
+              "defined_runs": 1,
+              "total_runs": 1
+            },
+            "Recall": {
+              "mean": 1.0,
+              "min": 1.0,
+              "max": 1.0,
+              "defined_runs": 1,
+              "total_runs": 1
+            },
+            "FPR_decided": {
+              "mean": 1.0,
+              "min": 1.0,
+              "max": 1.0,
+              "defined_runs": 1,
+              "total_runs": 1
+            },
+            "Recall_decided": {
+              "mean": 1.0,
+              "min": 1.0,
+              "max": 1.0,
+              "defined_runs": 1,
+              "total_runs": 1
+            },
+            "End_to_end_recall": {
+              "mean": 1.0,
+              "min": 1.0,
+              "max": 1.0,
+              "defined_runs": 1,
+              "total_runs": 1
+            },
+            "Negative_alert_rate": {
+              "mean": 1.0,
+              "min": 1.0,
+              "max": 1.0,
+              "defined_runs": 1,
+              "total_runs": 1
+            },
+            "Coverage": {
+              "mean": 1.0,
+              "min": 1.0,
+              "max": 1.0,
+              "defined_runs": 1,
+              "total_runs": 1
+            },
+            "Unknown_rate": {
+              "mean": 0.0,
+              "min": 0.0,
+              "max": 0.0,
+              "defined_runs": 1,
+              "total_runs": 1
+            },
+            "Error_rate": {
+              "mean": 0.0,
+              "min": 0.0,
+              "max": 0.0,
+              "defined_runs": 1,
+              "total_runs": 1
+            }
+          }
+        },
+        {
+          "strategy_id": "G4",
+          "repeat_count": 1,
+          "unique_sample_count": 6,
+          "sample_count_per_repeat": {
+            "0": 6
+          },
+          "rates": {
+            "FPR": {
+              "mean": 0.0,
+              "min": 0.0,
+              "max": 0.0,
+              "defined_runs": 1,
+              "total_runs": 1
+            },
+            "Recall": {
+              "mean": 1.0,
+              "min": 1.0,
+              "max": 1.0,
+              "defined_runs": 1,
+              "total_runs": 1
+            },
+            "FPR_decided": {
+              "mean": 0.0,
+              "min": 0.0,
+              "max": 0.0,
+              "defined_runs": 1,
+              "total_runs": 1
+            },
+            "Recall_decided": {
+              "mean": 1.0,
+              "min": 1.0,
+              "max": 1.0,
+              "defined_runs": 1,
+              "total_runs": 1
+            },
+            "End_to_end_recall": {
+              "mean": 1.0,
+              "min": 1.0,
+              "max": 1.0,
+              "defined_runs": 1,
+              "total_runs": 1
+            },
+            "Negative_alert_rate": {
+              "mean": 0.0,
+              "min": 0.0,
+              "max": 0.0,
+              "defined_runs": 1,
+              "total_runs": 1
+            },
+            "Coverage": {
+              "mean": 1.0,
+              "min": 1.0,
+              "max": 1.0,
+              "defined_runs": 1,
+              "total_runs": 1
+            },
+            "Unknown_rate": {
+              "mean": 0.0,
+              "min": 0.0,
+              "max": 0.0,
+              "defined_runs": 1,
+              "total_runs": 1
+            },
+            "Error_rate": {
+              "mean": 0.0,
+              "min": 0.0,
+              "max": 0.0,
+              "defined_runs": 1,
+              "total_runs": 1
+            }
+          }
+        },
+        {
+          "strategy_id": "S1",
+          "repeat_count": 1,
+          "unique_sample_count": 6,
+          "sample_count_per_repeat": {
+            "0": 6
+          },
+          "rates": {
+            "FPR": {
+              "mean": 0.0,
+              "min": 0.0,
+              "max": 0.0,
+              "defined_runs": 1,
+              "total_runs": 1
+            },
+            "Recall": {
+              "mean": 0.6666666666666666,
+              "min": 0.6666666666666666,
+              "max": 0.6666666666666666,
+              "defined_runs": 1,
+              "total_runs": 1
+            },
+            "FPR_decided": {
+              "mean": 0.0,
+              "min": 0.0,
+              "max": 0.0,
+              "defined_runs": 1,
+              "total_runs": 1
+            },
+            "Recall_decided": {
+              "mean": 0.6666666666666666,
+              "min": 0.6666666666666666,
+              "max": 0.6666666666666666,
+              "defined_runs": 1,
+              "total_runs": 1
+            },
+            "End_to_end_recall": {
+              "mean": 0.6666666666666666,
+              "min": 0.6666666666666666,
+              "max": 0.6666666666666666,
+              "defined_runs": 1,
+              "total_runs": 1
+            },
+            "Negative_alert_rate": {
+              "mean": 0.0,
+              "min": 0.0,
+              "max": 0.0,
+              "defined_runs": 1,
+              "total_runs": 1
+            },
+            "Coverage": {
+              "mean": 1.0,
+              "min": 1.0,
+              "max": 1.0,
+              "defined_runs": 1,
+              "total_runs": 1
+            },
+            "Unknown_rate": {
+              "mean": 0.0,
+              "min": 0.0,
+              "max": 0.0,
+              "defined_runs": 1,
+              "total_runs": 1
+            },
+            "Error_rate": {
+              "mean": 0.0,
+              "min": 0.0,
+              "max": 0.0,
+              "defined_runs": 1,
+              "total_runs": 1
+            }
+          }
+        }
+      ],
+      "totals": {
+        "expected_evaluations": 18,
+        "recorded_evaluations": 18,
+        "missing_evaluations": 0,
+        "unique_sample_count": 6,
+        "strategy_count": 3,
+        "strategy_repeat_groups": 3
+      },
+      "request_accounting": {
+        "source": "request_ledger",
+        "model_calls_started": 18,
+        "live_api_calls_started": 18,
+        "unresolved_attempts": 0,
+        "failed_attempts": 0,
+        "usage_unobserved_attempts": 0,
+        "usage_note": "Token sums cover provider-reported usage only. Failed or interrupted requests may incur unobserved usage. Latency fields summarize completed responses, not wall time or retry backoff."
+      }
+    },
+    {
+      "run_id": "exp2_gpt54mini_reasoning_med_20261124",
+      "mode": "live",
+      "requested_model": "gpt-5.4-mini-2026-03-17",
+      "provider": "openai_responses",
+      "protocol_hash": "a0ecb4cd478f726899bbf7d4f7cc9391092078c803c25a649d347cae7369fc88",
+      "view_id": "CWE-416",
+      "selection_rule": "Target CWE is CWE-416",
+      "actual_sample_count": 6,
+      "sample_ids": [
+        "s013",
+        "s014",
+        "s015",
+        "s016",
+        "s017",
+        "s018"
+      ],
+      "target_cwes": [
+        "CWE-416"
+      ],
+      "languages": [
+        "C"
+      ],
+      "groups": [
+        {
+          "strategy_id": "B0",
+          "repeat_index": 0,
+          "TP": 3,
+          "TN": 0,
+          "FP": 3,
+          "FN": 0,
+          "U_pos": 0,
+          "U_neg": 0,
+          "E_pos": 0,
+          "E_neg": 0,
+          "N_pos": 3,
+          "N_neg": 3,
+          "N": 6,
+          "FPR": 1.0,
+          "Recall": 1.0,
+          "FPR_decided": 1.0,
+          "Recall_decided": 1.0,
+          "End_to_end_recall": 1.0,
+          "Negative_alert_rate": 1.0,
+          "Coverage": 1.0,
+          "Unknown_rate": 0.0,
+          "Error_rate": 0.0,
+          "binary_complete": true,
+          "execution_complete": true,
+          "record_count": 6,
+          "missing_count": 0,
+          "status_counts": {
+            "success": 6
+          },
+          "reports_with_evidence_flags": 6,
+          "evidence_flag_counts": {
+            "citation_mismatch": 14
+          },
+          "api_calls": 6,
+          "latency_total_seconds": 37.56857849899097,
+          "latency_mean_seconds": 6.261429749831829,
+          "latency_median_seconds": 3.813584228999389,
+          "latency_observed_records": 6,
+          "input_tokens": 6099,
+          "input_tokens_observed_records": 6,
+          "output_tokens": 6332,
+          "output_tokens_observed_records": 6,
+          "total_tokens": 12431,
+          "total_tokens_observed_records": 6,
+          "api_calls_from_terminal_records": 6,
+          "model_calls": 6,
+          "request_failures": 0,
+          "request_unresolved": 0,
+          "usage_unobserved_attempts": 0,
+          "completed_response_attempts": 6,
+          "usage_source": "request_ledger",
+          "input_tokens_observed_attempts": 6,
+          "output_tokens_observed_attempts": 6,
+          "total_tokens_observed_attempts": 6
+        },
+        {
+          "strategy_id": "G4",
+          "repeat_index": 0,
+          "TP": 3,
+          "TN": 3,
+          "FP": 0,
+          "FN": 0,
+          "U_pos": 0,
+          "U_neg": 0,
+          "E_pos": 0,
+          "E_neg": 0,
+          "N_pos": 3,
+          "N_neg": 3,
+          "N": 6,
+          "FPR": 0.0,
+          "Recall": 1.0,
+          "FPR_decided": 0.0,
+          "Recall_decided": 1.0,
+          "End_to_end_recall": 1.0,
+          "Negative_alert_rate": 0.0,
+          "Coverage": 1.0,
+          "Unknown_rate": 0.0,
+          "Error_rate": 0.0,
+          "binary_complete": true,
+          "execution_complete": true,
+          "record_count": 6,
+          "missing_count": 0,
+          "status_counts": {
+            "success": 6
+          },
+          "reports_with_evidence_flags": 6,
+          "evidence_flag_counts": {
+            "citation_mismatch": 16
+          },
+          "api_calls": 6,
+          "latency_total_seconds": 34.73185104201548,
+          "latency_mean_seconds": 5.788641840335913,
+          "latency_median_seconds": 4.805142250006611,
+          "latency_observed_records": 6,
+          "input_tokens": 7659,
+          "input_tokens_observed_records": 6,
+          "output_tokens": 3505,
+          "output_tokens_observed_records": 6,
+          "total_tokens": 11164,
+          "total_tokens_observed_records": 6,
+          "api_calls_from_terminal_records": 6,
+          "model_calls": 6,
+          "request_failures": 0,
+          "request_unresolved": 0,
+          "usage_unobserved_attempts": 0,
+          "completed_response_attempts": 6,
+          "usage_source": "request_ledger",
+          "input_tokens_observed_attempts": 6,
+          "output_tokens_observed_attempts": 6,
+          "total_tokens_observed_attempts": 6
+        },
+        {
+          "strategy_id": "S1",
+          "repeat_index": 0,
+          "TP": 3,
+          "TN": 3,
+          "FP": 0,
+          "FN": 0,
+          "U_pos": 0,
+          "U_neg": 0,
+          "E_pos": 0,
+          "E_neg": 0,
+          "N_pos": 3,
+          "N_neg": 3,
+          "N": 6,
+          "FPR": 0.0,
+          "Recall": 1.0,
+          "FPR_decided": 0.0,
+          "Recall_decided": 1.0,
+          "End_to_end_recall": 1.0,
+          "Negative_alert_rate": 0.0,
+          "Coverage": 1.0,
+          "Unknown_rate": 0.0,
+          "Error_rate": 0.0,
+          "binary_complete": true,
+          "execution_complete": true,
+          "record_count": 6,
+          "missing_count": 0,
+          "status_counts": {
+            "success": 6
+          },
+          "reports_with_evidence_flags": 6,
+          "evidence_flag_counts": {
+            "citation_mismatch": 13
+          },
+          "api_calls": 6,
+          "latency_total_seconds": 18.127781125018373,
+          "latency_mean_seconds": 3.0212968541697287,
+          "latency_median_seconds": 2.626257229007024,
+          "latency_observed_records": 6,
+          "input_tokens": 6231,
+          "input_tokens_observed_records": 6,
+          "output_tokens": 2737,
+          "output_tokens_observed_records": 6,
+          "total_tokens": 8968,
+          "total_tokens_observed_records": 6,
+          "api_calls_from_terminal_records": 6,
+          "model_calls": 6,
+          "request_failures": 0,
+          "request_unresolved": 0,
+          "usage_unobserved_attempts": 0,
+          "completed_response_attempts": 6,
+          "usage_source": "request_ledger",
+          "input_tokens_observed_attempts": 6,
+          "output_tokens_observed_attempts": 6,
+          "total_tokens_observed_attempts": 6
+        }
+      ],
+      "strategy_summaries": [
+        {
+          "strategy_id": "B0",
+          "repeat_count": 1,
+          "unique_sample_count": 6,
+          "sample_count_per_repeat": {
+            "0": 6
+          },
+          "rates": {
+            "FPR": {
+              "mean": 1.0,
+              "min": 1.0,
+              "max": 1.0,
+              "defined_runs": 1,
+              "total_runs": 1
+            },
+            "Recall": {
+              "mean": 1.0,
+              "min": 1.0,
+              "max": 1.0,
+              "defined_runs": 1,
+              "total_runs": 1
+            },
+            "FPR_decided": {
+              "mean": 1.0,
+              "min": 1.0,
+              "max": 1.0,
+              "defined_runs": 1,
+              "total_runs": 1
+            },
+            "Recall_decided": {
+              "mean": 1.0,
+              "min": 1.0,
+              "max": 1.0,
+              "defined_runs": 1,
+              "total_runs": 1
+            },
+            "End_to_end_recall": {
+              "mean": 1.0,
+              "min": 1.0,
+              "max": 1.0,
+              "defined_runs": 1,
+              "total_runs": 1
+            },
+            "Negative_alert_rate": {
+              "mean": 1.0,
+              "min": 1.0,
+              "max": 1.0,
+              "defined_runs": 1,
+              "total_runs": 1
+            },
+            "Coverage": {
+              "mean": 1.0,
+              "min": 1.0,
+              "max": 1.0,
+              "defined_runs": 1,
+              "total_runs": 1
+            },
+            "Unknown_rate": {
+              "mean": 0.0,
+              "min": 0.0,
+              "max": 0.0,
+              "defined_runs": 1,
+              "total_runs": 1
+            },
+            "Error_rate": {
+              "mean": 0.0,
+              "min": 0.0,
+              "max": 0.0,
+              "defined_runs": 1,
+              "total_runs": 1
+            }
+          }
+        },
+        {
+          "strategy_id": "G4",
+          "repeat_count": 1,
+          "unique_sample_count": 6,
+          "sample_count_per_repeat": {
+            "0": 6
+          },
+          "rates": {
+            "FPR": {
+              "mean": 0.0,
+              "min": 0.0,
+              "max": 0.0,
+              "defined_runs": 1,
+              "total_runs": 1
+            },
+            "Recall": {
+              "mean": 1.0,
+              "min": 1.0,
+              "max": 1.0,
+              "defined_runs": 1,
+              "total_runs": 1
+            },
+            "FPR_decided": {
+              "mean": 0.0,
+              "min": 0.0,
+              "max": 0.0,
+              "defined_runs": 1,
+              "total_runs": 1
+            },
+            "Recall_decided": {
+              "mean": 1.0,
+              "min": 1.0,
+              "max": 1.0,
+              "defined_runs": 1,
+              "total_runs": 1
+            },
+            "End_to_end_recall": {
+              "mean": 1.0,
+              "min": 1.0,
+              "max": 1.0,
+              "defined_runs": 1,
+              "total_runs": 1
+            },
+            "Negative_alert_rate": {
+              "mean": 0.0,
+              "min": 0.0,
+              "max": 0.0,
+              "defined_runs": 1,
+              "total_runs": 1
+            },
+            "Coverage": {
+              "mean": 1.0,
+              "min": 1.0,
+              "max": 1.0,
+              "defined_runs": 1,
+              "total_runs": 1
+            },
+            "Unknown_rate": {
+              "mean": 0.0,
+              "min": 0.0,
+              "max": 0.0,
+              "defined_runs": 1,
+              "total_runs": 1
+            },
+            "Error_rate": {
+              "mean": 0.0,
+              "min": 0.0,
+              "max": 0.0,
+              "defined_runs": 1,
+              "total_runs": 1
+            }
+          }
+        },
+        {
+          "strategy_id": "S1",
+          "repeat_count": 1,
+          "unique_sample_count": 6,
+          "sample_count_per_repeat": {
+            "0": 6
+          },
+          "rates": {
+            "FPR": {
+              "mean": 0.0,
+              "min": 0.0,
+              "max": 0.0,
+              "defined_runs": 1,
+              "total_runs": 1
+            },
+            "Recall": {
+              "mean": 1.0,
+              "min": 1.0,
+              "max": 1.0,
+              "defined_runs": 1,
+              "total_runs": 1
+            },
+            "FPR_decided": {
+              "mean": 0.0,
+              "min": 0.0,
+              "max": 0.0,
+              "defined_runs": 1,
+              "total_runs": 1
+            },
+            "Recall_decided": {
+              "mean": 1.0,
+              "min": 1.0,
+              "max": 1.0,
+              "defined_runs": 1,
+              "total_runs": 1
+            },
+            "End_to_end_recall": {
+              "mean": 1.0,
+              "min": 1.0,
+              "max": 1.0,
+              "defined_runs": 1,
+              "total_runs": 1
+            },
+            "Negative_alert_rate": {
+              "mean": 0.0,
+              "min": 0.0,
+              "max": 0.0,
+              "defined_runs": 1,
+              "total_runs": 1
+            },
+            "Coverage": {
+              "mean": 1.0,
+              "min": 1.0,
+              "max": 1.0,
+              "defined_runs": 1,
+              "total_runs": 1
+            },
+            "Unknown_rate": {
+              "mean": 0.0,
+              "min": 0.0,
+              "max": 0.0,
+              "defined_runs": 1,
+              "total_runs": 1
+            },
+            "Error_rate": {
+              "mean": 0.0,
+              "min": 0.0,
+              "max": 0.0,
+              "defined_runs": 1,
+              "total_runs": 1
+            }
+          }
+        }
+      ],
+      "totals": {
+        "expected_evaluations": 18,
+        "recorded_evaluations": 18,
+        "missing_evaluations": 0,
+        "unique_sample_count": 6,
+        "strategy_count": 3,
+        "strategy_repeat_groups": 3
+      },
+      "request_accounting": {
+        "source": "request_ledger",
+        "model_calls_started": 18,
+        "live_api_calls_started": 18,
+        "unresolved_attempts": 0,
+        "failed_attempts": 0,
+        "usage_unobserved_attempts": 0,
+        "usage_note": "Token sums cover provider-reported usage only. Failed or interrupted requests may incur unobserved usage. Latency fields summarize completed responses, not wall time or retry backoff."
+      }
+    },
+    {
+      "run_id": "exp2_gpt54mini_reasoning_med_20261124",
+      "mode": "live",
+      "requested_model": "gpt-5.4-mini-2026-03-17",
+      "provider": "openai_responses",
+      "protocol_hash": "a0ecb4cd478f726899bbf7d4f7cc9391092078c803c25a649d347cae7369fc88",
+      "view_id": "CWE-476",
+      "selection_rule": "Target CWE is CWE-476",
+      "actual_sample_count": 6,
+      "sample_ids": [
+        "s019",
+        "s020",
+        "s021",
+        "s022",
+        "s023",
+        "s024"
+      ],
+      "target_cwes": [
+        "CWE-476"
+      ],
+      "languages": [
+        "C"
+      ],
+      "groups": [
+        {
+          "strategy_id": "B0",
+          "repeat_index": 0,
+          "TP": 3,
+          "TN": 0,
+          "FP": 3,
+          "FN": 0,
+          "U_pos": 0,
+          "U_neg": 0,
+          "E_pos": 0,
+          "E_neg": 0,
+          "N_pos": 3,
+          "N_neg": 3,
+          "N": 6,
+          "FPR": 1.0,
+          "Recall": 1.0,
+          "FPR_decided": 1.0,
+          "Recall_decided": 1.0,
+          "End_to_end_recall": 1.0,
+          "Negative_alert_rate": 1.0,
+          "Coverage": 1.0,
+          "Unknown_rate": 0.0,
+          "Error_rate": 0.0,
+          "binary_complete": true,
+          "execution_complete": true,
+          "record_count": 6,
+          "missing_count": 0,
+          "status_counts": {
+            "success": 6
+          },
+          "reports_with_evidence_flags": 6,
+          "evidence_flag_counts": {
+            "citation_mismatch": 11
+          },
+          "api_calls": 6,
+          "latency_total_seconds": 27.830611625002348,
+          "latency_mean_seconds": 4.638435270833725,
+          "latency_median_seconds": 4.5709358749954845,
+          "latency_observed_records": 6,
+          "input_tokens": 5855,
+          "input_tokens_observed_records": 6,
+          "output_tokens": 5101,
+          "output_tokens_observed_records": 6,
+          "total_tokens": 10956,
+          "total_tokens_observed_records": 6,
+          "api_calls_from_terminal_records": 6,
+          "model_calls": 6,
+          "request_failures": 0,
+          "request_unresolved": 0,
+          "usage_unobserved_attempts": 0,
+          "completed_response_attempts": 6,
+          "usage_source": "request_ledger",
+          "input_tokens_observed_attempts": 6,
+          "output_tokens_observed_attempts": 6,
+          "total_tokens_observed_attempts": 6
+        },
+        {
+          "strategy_id": "G4",
+          "repeat_index": 0,
+          "TP": 3,
+          "TN": 0,
+          "FP": 3,
+          "FN": 0,
+          "U_pos": 0,
+          "U_neg": 0,
+          "E_pos": 0,
+          "E_neg": 0,
+          "N_pos": 3,
+          "N_neg": 3,
+          "N": 6,
+          "FPR": 1.0,
+          "Recall": 1.0,
+          "FPR_decided": 1.0,
+          "Recall_decided": 1.0,
+          "End_to_end_recall": 1.0,
+          "Negative_alert_rate": 1.0,
+          "Coverage": 1.0,
+          "Unknown_rate": 0.0,
+          "Error_rate": 0.0,
+          "binary_complete": true,
+          "execution_complete": true,
+          "record_count": 6,
+          "missing_count": 0,
+          "status_counts": {
+            "success": 6
+          },
+          "reports_with_evidence_flags": 6,
+          "evidence_flag_counts": {
+            "citation_mismatch": 12
+          },
+          "api_calls": 6,
+          "latency_total_seconds": 25.74005154200131,
+          "latency_mean_seconds": 4.290008590333552,
+          "latency_median_seconds": 3.90083070849505,
+          "latency_observed_records": 6,
+          "input_tokens": 7433,
+          "input_tokens_observed_records": 6,
+          "output_tokens": 4766,
+          "output_tokens_observed_records": 6,
+          "total_tokens": 12199,
+          "total_tokens_observed_records": 6,
+          "api_calls_from_terminal_records": 6,
+          "model_calls": 6,
+          "request_failures": 0,
+          "request_unresolved": 0,
+          "usage_unobserved_attempts": 0,
+          "completed_response_attempts": 6,
+          "usage_source": "request_ledger",
+          "input_tokens_observed_attempts": 6,
+          "output_tokens_observed_attempts": 6,
+          "total_tokens_observed_attempts": 6
+        },
+        {
+          "strategy_id": "S1",
+          "repeat_index": 0,
+          "TP": 3,
+          "TN": 0,
+          "FP": 3,
+          "FN": 0,
+          "U_pos": 0,
+          "U_neg": 0,
+          "E_pos": 0,
+          "E_neg": 0,
+          "N_pos": 3,
+          "N_neg": 3,
+          "N": 6,
+          "FPR": 1.0,
+          "Recall": 1.0,
+          "FPR_decided": 1.0,
+          "Recall_decided": 1.0,
+          "End_to_end_recall": 1.0,
+          "Negative_alert_rate": 1.0,
+          "Coverage": 1.0,
+          "Unknown_rate": 0.0,
+          "Error_rate": 0.0,
+          "binary_complete": true,
+          "execution_complete": true,
+          "record_count": 6,
+          "missing_count": 0,
+          "status_counts": {
+            "success": 6
+          },
+          "reports_with_evidence_flags": 6,
+          "evidence_flag_counts": {
+            "citation_mismatch": 11
+          },
+          "api_calls": 6,
+          "latency_total_seconds": 20.127660502010258,
+          "latency_mean_seconds": 3.3546100836683763,
+          "latency_median_seconds": 3.137670792006247,
+          "latency_observed_records": 6,
+          "input_tokens": 5999,
+          "input_tokens_observed_records": 6,
+          "output_tokens": 3118,
+          "output_tokens_observed_records": 6,
+          "total_tokens": 9117,
+          "total_tokens_observed_records": 6,
+          "api_calls_from_terminal_records": 6,
+          "model_calls": 6,
+          "request_failures": 0,
+          "request_unresolved": 0,
+          "usage_unobserved_attempts": 0,
+          "completed_response_attempts": 6,
+          "usage_source": "request_ledger",
+          "input_tokens_observed_attempts": 6,
+          "output_tokens_observed_attempts": 6,
+          "total_tokens_observed_attempts": 6
+        }
+      ],
+      "strategy_summaries": [
+        {
+          "strategy_id": "B0",
+          "repeat_count": 1,
+          "unique_sample_count": 6,
+          "sample_count_per_repeat": {
+            "0": 6
+          },
+          "rates": {
+            "FPR": {
+              "mean": 1.0,
+              "min": 1.0,
+              "max": 1.0,
+              "defined_runs": 1,
+              "total_runs": 1
+            },
+            "Recall": {
+              "mean": 1.0,
+              "min": 1.0,
+              "max": 1.0,
+              "defined_runs": 1,
+              "total_runs": 1
+            },
+            "FPR_decided": {
+              "mean": 1.0,
+              "min": 1.0,
+              "max": 1.0,
+              "defined_runs": 1,
+              "total_runs": 1
+            },
+            "Recall_decided": {
+              "mean": 1.0,
+              "min": 1.0,
+              "max": 1.0,
+              "defined_runs": 1,
+              "total_runs": 1
+            },
+            "End_to_end_recall": {
+              "mean": 1.0,
+              "min": 1.0,
+              "max": 1.0,
+              "defined_runs": 1,
+              "total_runs": 1
+            },
+            "Negative_alert_rate": {
+              "mean": 1.0,
+              "min": 1.0,
+              "max": 1.0,
+              "defined_runs": 1,
+              "total_runs": 1
+            },
+            "Coverage": {
+              "mean": 1.0,
+              "min": 1.0,
+              "max": 1.0,
+              "defined_runs": 1,
+              "total_runs": 1
+            },
+            "Unknown_rate": {
+              "mean": 0.0,
+              "min": 0.0,
+              "max": 0.0,
+              "defined_runs": 1,
+              "total_runs": 1
+            },
+            "Error_rate": {
+              "mean": 0.0,
+              "min": 0.0,
+              "max": 0.0,
+              "defined_runs": 1,
+              "total_runs": 1
+            }
+          }
+        },
+        {
+          "strategy_id": "G4",
+          "repeat_count": 1,
+          "unique_sample_count": 6,
+          "sample_count_per_repeat": {
+            "0": 6
+          },
+          "rates": {
+            "FPR": {
+              "mean": 1.0,
+              "min": 1.0,
+              "max": 1.0,
+              "defined_runs": 1,
+              "total_runs": 1
+            },
+            "Recall": {
+              "mean": 1.0,
+              "min": 1.0,
+              "max": 1.0,
+              "defined_runs": 1,
+              "total_runs": 1
+            },
+            "FPR_decided": {
+              "mean": 1.0,
+              "min": 1.0,
+              "max": 1.0,
+              "defined_runs": 1,
+              "total_runs": 1
+            },
+            "Recall_decided": {
+              "mean": 1.0,
+              "min": 1.0,
+              "max": 1.0,
+              "defined_runs": 1,
+              "total_runs": 1
+            },
+            "End_to_end_recall": {
+              "mean": 1.0,
+              "min": 1.0,
+              "max": 1.0,
+              "defined_runs": 1,
+              "total_runs": 1
+            },
+            "Negative_alert_rate": {
+              "mean": 1.0,
+              "min": 1.0,
+              "max": 1.0,
+              "defined_runs": 1,
+              "total_runs": 1
+            },
+            "Coverage": {
+              "mean": 1.0,
+              "min": 1.0,
+              "max": 1.0,
+              "defined_runs": 1,
+              "total_runs": 1
+            },
+            "Unknown_rate": {
+              "mean": 0.0,
+              "min": 0.0,
+              "max": 0.0,
+              "defined_runs": 1,
+              "total_runs": 1
+            },
+            "Error_rate": {
+              "mean": 0.0,
+              "min": 0.0,
+              "max": 0.0,
+              "defined_runs": 1,
+              "total_runs": 1
+            }
+          }
+        },
+        {
+          "strategy_id": "S1",
+          "repeat_count": 1,
+          "unique_sample_count": 6,
+          "sample_count_per_repeat": {
+            "0": 6
+          },
+          "rates": {
+            "FPR": {
+              "mean": 1.0,
+              "min": 1.0,
+              "max": 1.0,
+              "defined_runs": 1,
+              "total_runs": 1
+            },
+            "Recall": {
+              "mean": 1.0,
+              "min": 1.0,
+              "max": 1.0,
+              "defined_runs": 1,
+              "total_runs": 1
+            },
+            "FPR_decided": {
+              "mean": 1.0,
+              "min": 1.0,
+              "max": 1.0,
+              "defined_runs": 1,
+              "total_runs": 1
+            },
+            "Recall_decided": {
+              "mean": 1.0,
+              "min": 1.0,
+              "max": 1.0,
+              "defined_runs": 1,
+              "total_runs": 1
+            },
+            "End_to_end_recall": {
+              "mean": 1.0,
+              "min": 1.0,
+              "max": 1.0,
+              "defined_runs": 1,
+              "total_runs": 1
+            },
+            "Negative_alert_rate": {
+              "mean": 1.0,
+              "min": 1.0,
+              "max": 1.0,
+              "defined_runs": 1,
+              "total_runs": 1
+            },
+            "Coverage": {
+              "mean": 1.0,
+              "min": 1.0,
+              "max": 1.0,
+              "defined_runs": 1,
+              "total_runs": 1
+            },
+            "Unknown_rate": {
+              "mean": 0.0,
+              "min": 0.0,
+              "max": 0.0,
+              "defined_runs": 1,
+              "total_runs": 1
+            },
+            "Error_rate": {
+              "mean": 0.0,
+              "min": 0.0,
+              "max": 0.0,
+              "defined_runs": 1,
+              "total_runs": 1
+            }
+          }
+        }
+      ],
+      "totals": {
+        "expected_evaluations": 18,
+        "recorded_evaluations": 18,
+        "missing_evaluations": 0,
+        "unique_sample_count": 6,
+        "strategy_count": 3,
+        "strategy_repeat_groups": 3
+      },
+      "request_accounting": {
+        "source": "request_ledger",
+        "model_calls_started": 18,
+        "live_api_calls_started": 18,
+        "unresolved_attempts": 0,
+        "failed_attempts": 0,
+        "usage_unobserved_attempts": 0,
+        "usage_note": "Token sums cover provider-reported usage only. Failed or interrupted requests may incur unobserved usage. Latency fields summarize completed responses, not wall time or retry backoff."
+      }
+    },
+    {
+      "run_id": "exp2_gpt54mini_reasoning_med_20261124",
+      "mode": "live",
+      "requested_model": "gpt-5.4-mini-2026-03-17",
+      "provider": "openai_responses",
+      "protocol_hash": "a0ecb4cd478f726899bbf7d4f7cc9391092078c803c25a649d347cae7369fc88",
+      "view_id": "CWE-77",
+      "selection_rule": "Target CWE is CWE-77",
+      "actual_sample_count": 6,
+      "sample_ids": [
+        "s025",
+        "s026",
+        "s027",
+        "s028",
+        "s029",
+        "s030"
+      ],
+      "target_cwes": [
+        "CWE-77"
+      ],
+      "languages": [
+        "C"
+      ],
+      "groups": [
+        {
+          "strategy_id": "B0",
+          "repeat_index": 0,
+          "TP": 3,
+          "TN": 0,
+          "FP": 3,
+          "FN": 0,
+          "U_pos": 0,
+          "U_neg": 0,
+          "E_pos": 0,
+          "E_neg": 0,
+          "N_pos": 3,
+          "N_neg": 3,
+          "N": 6,
+          "FPR": 1.0,
+          "Recall": 1.0,
+          "FPR_decided": 1.0,
+          "Recall_decided": 1.0,
+          "End_to_end_recall": 1.0,
+          "Negative_alert_rate": 1.0,
+          "Coverage": 1.0,
+          "Unknown_rate": 0.0,
+          "Error_rate": 0.0,
+          "binary_complete": true,
+          "execution_complete": true,
+          "record_count": 6,
+          "missing_count": 0,
+          "status_counts": {
+            "success": 6
+          },
+          "reports_with_evidence_flags": 5,
+          "evidence_flag_counts": {
+            "citation_mismatch": 10
+          },
+          "api_calls": 6,
+          "latency_total_seconds": 27.18911033400218,
+          "latency_mean_seconds": 4.531518389000364,
+          "latency_median_seconds": 4.424729896003555,
+          "latency_observed_records": 6,
+          "input_tokens": 5707,
+          "input_tokens_observed_records": 6,
+          "output_tokens": 5074,
+          "output_tokens_observed_records": 6,
+          "total_tokens": 10781,
+          "total_tokens_observed_records": 6,
+          "api_calls_from_terminal_records": 6,
+          "model_calls": 6,
+          "request_failures": 0,
+          "request_unresolved": 0,
+          "usage_unobserved_attempts": 0,
+          "completed_response_attempts": 6,
+          "usage_source": "request_ledger",
+          "input_tokens_observed_attempts": 6,
+          "output_tokens_observed_attempts": 6,
+          "total_tokens_observed_attempts": 6
+        },
+        {
+          "strategy_id": "G4",
+          "repeat_index": 0,
+          "TP": 3,
+          "TN": 0,
+          "FP": 3,
+          "FN": 0,
+          "U_pos": 0,
+          "U_neg": 0,
+          "E_pos": 0,
+          "E_neg": 0,
+          "N_pos": 3,
+          "N_neg": 3,
+          "N": 6,
+          "FPR": 1.0,
+          "Recall": 1.0,
+          "FPR_decided": 1.0,
+          "Recall_decided": 1.0,
+          "End_to_end_recall": 1.0,
+          "Negative_alert_rate": 1.0,
+          "Coverage": 1.0,
+          "Unknown_rate": 0.0,
+          "Error_rate": 0.0,
+          "binary_complete": true,
+          "execution_complete": true,
+          "record_count": 6,
+          "missing_count": 0,
+          "status_counts": {
+            "success": 6
+          },
+          "reports_with_evidence_flags": 6,
+          "evidence_flag_counts": {
+            "citation_mismatch": 10
+          },
+          "api_calls": 6,
+          "latency_total_seconds": 33.19829845899949,
+          "latency_mean_seconds": 5.533049743166582,
+          "latency_median_seconds": 4.889988521004852,
+          "latency_observed_records": 6,
+          "input_tokens": 7249,
+          "input_tokens_observed_records": 6,
+          "output_tokens": 7067,
+          "output_tokens_observed_records": 6,
+          "total_tokens": 14316,
+          "total_tokens_observed_records": 6,
+          "api_calls_from_terminal_records": 6,
+          "model_calls": 6,
+          "request_failures": 0,
+          "request_unresolved": 0,
+          "usage_unobserved_attempts": 0,
+          "completed_response_attempts": 6,
+          "usage_source": "request_ledger",
+          "input_tokens_observed_attempts": 6,
+          "output_tokens_observed_attempts": 6,
+          "total_tokens_observed_attempts": 6
+        },
+        {
+          "strategy_id": "S1",
+          "repeat_index": 0,
+          "TP": 3,
+          "TN": 0,
+          "FP": 3,
+          "FN": 0,
+          "U_pos": 0,
+          "U_neg": 0,
+          "E_pos": 0,
+          "E_neg": 0,
+          "N_pos": 3,
+          "N_neg": 3,
+          "N": 6,
+          "FPR": 1.0,
+          "Recall": 1.0,
+          "FPR_decided": 1.0,
+          "Recall_decided": 1.0,
+          "End_to_end_recall": 1.0,
+          "Negative_alert_rate": 1.0,
+          "Coverage": 1.0,
+          "Unknown_rate": 0.0,
+          "Error_rate": 0.0,
+          "binary_complete": true,
+          "execution_complete": true,
+          "record_count": 6,
+          "missing_count": 0,
+          "status_counts": {
+            "success": 6
+          },
+          "reports_with_evidence_flags": 4,
+          "evidence_flag_counts": {
+            "citation_mismatch": 7
+          },
+          "api_calls": 6,
+          "latency_total_seconds": 20.115143500981503,
+          "latency_mean_seconds": 3.3525239168302505,
+          "latency_median_seconds": 3.633216749993153,
+          "latency_observed_records": 6,
+          "input_tokens": 5827,
+          "input_tokens_observed_records": 6,
+          "output_tokens": 3786,
+          "output_tokens_observed_records": 6,
+          "total_tokens": 9613,
+          "total_tokens_observed_records": 6,
+          "api_calls_from_terminal_records": 6,
+          "model_calls": 6,
+          "request_failures": 0,
+          "request_unresolved": 0,
+          "usage_unobserved_attempts": 0,
+          "completed_response_attempts": 6,
+          "usage_source": "request_ledger",
+          "input_tokens_observed_attempts": 6,
+          "output_tokens_observed_attempts": 6,
+          "total_tokens_observed_attempts": 6
+        }
+      ],
+      "strategy_summaries": [
+        {
+          "strategy_id": "B0",
+          "repeat_count": 1,
+          "unique_sample_count": 6,
+          "sample_count_per_repeat": {
+            "0": 6
+          },
+          "rates": {
+            "FPR": {
+              "mean": 1.0,
+              "min": 1.0,
+              "max": 1.0,
+              "defined_runs": 1,
+              "total_runs": 1
+            },
+            "Recall": {
+              "mean": 1.0,
+              "min": 1.0,
+              "max": 1.0,
+              "defined_runs": 1,
+              "total_runs": 1
+            },
+            "FPR_decided": {
+              "mean": 1.0,
+              "min": 1.0,
+              "max": 1.0,
+              "defined_runs": 1,
+              "total_runs": 1
+            },
+            "Recall_decided": {
+              "mean": 1.0,
+              "min": 1.0,
+              "max": 1.0,
+              "defined_runs": 1,
+              "total_runs": 1
+            },
+            "End_to_end_recall": {
+              "mean": 1.0,
+              "min": 1.0,
+              "max": 1.0,
+              "defined_runs": 1,
+              "total_runs": 1
+            },
+            "Negative_alert_rate": {
+              "mean": 1.0,
+              "min": 1.0,
+              "max": 1.0,
+              "defined_runs": 1,
+              "total_runs": 1
+            },
+            "Coverage": {
+              "mean": 1.0,
+              "min": 1.0,
+              "max": 1.0,
+              "defined_runs": 1,
+              "total_runs": 1
+            },
+            "Unknown_rate": {
+              "mean": 0.0,
+              "min": 0.0,
+              "max": 0.0,
+              "defined_runs": 1,
+              "total_runs": 1
+            },
+            "Error_rate": {
+              "mean": 0.0,
+              "min": 0.0,
+              "max": 0.0,
+              "defined_runs": 1,
+              "total_runs": 1
+            }
+          }
+        },
+        {
+          "strategy_id": "G4",
+          "repeat_count": 1,
+          "unique_sample_count": 6,
+          "sample_count_per_repeat": {
+            "0": 6
+          },
+          "rates": {
+            "FPR": {
+              "mean": 1.0,
+              "min": 1.0,
+              "max": 1.0,
+              "defined_runs": 1,
+              "total_runs": 1
+            },
+            "Recall": {
+              "mean": 1.0,
+              "min": 1.0,
+              "max": 1.0,
+              "defined_runs": 1,
+              "total_runs": 1
+            },
+            "FPR_decided": {
+              "mean": 1.0,
+              "min": 1.0,
+              "max": 1.0,
+              "defined_runs": 1,
+              "total_runs": 1
+            },
+            "Recall_decided": {
+              "mean": 1.0,
+              "min": 1.0,
+              "max": 1.0,
+              "defined_runs": 1,
+              "total_runs": 1
+            },
+            "End_to_end_recall": {
+              "mean": 1.0,
+              "min": 1.0,
+              "max": 1.0,
+              "defined_runs": 1,
+              "total_runs": 1
+            },
+            "Negative_alert_rate": {
+              "mean": 1.0,
+              "min": 1.0,
+              "max": 1.0,
+              "defined_runs": 1,
+              "total_runs": 1
+            },
+            "Coverage": {
+              "mean": 1.0,
+              "min": 1.0,
+              "max": 1.0,
+              "defined_runs": 1,
+              "total_runs": 1
+            },
+            "Unknown_rate": {
+              "mean": 0.0,
+              "min": 0.0,
+              "max": 0.0,
+              "defined_runs": 1,
+              "total_runs": 1
+            },
+            "Error_rate": {
+              "mean": 0.0,
+              "min": 0.0,
+              "max": 0.0,
+              "defined_runs": 1,
+              "total_runs": 1
+            }
+          }
+        },
+        {
+          "strategy_id": "S1",
+          "repeat_count": 1,
+          "unique_sample_count": 6,
+          "sample_count_per_repeat": {
+            "0": 6
+          },
+          "rates": {
+            "FPR": {
+              "mean": 1.0,
+              "min": 1.0,
+              "max": 1.0,
+              "defined_runs": 1,
+              "total_runs": 1
+            },
+            "Recall": {
+              "mean": 1.0,
+              "min": 1.0,
+              "max": 1.0,
+              "defined_runs": 1,
+              "total_runs": 1
+            },
+            "FPR_decided": {
+              "mean": 1.0,
+              "min": 1.0,
+              "max": 1.0,
+              "defined_runs": 1,
+              "total_runs": 1
+            },
+            "Recall_decided": {
+              "mean": 1.0,
+              "min": 1.0,
+              "max": 1.0,
+              "defined_runs": 1,
+              "total_runs": 1
+            },
+            "End_to_end_recall": {
+              "mean": 1.0,
+              "min": 1.0,
+              "max": 1.0,
+              "defined_runs": 1,
+              "total_runs": 1
+            },
+            "Negative_alert_rate": {
+              "mean": 1.0,
+              "min": 1.0,
+              "max": 1.0,
+              "defined_runs": 1,
+              "total_runs": 1
+            },
+            "Coverage": {
+              "mean": 1.0,
+              "min": 1.0,
+              "max": 1.0,
+              "defined_runs": 1,
+              "total_runs": 1
+            },
+            "Unknown_rate": {
+              "mean": 0.0,
+              "min": 0.0,
+              "max": 0.0,
+              "defined_runs": 1,
+              "total_runs": 1
+            },
+            "Error_rate": {
+              "mean": 0.0,
+              "min": 0.0,
+              "max": 0.0,
+              "defined_runs": 1,
+              "total_runs": 1
+            }
+          }
+        }
+      ],
+      "totals": {
+        "expected_evaluations": 18,
+        "recorded_evaluations": 18,
+        "missing_evaluations": 0,
+        "unique_sample_count": 6,
+        "strategy_count": 3,
+        "strategy_repeat_groups": 3
+      },
+      "request_accounting": {
+        "source": "request_ledger",
+        "model_calls_started": 18,
+        "live_api_calls_started": 18,
+        "unresolved_attempts": 0,
+        "failed_attempts": 0,
+        "usage_unobserved_attempts": 0,
+        "usage_note": "Token sums cover provider-reported usage only. Failed or interrupted requests may incur unobserved usage. Latency fields summarize completed responses, not wall time or retry backoff."
+      }
+    },
+    {
+      "run_id": "exp2_gpt54mini_reasoning_med_20261124",
+      "mode": "live",
+      "requested_model": "gpt-5.4-mini-2026-03-17",
+      "provider": "openai_responses",
+      "protocol_hash": "a0ecb4cd478f726899bbf7d4f7cc9391092078c803c25a649d347cae7369fc88",
+      "view_id": "CWE-787",
+      "selection_rule": "Target CWE is CWE-787",
+      "actual_sample_count": 6,
+      "sample_ids": [
+        "s031",
+        "s032",
+        "s033",
+        "s034",
+        "s035",
+        "s036"
+      ],
+      "target_cwes": [
+        "CWE-787"
+      ],
+      "languages": [
+        "C"
+      ],
+      "groups": [
+        {
+          "strategy_id": "B0",
+          "repeat_index": 0,
+          "TP": 3,
+          "TN": 2,
+          "FP": 1,
+          "FN": 0,
+          "U_pos": 0,
+          "U_neg": 0,
+          "E_pos": 0,
+          "E_neg": 0,
+          "N_pos": 3,
+          "N_neg": 3,
+          "N": 6,
+          "FPR": 0.3333333333333333,
+          "Recall": 1.0,
+          "FPR_decided": 0.3333333333333333,
+          "Recall_decided": 1.0,
+          "End_to_end_recall": 1.0,
+          "Negative_alert_rate": 0.3333333333333333,
+          "Coverage": 1.0,
+          "Unknown_rate": 0.0,
+          "Error_rate": 0.0,
+          "binary_complete": true,
+          "execution_complete": true,
+          "record_count": 6,
+          "missing_count": 0,
+          "status_counts": {
+            "success": 6
+          },
+          "reports_with_evidence_flags": 6,
+          "evidence_flag_counts": {
+            "citation_mismatch": 10
+          },
+          "api_calls": 6,
+          "latency_total_seconds": 23.86602024998865,
+          "latency_mean_seconds": 3.977670041664775,
+          "latency_median_seconds": 3.9613948539990815,
+          "latency_observed_records": 6,
+          "input_tokens": 5661,
+          "input_tokens_observed_records": 6,
+          "output_tokens": 3811,
+          "output_tokens_observed_records": 6,
+          "total_tokens": 9472,
+          "total_tokens_observed_records": 6,
+          "api_calls_from_terminal_records": 6,
+          "model_calls": 6,
+          "request_failures": 0,
+          "request_unresolved": 0,
+          "usage_unobserved_attempts": 0,
+          "completed_response_attempts": 6,
+          "usage_source": "request_ledger",
+          "input_tokens_observed_attempts": 6,
+          "output_tokens_observed_attempts": 6,
+          "total_tokens_observed_attempts": 6
+        },
+        {
+          "strategy_id": "G4",
+          "repeat_index": 0,
+          "TP": 3,
+          "TN": 2,
+          "FP": 1,
+          "FN": 0,
+          "U_pos": 0,
+          "U_neg": 0,
+          "E_pos": 0,
+          "E_neg": 0,
+          "N_pos": 3,
+          "N_neg": 3,
+          "N": 6,
+          "FPR": 0.3333333333333333,
+          "Recall": 1.0,
+          "FPR_decided": 0.3333333333333333,
+          "Recall_decided": 1.0,
+          "End_to_end_recall": 1.0,
+          "Negative_alert_rate": 0.3333333333333333,
+          "Coverage": 1.0,
+          "Unknown_rate": 0.0,
+          "Error_rate": 0.0,
+          "binary_complete": true,
+          "execution_complete": true,
+          "record_count": 6,
+          "missing_count": 0,
+          "status_counts": {
+            "success": 6
+          },
+          "reports_with_evidence_flags": 6,
+          "evidence_flag_counts": {
+            "citation_mismatch": 13
+          },
+          "api_calls": 6,
+          "latency_total_seconds": 47.67228583297401,
+          "latency_mean_seconds": 7.945380972162336,
+          "latency_median_seconds": 7.286542728994391,
+          "latency_observed_records": 6,
+          "input_tokens": 7257,
+          "input_tokens_observed_records": 6,
+          "output_tokens": 5488,
+          "output_tokens_observed_records": 6,
+          "total_tokens": 12745,
+          "total_tokens_observed_records": 6,
+          "api_calls_from_terminal_records": 6,
+          "model_calls": 6,
+          "request_failures": 0,
+          "request_unresolved": 0,
+          "usage_unobserved_attempts": 0,
+          "completed_response_attempts": 6,
+          "usage_source": "request_ledger",
+          "input_tokens_observed_attempts": 6,
+          "output_tokens_observed_attempts": 6,
+          "total_tokens_observed_attempts": 6
+        },
+        {
+          "strategy_id": "S1",
+          "repeat_index": 0,
+          "TP": 3,
+          "TN": 2,
+          "FP": 1,
+          "FN": 0,
+          "U_pos": 0,
+          "U_neg": 0,
+          "E_pos": 0,
+          "E_neg": 0,
+          "N_pos": 3,
+          "N_neg": 3,
+          "N": 6,
+          "FPR": 0.3333333333333333,
+          "Recall": 1.0,
+          "FPR_decided": 0.3333333333333333,
+          "Recall_decided": 1.0,
+          "End_to_end_recall": 1.0,
+          "Negative_alert_rate": 0.3333333333333333,
+          "Coverage": 1.0,
+          "Unknown_rate": 0.0,
+          "Error_rate": 0.0,
+          "binary_complete": true,
+          "execution_complete": true,
+          "record_count": 6,
+          "missing_count": 0,
+          "status_counts": {
+            "success": 6
+          },
+          "reports_with_evidence_flags": 6,
+          "evidence_flag_counts": {
+            "citation_mismatch": 9
+          },
+          "api_calls": 6,
+          "latency_total_seconds": 36.02382445802505,
+          "latency_mean_seconds": 6.003970743004174,
+          "latency_median_seconds": 6.677319895505207,
+          "latency_observed_records": 6,
+          "input_tokens": 5817,
+          "input_tokens_observed_records": 6,
+          "output_tokens": 4017,
+          "output_tokens_observed_records": 6,
+          "total_tokens": 9834,
+          "total_tokens_observed_records": 6,
+          "api_calls_from_terminal_records": 6,
+          "model_calls": 6,
+          "request_failures": 0,
+          "request_unresolved": 0,
+          "usage_unobserved_attempts": 0,
+          "completed_response_attempts": 6,
+          "usage_source": "request_ledger",
+          "input_tokens_observed_attempts": 6,
+          "output_tokens_observed_attempts": 6,
+          "total_tokens_observed_attempts": 6
+        }
+      ],
+      "strategy_summaries": [
+        {
+          "strategy_id": "B0",
+          "repeat_count": 1,
+          "unique_sample_count": 6,
+          "sample_count_per_repeat": {
+            "0": 6
+          },
+          "rates": {
+            "FPR": {
+              "mean": 0.3333333333333333,
+              "min": 0.3333333333333333,
+              "max": 0.3333333333333333,
+              "defined_runs": 1,
+              "total_runs": 1
+            },
+            "Recall": {
+              "mean": 1.0,
+              "min": 1.0,
+              "max": 1.0,
+              "defined_runs": 1,
+              "total_runs": 1
+            },
+            "FPR_decided": {
+              "mean": 0.3333333333333333,
+              "min": 0.3333333333333333,
+              "max": 0.3333333333333333,
+              "defined_runs": 1,
+              "total_runs": 1
+            },
+            "Recall_decided": {
+              "mean": 1.0,
+              "min": 1.0,
+              "max": 1.0,
+              "defined_runs": 1,
+              "total_runs": 1
+            },
+            "End_to_end_recall": {
+              "mean": 1.0,
+              "min": 1.0,
+              "max": 1.0,
+              "defined_runs": 1,
+              "total_runs": 1
+            },
+            "Negative_alert_rate": {
+              "mean": 0.3333333333333333,
+              "min": 0.3333333333333333,
+              "max": 0.3333333333333333,
+              "defined_runs": 1,
+              "total_runs": 1
+            },
+            "Coverage": {
+              "mean": 1.0,
+              "min": 1.0,
+              "max": 1.0,
+              "defined_runs": 1,
+              "total_runs": 1
+            },
+            "Unknown_rate": {
+              "mean": 0.0,
+              "min": 0.0,
+              "max": 0.0,
+              "defined_runs": 1,
+              "total_runs": 1
+            },
+            "Error_rate": {
+              "mean": 0.0,
+              "min": 0.0,
+              "max": 0.0,
+              "defined_runs": 1,
+              "total_runs": 1
+            }
+          }
+        },
+        {
+          "strategy_id": "G4",
+          "repeat_count": 1,
+          "unique_sample_count": 6,
+          "sample_count_per_repeat": {
+            "0": 6
+          },
+          "rates": {
+            "FPR": {
+              "mean": 0.3333333333333333,
+              "min": 0.3333333333333333,
+              "max": 0.3333333333333333,
+              "defined_runs": 1,
+              "total_runs": 1
+            },
+            "Recall": {
+              "mean": 1.0,
+              "min": 1.0,
+              "max": 1.0,
+              "defined_runs": 1,
+              "total_runs": 1
+            },
+            "FPR_decided": {
+              "mean": 0.3333333333333333,
+              "min": 0.3333333333333333,
+              "max": 0.3333333333333333,
+              "defined_runs": 1,
+              "total_runs": 1
+            },
+            "Recall_decided": {
+              "mean": 1.0,
+              "min": 1.0,
+              "max": 1.0,
+              "defined_runs": 1,
+              "total_runs": 1
+            },
+            "End_to_end_recall": {
+              "mean": 1.0,
+              "min": 1.0,
+              "max": 1.0,
+              "defined_runs": 1,
+              "total_runs": 1
+            },
+            "Negative_alert_rate": {
+              "mean": 0.3333333333333333,
+              "min": 0.3333333333333333,
+              "max": 0.3333333333333333,
+              "defined_runs": 1,
+              "total_runs": 1
+            },
+            "Coverage": {
+              "mean": 1.0,
+              "min": 1.0,
+              "max": 1.0,
+              "defined_runs": 1,
+              "total_runs": 1
+            },
+            "Unknown_rate": {
+              "mean": 0.0,
+              "min": 0.0,
+              "max": 0.0,
+              "defined_runs": 1,
+              "total_runs": 1
+            },
+            "Error_rate": {
+              "mean": 0.0,
+              "min": 0.0,
+              "max": 0.0,
+              "defined_runs": 1,
+              "total_runs": 1
+            }
+          }
+        },
+        {
+          "strategy_id": "S1",
+          "repeat_count": 1,
+          "unique_sample_count": 6,
+          "sample_count_per_repeat": {
+            "0": 6
+          },
+          "rates": {
+            "FPR": {
+              "mean": 0.3333333333333333,
+              "min": 0.3333333333333333,
+              "max": 0.3333333333333333,
+              "defined_runs": 1,
+              "total_runs": 1
+            },
+            "Recall": {
+              "mean": 1.0,
+              "min": 1.0,
+              "max": 1.0,
+              "defined_runs": 1,
+              "total_runs": 1
+            },
+            "FPR_decided": {
+              "mean": 0.3333333333333333,
+              "min": 0.3333333333333333,
+              "max": 0.3333333333333333,
+              "defined_runs": 1,
+              "total_runs": 1
+            },
+            "Recall_decided": {
+              "mean": 1.0,
+              "min": 1.0,
+              "max": 1.0,
+              "defined_runs": 1,
+              "total_runs": 1
+            },
+            "End_to_end_recall": {
+              "mean": 1.0,
+              "min": 1.0,
+              "max": 1.0,
+              "defined_runs": 1,
+              "total_runs": 1
+            },
+            "Negative_alert_rate": {
+              "mean": 0.3333333333333333,
+              "min": 0.3333333333333333,
+              "max": 0.3333333333333333,
+              "defined_runs": 1,
+              "total_runs": 1
+            },
+            "Coverage": {
+              "mean": 1.0,
+              "min": 1.0,
+              "max": 1.0,
+              "defined_runs": 1,
+              "total_runs": 1
+            },
+            "Unknown_rate": {
+              "mean": 0.0,
+              "min": 0.0,
+              "max": 0.0,
+              "defined_runs": 1,
+              "total_runs": 1
+            },
+            "Error_rate": {
+              "mean": 0.0,
+              "min": 0.0,
+              "max": 0.0,
+              "defined_runs": 1,
+              "total_runs": 1
+            }
+          }
+        }
+      ],
+      "totals": {
+        "expected_evaluations": 18,
+        "recorded_evaluations": 18,
+        "missing_evaluations": 0,
+        "unique_sample_count": 6,
+        "strategy_count": 3,
+        "strategy_repeat_groups": 3
+      },
+      "request_accounting": {
+        "source": "request_ledger",
+        "model_calls_started": 18,
+        "live_api_calls_started": 18,
+        "unresolved_attempts": 0,
+        "failed_attempts": 0,
+        "usage_unobserved_attempts": 0,
+        "usage_note": "Token sums cover provider-reported usage only. Failed or interrupted requests may incur unobserved usage. Latency fields summarize completed responses, not wall time or retry backoff."
+      }
+    },
+    {
+      "run_id": "exp2_gpt54mini_reasoning_med_20261124",
+      "mode": "live",
+      "requested_model": "gpt-5.4-mini-2026-03-17",
+      "provider": "openai_responses",
+      "protocol_hash": "a0ecb4cd478f726899bbf7d4f7cc9391092078c803c25a649d347cae7369fc88",
+      "view_id": "CWE-79",
+      "selection_rule": "Target CWE is CWE-79",
+      "actual_sample_count": 6,
+      "sample_ids": [
+        "s037",
+        "s038",
+        "s039",
+        "s040",
+        "s041",
+        "s042"
+      ],
+      "target_cwes": [
+        "CWE-79"
+      ],
+      "languages": [
+        "Python"
+      ],
+      "groups": [
+        {
+          "strategy_id": "B0",
+          "repeat_index": 0,
+          "TP": 3,
+          "TN": 2,
+          "FP": 1,
+          "FN": 0,
+          "U_pos": 0,
+          "U_neg": 0,
+          "E_pos": 0,
+          "E_neg": 0,
+          "N_pos": 3,
+          "N_neg": 3,
+          "N": 6,
+          "FPR": 0.3333333333333333,
+          "Recall": 1.0,
+          "FPR_decided": 0.3333333333333333,
+          "Recall_decided": 1.0,
+          "End_to_end_recall": 1.0,
+          "Negative_alert_rate": 0.3333333333333333,
+          "Coverage": 1.0,
+          "Unknown_rate": 0.0,
+          "Error_rate": 0.0,
+          "binary_complete": true,
+          "execution_complete": true,
+          "record_count": 6,
+          "missing_count": 0,
+          "status_counts": {
+            "success": 6
+          },
+          "reports_with_evidence_flags": 6,
+          "evidence_flag_counts": {
+            "citation_mismatch": 11
+          },
+          "api_calls": 6,
+          "latency_total_seconds": 28.55981812402024,
+          "latency_mean_seconds": 4.759969687336707,
+          "latency_median_seconds": 4.809246354001516,
+          "latency_observed_records": 6,
+          "input_tokens": 5068,
+          "input_tokens_observed_records": 6,
+          "output_tokens": 2705,
+          "output_tokens_observed_records": 6,
+          "total_tokens": 7773,
+          "total_tokens_observed_records": 6,
+          "api_calls_from_terminal_records": 6,
+          "model_calls": 6,
+          "request_failures": 0,
+          "request_unresolved": 0,
+          "usage_unobserved_attempts": 0,
+          "completed_response_attempts": 6,
+          "usage_source": "request_ledger",
+          "input_tokens_observed_attempts": 6,
+          "output_tokens_observed_attempts": 6,
+          "total_tokens_observed_attempts": 6
+        },
+        {
+          "strategy_id": "G4",
+          "repeat_index": 0,
+          "TP": 3,
+          "TN": 2,
+          "FP": 0,
+          "FN": 0,
+          "U_pos": 0,
+          "U_neg": 1,
+          "E_pos": 0,
+          "E_neg": 0,
+          "N_pos": 3,
+          "N_neg": 3,
+          "N": 6,
+          "FPR": null,
+          "Recall": null,
+          "FPR_decided": 0.0,
+          "Recall_decided": 1.0,
+          "End_to_end_recall": 1.0,
+          "Negative_alert_rate": 0.0,
+          "Coverage": 0.8333333333333334,
+          "Unknown_rate": 0.16666666666666666,
+          "Error_rate": 0.0,
+          "binary_complete": false,
+          "execution_complete": true,
+          "record_count": 6,
+          "missing_count": 0,
+          "status_counts": {
+            "success": 6
+          },
+          "reports_with_evidence_flags": 6,
+          "evidence_flag_counts": {
+            "citation_mismatch": 14
+          },
+          "api_calls": 6,
+          "latency_total_seconds": 35.68104129200219,
+          "latency_mean_seconds": 5.946840215333698,
+          "latency_median_seconds": 5.719779958497384,
+          "latency_observed_records": 6,
+          "input_tokens": 6628,
+          "input_tokens_observed_records": 6,
+          "output_tokens": 3646,
+          "output_tokens_observed_records": 6,
+          "total_tokens": 10274,
+          "total_tokens_observed_records": 6,
+          "api_calls_from_terminal_records": 6,
+          "model_calls": 6,
+          "request_failures": 0,
+          "request_unresolved": 0,
+          "usage_unobserved_attempts": 0,
+          "completed_response_attempts": 6,
+          "usage_source": "request_ledger",
+          "input_tokens_observed_attempts": 6,
+          "output_tokens_observed_attempts": 6,
+          "total_tokens_observed_attempts": 6
+        },
+        {
+          "strategy_id": "S1",
+          "repeat_index": 0,
+          "TP": 3,
+          "TN": 2,
+          "FP": 1,
+          "FN": 0,
+          "U_pos": 0,
+          "U_neg": 0,
+          "E_pos": 0,
+          "E_neg": 0,
+          "N_pos": 3,
+          "N_neg": 3,
+          "N": 6,
+          "FPR": 0.3333333333333333,
+          "Recall": 1.0,
+          "FPR_decided": 0.3333333333333333,
+          "Recall_decided": 1.0,
+          "End_to_end_recall": 1.0,
+          "Negative_alert_rate": 0.3333333333333333,
+          "Coverage": 1.0,
+          "Unknown_rate": 0.0,
+          "Error_rate": 0.0,
+          "binary_complete": true,
+          "execution_complete": true,
+          "record_count": 6,
+          "missing_count": 0,
+          "status_counts": {
+            "success": 6
+          },
+          "reports_with_evidence_flags": 6,
+          "evidence_flag_counts": {
+            "citation_mismatch": 11
+          },
+          "api_calls": 6,
+          "latency_total_seconds": 27.439488289979636,
+          "latency_mean_seconds": 4.57324804832994,
+          "latency_median_seconds": 4.465028478996828,
+          "latency_observed_records": 6,
+          "input_tokens": 5200,
+          "input_tokens_observed_records": 6,
+          "output_tokens": 2660,
+          "output_tokens_observed_records": 6,
+          "total_tokens": 7860,
+          "total_tokens_observed_records": 6,
+          "api_calls_from_terminal_records": 6,
+          "model_calls": 6,
+          "request_failures": 0,
+          "request_unresolved": 0,
+          "usage_unobserved_attempts": 0,
+          "completed_response_attempts": 6,
+          "usage_source": "request_ledger",
+          "input_tokens_observed_attempts": 6,
+          "output_tokens_observed_attempts": 6,
+          "total_tokens_observed_attempts": 6
+        }
+      ],
+      "strategy_summaries": [
+        {
+          "strategy_id": "B0",
+          "repeat_count": 1,
+          "unique_sample_count": 6,
+          "sample_count_per_repeat": {
+            "0": 6
+          },
+          "rates": {
+            "FPR": {
+              "mean": 0.3333333333333333,
+              "min": 0.3333333333333333,
+              "max": 0.3333333333333333,
+              "defined_runs": 1,
+              "total_runs": 1
+            },
+            "Recall": {
+              "mean": 1.0,
+              "min": 1.0,
+              "max": 1.0,
+              "defined_runs": 1,
+              "total_runs": 1
+            },
+            "FPR_decided": {
+              "mean": 0.3333333333333333,
+              "min": 0.3333333333333333,
+              "max": 0.3333333333333333,
+              "defined_runs": 1,
+              "total_runs": 1
+            },
+            "Recall_decided": {
+              "mean": 1.0,
+              "min": 1.0,
+              "max": 1.0,
+              "defined_runs": 1,
+              "total_runs": 1
+            },
+            "End_to_end_recall": {
+              "mean": 1.0,
+              "min": 1.0,
+              "max": 1.0,
+              "defined_runs": 1,
+              "total_runs": 1
+            },
+            "Negative_alert_rate": {
+              "mean": 0.3333333333333333,
+              "min": 0.3333333333333333,
+              "max": 0.3333333333333333,
+              "defined_runs": 1,
+              "total_runs": 1
+            },
+            "Coverage": {
+              "mean": 1.0,
+              "min": 1.0,
+              "max": 1.0,
+              "defined_runs": 1,
+              "total_runs": 1
+            },
+            "Unknown_rate": {
+              "mean": 0.0,
+              "min": 0.0,
+              "max": 0.0,
+              "defined_runs": 1,
+              "total_runs": 1
+            },
+            "Error_rate": {
+              "mean": 0.0,
+              "min": 0.0,
+              "max": 0.0,
+              "defined_runs": 1,
+              "total_runs": 1
+            }
+          }
+        },
+        {
+          "strategy_id": "G4",
+          "repeat_count": 1,
+          "unique_sample_count": 6,
+          "sample_count_per_repeat": {
+            "0": 6
+          },
+          "rates": {
+            "FPR": {
+              "mean": null,
+              "min": null,
+              "max": null,
+              "defined_runs": 0,
+              "total_runs": 1
+            },
+            "Recall": {
+              "mean": null,
+              "min": null,
+              "max": null,
+              "defined_runs": 0,
+              "total_runs": 1
+            },
+            "FPR_decided": {
+              "mean": 0.0,
+              "min": 0.0,
+              "max": 0.0,
+              "defined_runs": 1,
+              "total_runs": 1
+            },
+            "Recall_decided": {
+              "mean": 1.0,
+              "min": 1.0,
+              "max": 1.0,
+              "defined_runs": 1,
+              "total_runs": 1
+            },
+            "End_to_end_recall": {
+              "mean": 1.0,
+              "min": 1.0,
+              "max": 1.0,
+              "defined_runs": 1,
+              "total_runs": 1
+            },
+            "Negative_alert_rate": {
+              "mean": 0.0,
+              "min": 0.0,
+              "max": 0.0,
+              "defined_runs": 1,
+              "total_runs": 1
+            },
+            "Coverage": {
+              "mean": 0.8333333333333334,
+              "min": 0.8333333333333334,
+              "max": 0.8333333333333334,
+              "defined_runs": 1,
+              "total_runs": 1
+            },
+            "Unknown_rate": {
+              "mean": 0.16666666666666666,
+              "min": 0.16666666666666666,
+              "max": 0.16666666666666666,
+              "defined_runs": 1,
+              "total_runs": 1
+            },
+            "Error_rate": {
+              "mean": 0.0,
+              "min": 0.0,
+              "max": 0.0,
+              "defined_runs": 1,
+              "total_runs": 1
+            }
+          }
+        },
+        {
+          "strategy_id": "S1",
+          "repeat_count": 1,
+          "unique_sample_count": 6,
+          "sample_count_per_repeat": {
+            "0": 6
+          },
+          "rates": {
+            "FPR": {
+              "mean": 0.3333333333333333,
+              "min": 0.3333333333333333,
+              "max": 0.3333333333333333,
+              "defined_runs": 1,
+              "total_runs": 1
+            },
+            "Recall": {
+              "mean": 1.0,
+              "min": 1.0,
+              "max": 1.0,
+              "defined_runs": 1,
+              "total_runs": 1
+            },
+            "FPR_decided": {
+              "mean": 0.3333333333333333,
+              "min": 0.3333333333333333,
+              "max": 0.3333333333333333,
+              "defined_runs": 1,
+              "total_runs": 1
+            },
+            "Recall_decided": {
+              "mean": 1.0,
+              "min": 1.0,
+              "max": 1.0,
+              "defined_runs": 1,
+              "total_runs": 1
+            },
+            "End_to_end_recall": {
+              "mean": 1.0,
+              "min": 1.0,
+              "max": 1.0,
+              "defined_runs": 1,
+              "total_runs": 1
+            },
+            "Negative_alert_rate": {
+              "mean": 0.3333333333333333,
+              "min": 0.3333333333333333,
+              "max": 0.3333333333333333,
+              "defined_runs": 1,
+              "total_runs": 1
+            },
+            "Coverage": {
+              "mean": 1.0,
+              "min": 1.0,
+              "max": 1.0,
+              "defined_runs": 1,
+              "total_runs": 1
+            },
+            "Unknown_rate": {
+              "mean": 0.0,
+              "min": 0.0,
+              "max": 0.0,
+              "defined_runs": 1,
+              "total_runs": 1
+            },
+            "Error_rate": {
+              "mean": 0.0,
+              "min": 0.0,
+              "max": 0.0,
+              "defined_runs": 1,
+              "total_runs": 1
+            }
+          }
+        }
+      ],
+      "totals": {
+        "expected_evaluations": 18,
+        "recorded_evaluations": 18,
+        "missing_evaluations": 0,
+        "unique_sample_count": 6,
+        "strategy_count": 3,
+        "strategy_repeat_groups": 3
+      },
+      "request_accounting": {
+        "source": "request_ledger",
+        "model_calls_started": 18,
+        "live_api_calls_started": 18,
+        "unresolved_attempts": 0,
+        "failed_attempts": 0,
+        "usage_unobserved_attempts": 0,
+        "usage_note": "Token sums cover provider-reported usage only. Failed or interrupted requests may incur unobserved usage. Latency fields summarize completed responses, not wall time or retry backoff."
+      }
+    },
+    {
+      "run_id": "exp2_gpt54mini_reasoning_med_20261124",
+      "mode": "live",
+      "requested_model": "gpt-5.4-mini-2026-03-17",
+      "provider": "openai_responses",
+      "protocol_hash": "a0ecb4cd478f726899bbf7d4f7cc9391092078c803c25a649d347cae7369fc88",
+      "view_id": "CWE-89",
+      "selection_rule": "Target CWE is CWE-89",
+      "actual_sample_count": 6,
+      "sample_ids": [
+        "s043",
+        "s044",
+        "s045",
+        "s046",
+        "s047",
+        "s048"
+      ],
+      "target_cwes": [
+        "CWE-89"
+      ],
+      "languages": [
+        "Python"
+      ],
+      "groups": [
+        {
+          "strategy_id": "B0",
+          "repeat_index": 0,
+          "TP": 3,
+          "TN": 3,
+          "FP": 0,
+          "FN": 0,
+          "U_pos": 0,
+          "U_neg": 0,
+          "E_pos": 0,
+          "E_neg": 0,
+          "N_pos": 3,
+          "N_neg": 3,
+          "N": 6,
+          "FPR": 0.0,
+          "Recall": 1.0,
+          "FPR_decided": 0.0,
+          "Recall_decided": 1.0,
+          "End_to_end_recall": 1.0,
+          "Negative_alert_rate": 0.0,
+          "Coverage": 1.0,
+          "Unknown_rate": 0.0,
+          "Error_rate": 0.0,
+          "binary_complete": true,
+          "execution_complete": true,
+          "record_count": 6,
+          "missing_count": 0,
+          "status_counts": {
+            "success": 6
+          },
+          "reports_with_evidence_flags": 3,
+          "evidence_flag_counts": {
+            "citation_mismatch": 3
+          },
+          "api_calls": 6,
+          "latency_total_seconds": 29.262955414975295,
+          "latency_mean_seconds": 4.8771592358292155,
+          "latency_median_seconds": 3.225432186991384,
+          "latency_observed_records": 6,
+          "input_tokens": 4790,
+          "input_tokens_observed_records": 6,
+          "output_tokens": 3019,
+          "output_tokens_observed_records": 6,
+          "total_tokens": 7809,
+          "total_tokens_observed_records": 6,
+          "api_calls_from_terminal_records": 6,
+          "model_calls": 6,
+          "request_failures": 0,
+          "request_unresolved": 0,
+          "usage_unobserved_attempts": 0,
+          "completed_response_attempts": 6,
+          "usage_source": "request_ledger",
+          "input_tokens_observed_attempts": 6,
+          "output_tokens_observed_attempts": 6,
+          "total_tokens_observed_attempts": 6
+        },
+        {
+          "strategy_id": "G4",
+          "repeat_index": 0,
+          "TP": 3,
+          "TN": 3,
+          "FP": 0,
+          "FN": 0,
+          "U_pos": 0,
+          "U_neg": 0,
+          "E_pos": 0,
+          "E_neg": 0,
+          "N_pos": 3,
+          "N_neg": 3,
+          "N": 6,
+          "FPR": 0.0,
+          "Recall": 1.0,
+          "FPR_decided": 0.0,
+          "Recall_decided": 1.0,
+          "End_to_end_recall": 1.0,
+          "Negative_alert_rate": 0.0,
+          "Coverage": 1.0,
+          "Unknown_rate": 0.0,
+          "Error_rate": 0.0,
+          "binary_complete": true,
+          "execution_complete": true,
+          "record_count": 6,
+          "missing_count": 0,
+          "status_counts": {
+            "success": 6
+          },
+          "reports_with_evidence_flags": 4,
+          "evidence_flag_counts": {
+            "citation_mismatch": 6
+          },
+          "api_calls": 6,
+          "latency_total_seconds": 30.332689291011775,
+          "latency_mean_seconds": 5.055448215168629,
+          "latency_median_seconds": 4.7740336665010545,
+          "latency_observed_records": 6,
+          "input_tokens": 6332,
+          "input_tokens_observed_records": 6,
+          "output_tokens": 3176,
+          "output_tokens_observed_records": 6,
+          "total_tokens": 9508,
+          "total_tokens_observed_records": 6,
+          "api_calls_from_terminal_records": 6,
+          "model_calls": 6,
+          "request_failures": 0,
+          "request_unresolved": 0,
+          "usage_unobserved_attempts": 0,
+          "completed_response_attempts": 6,
+          "usage_source": "request_ledger",
+          "input_tokens_observed_attempts": 6,
+          "output_tokens_observed_attempts": 6,
+          "total_tokens_observed_attempts": 6
+        },
+        {
+          "strategy_id": "S1",
+          "repeat_index": 0,
+          "TP": 3,
+          "TN": 3,
+          "FP": 0,
+          "FN": 0,
+          "U_pos": 0,
+          "U_neg": 0,
+          "E_pos": 0,
+          "E_neg": 0,
+          "N_pos": 3,
+          "N_neg": 3,
+          "N": 6,
+          "FPR": 0.0,
+          "Recall": 1.0,
+          "FPR_decided": 0.0,
+          "Recall_decided": 1.0,
+          "End_to_end_recall": 1.0,
+          "Negative_alert_rate": 0.0,
+          "Coverage": 1.0,
+          "Unknown_rate": 0.0,
+          "Error_rate": 0.0,
+          "binary_complete": true,
+          "execution_complete": true,
+          "record_count": 6,
+          "missing_count": 0,
+          "status_counts": {
+            "success": 6
+          },
+          "reports_with_evidence_flags": 4,
+          "evidence_flag_counts": {
+            "citation_mismatch": 4
+          },
+          "api_calls": 6,
+          "latency_total_seconds": 18.544829666992882,
+          "latency_mean_seconds": 3.0908049444988137,
+          "latency_median_seconds": 2.3382763539993903,
+          "latency_observed_records": 6,
+          "input_tokens": 4910,
+          "input_tokens_observed_records": 6,
+          "output_tokens": 2825,
+          "output_tokens_observed_records": 6,
+          "total_tokens": 7735,
+          "total_tokens_observed_records": 6,
+          "api_calls_from_terminal_records": 6,
+          "model_calls": 6,
+          "request_failures": 0,
+          "request_unresolved": 0,
+          "usage_unobserved_attempts": 0,
+          "completed_response_attempts": 6,
+          "usage_source": "request_ledger",
+          "input_tokens_observed_attempts": 6,
+          "output_tokens_observed_attempts": 6,
+          "total_tokens_observed_attempts": 6
+        }
+      ],
+      "strategy_summaries": [
+        {
+          "strategy_id": "B0",
+          "repeat_count": 1,
+          "unique_sample_count": 6,
+          "sample_count_per_repeat": {
+            "0": 6
+          },
+          "rates": {
+            "FPR": {
+              "mean": 0.0,
+              "min": 0.0,
+              "max": 0.0,
+              "defined_runs": 1,
+              "total_runs": 1
+            },
+            "Recall": {
+              "mean": 1.0,
+              "min": 1.0,
+              "max": 1.0,
+              "defined_runs": 1,
+              "total_runs": 1
+            },
+            "FPR_decided": {
+              "mean": 0.0,
+              "min": 0.0,
+              "max": 0.0,
+              "defined_runs": 1,
+              "total_runs": 1
+            },
+            "Recall_decided": {
+              "mean": 1.0,
+              "min": 1.0,
+              "max": 1.0,
+              "defined_runs": 1,
+              "total_runs": 1
+            },
+            "End_to_end_recall": {
+              "mean": 1.0,
+              "min": 1.0,
+              "max": 1.0,
+              "defined_runs": 1,
+              "total_runs": 1
+            },
+            "Negative_alert_rate": {
+              "mean": 0.0,
+              "min": 0.0,
+              "max": 0.0,
+              "defined_runs": 1,
+              "total_runs": 1
+            },
+            "Coverage": {
+              "mean": 1.0,
+              "min": 1.0,
+              "max": 1.0,
+              "defined_runs": 1,
+              "total_runs": 1
+            },
+            "Unknown_rate": {
+              "mean": 0.0,
+              "min": 0.0,
+              "max": 0.0,
+              "defined_runs": 1,
+              "total_runs": 1
+            },
+            "Error_rate": {
+              "mean": 0.0,
+              "min": 0.0,
+              "max": 0.0,
+              "defined_runs": 1,
+              "total_runs": 1
+            }
+          }
+        },
+        {
+          "strategy_id": "G4",
+          "repeat_count": 1,
+          "unique_sample_count": 6,
+          "sample_count_per_repeat": {
+            "0": 6
+          },
+          "rates": {
+            "FPR": {
+              "mean": 0.0,
+              "min": 0.0,
+              "max": 0.0,
+              "defined_runs": 1,
+              "total_runs": 1
+            },
+            "Recall": {
+              "mean": 1.0,
+              "min": 1.0,
+              "max": 1.0,
+              "defined_runs": 1,
+              "total_runs": 1
+            },
+            "FPR_decided": {
+              "mean": 0.0,
+              "min": 0.0,
+              "max": 0.0,
+              "defined_runs": 1,
+              "total_runs": 1
+            },
+            "Recall_decided": {
+              "mean": 1.0,
+              "min": 1.0,
+              "max": 1.0,
+              "defined_runs": 1,
+              "total_runs": 1
+            },
+            "End_to_end_recall": {
+              "mean": 1.0,
+              "min": 1.0,
+              "max": 1.0,
+              "defined_runs": 1,
+              "total_runs": 1
+            },
+            "Negative_alert_rate": {
+              "mean": 0.0,
+              "min": 0.0,
+              "max": 0.0,
+              "defined_runs": 1,
+              "total_runs": 1
+            },
+            "Coverage": {
+              "mean": 1.0,
+              "min": 1.0,
+              "max": 1.0,
+              "defined_runs": 1,
+              "total_runs": 1
+            },
+            "Unknown_rate": {
+              "mean": 0.0,
+              "min": 0.0,
+              "max": 0.0,
+              "defined_runs": 1,
+              "total_runs": 1
+            },
+            "Error_rate": {
+              "mean": 0.0,
+              "min": 0.0,
+              "max": 0.0,
+              "defined_runs": 1,
+              "total_runs": 1
+            }
+          }
+        },
+        {
+          "strategy_id": "S1",
+          "repeat_count": 1,
+          "unique_sample_count": 6,
+          "sample_count_per_repeat": {
+            "0": 6
+          },
+          "rates": {
+            "FPR": {
+              "mean": 0.0,
+              "min": 0.0,
+              "max": 0.0,
+              "defined_runs": 1,
+              "total_runs": 1
+            },
+            "Recall": {
+              "mean": 1.0,
+              "min": 1.0,
+              "max": 1.0,
+              "defined_runs": 1,
+              "total_runs": 1
+            },
+            "FPR_decided": {
+              "mean": 0.0,
+              "min": 0.0,
+              "max": 0.0,
+              "defined_runs": 1,
+              "total_runs": 1
+            },
+            "Recall_decided": {
+              "mean": 1.0,
+              "min": 1.0,
+              "max": 1.0,
+              "defined_runs": 1,
+              "total_runs": 1
+            },
+            "End_to_end_recall": {
+              "mean": 1.0,
+              "min": 1.0,
+              "max": 1.0,
+              "defined_runs": 1,
+              "total_runs": 1
+            },
+            "Negative_alert_rate": {
+              "mean": 0.0,
+              "min": 0.0,
+              "max": 0.0,
+              "defined_runs": 1,
+              "total_runs": 1
+            },
+            "Coverage": {
+              "mean": 1.0,
+              "min": 1.0,
+              "max": 1.0,
+              "defined_runs": 1,
+              "total_runs": 1
+            },
+            "Unknown_rate": {
+              "mean": 0.0,
+              "min": 0.0,
+              "max": 0.0,
+              "defined_runs": 1,
+              "total_runs": 1
+            },
+            "Error_rate": {
+              "mean": 0.0,
+              "min": 0.0,
+              "max": 0.0,
+              "defined_runs": 1,
+              "total_runs": 1
+            }
+          }
+        }
+      ],
+      "totals": {
+        "expected_evaluations": 18,
+        "recorded_evaluations": 18,
+        "missing_evaluations": 0,
+        "unique_sample_count": 6,
+        "strategy_count": 3,
+        "strategy_repeat_groups": 3
+      },
+      "request_accounting": {
+        "source": "request_ledger",
+        "model_calls_started": 18,
+        "live_api_calls_started": 18,
+        "unresolved_attempts": 0,
+        "failed_attempts": 0,
+        "usage_unobserved_attempts": 0,
+        "usage_note": "Token sums cover provider-reported usage only. Failed or interrupted requests may incur unobserved usage. Latency fields summarize completed responses, not wall time or retry backoff."
+      }
+    }
+  ]
+}
