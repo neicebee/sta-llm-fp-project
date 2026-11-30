@@ -15,6 +15,14 @@ Baseline,CWE-787,6,3,0,1,2,0,0,100.0,33.33,83.33,100.0,100.0
 "M1 Prompt (G4R, reconstructed)",CWE-416,6,2,1,0,3,0,0,66.67,0.0,83.33,66.67,100.0
 "M1 Prompt (G4R, reconstructed)",CWE-476,6,3,0,3,0,0,0,100.0,100.0,50.0,100.0,100.0
 "M1 Prompt (G4R, reconstructed)",CWE-787,6,3,0,1,2,0,0,100.0,33.33,83.33,100.0,100.0
+"M1 Prompt (S1R ablation, reconstructed)",CWE-22,6,3,0,0,3,0,0,100.0,0.0,100.0,100.0,100.0
+"M1 Prompt (S1R ablation, reconstructed)",CWE-77,6,3,0,2,1,0,0,100.0,66.67,66.67,100.0,100.0
+"M1 Prompt (S1R ablation, reconstructed)",CWE-79,6,3,0,1,2,0,0,100.0,33.33,83.33,100.0,100.0
+"M1 Prompt (S1R ablation, reconstructed)",CWE-89,6,3,0,0,3,0,0,100.0,0.0,100.0,100.0,100.0
+"M1 Prompt (S1R ablation, reconstructed)",CWE-190,6,1,1,0,3,1,0,50.0,0.0,80.0,33.33,83.33
+"M1 Prompt (S1R ablation, reconstructed)",CWE-416,6,2,1,0,3,0,0,66.67,0.0,83.33,66.67,100.0
+"M1 Prompt (S1R ablation, reconstructed)",CWE-476,6,3,0,3,0,0,0,100.0,100.0,50.0,100.0,100.0
+"M1 Prompt (S1R ablation, reconstructed)",CWE-787,6,3,0,0,3,0,0,100.0,0.0,100.0,100.0,100.0
 M2 LLM re-verification,CWE-22,6,3,0,3,0,0,0,100.0,100.0,50.0,100.0,100.0
 M2 LLM re-verification,CWE-77,6,3,0,3,0,0,0,100.0,100.0,50.0,100.0,100.0
 M2 LLM re-verification,CWE-79,6,1,2,1,2,0,0,33.33,33.33,50.0,33.33,100.0

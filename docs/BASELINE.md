@@ -23,7 +23,7 @@
 2. **같은 1차 보고서:** 재검증(M2)과 AST 검증(M3)은 baseline CSV의 `Baseline_reply`를 입력으로 씁니다.
 3. **정답 라벨은 평가에만 사용:** `ground_truth`, 파일명 접두어 `p_`는 프롬프트에 넣지 않습니다.
 4. **실패를 Safe로 바꾸지 않기:** API 오류, 형식 오류, `REVIEW`/`UNKNOWN`은 보류로 남깁니다. `sta_common.metrics.confusion`은 보류를 Coverage와 End-to-end Recall에 반영합니다. 초기 팀 Colab 결과(`results/legacy/`)는 429 오류가 False로 집계되어 Recall이 낮게 나왔습니다.
-5. **질문 범위 차이 표시:** M1(G4)은 목표 CWE를 지정하는 프롬프트이므로, CWE 정보를 주는 것 자체가 기법에 포함됩니다. 지정만의 효과는 S1 실행(선택)으로 분리해 볼 수 있습니다.
+5. **질문 범위 차이 표시:** M1(G4)은 목표 CWE를 지정하는 프롬프트이므로, CWE 정보를 주는 것 자체가 기법에 포함됩니다. G4R과 같은 형식의 직접 질문 S1R(`run_method1_s1r.py`)로 지정 효과와 구조화 검토 효과를 나눠 봅니다.
 
 ## Legacy 결과
 

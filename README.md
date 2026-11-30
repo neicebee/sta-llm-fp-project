@@ -5,7 +5,8 @@
 | 기법 | 내용 | 상태 |
 | --- | --- | --- |
 | Baseline | 팀 일반 프롬프트, Gemini 3.5 Flash-Lite | 완료 (Recall 79.17%, FPR 54.17%) |
-| M1 프롬프트 엔지니어링 | 팀 제안 G4를 명세로 재구성한 G4R | 완료 (Recall 91.67%, FPR 37.5%). 원본 키트 G4는 promptbench 필요 |
+| M1 프롬프트 엔지니어링 | 팀 제안 G4를 명세로 재구성한 G4R (공통 비교표 기준) | 완료 (Recall 91.67%, FPR 37.5%) |
+| M1 ablation S1R | G4R과 같은 형식의 목표 CWE 직접 질문 (`run_method1_s1r.py`) | 완료 (Recall 91.3%, FPR 25.0%, 보류 1건) |
 | M2 LLM 보고서 재검증 | baseline 보고서를 같은 모델로 다시 검증 | 완료 (Recall 87.5%, FPR 75.0%) |
 | M2b 목표 CWE 지정 재검증 | M2 + 목표 CWE 지정, 범위 밖 결함 분리, 판정 마지막 (`run_method2b.py`) | 완료 (Recall 86.96%, FPR 41.67%, 보류 1건) |
 | M3 AST 근거 검증 | AST/tree-sitter 사실을 근거로 보고서 검증 | 완료 (Recall 33.33%, FPR 8.33%) |
@@ -29,7 +30,9 @@
 ├── sta_common/               공통 모듈 (모델 설정, call_llm, baseline, 데이터, 지표)
 ├── methods/
 │   ├── m1_prompt_engineering/
-│   │   ├── run_method1.py           공통 모델로 G4/S1 실행
+│   │   ├── run_method1_g4r.py       G4R 실행 (공통 비교표의 M1)
+│   │   ├── run_method1_s1r.py       S1R ablation 실행
+│   │   ├── run_method1.py           원본 키트 어댑터용 (promptbench 필요, 현재 미사용)
 │   │   └── gpt_handoff_20261124/    GPT 모델 프롬프트 실험 인계본 (참고용)
 │   ├── m2_llm_verification/Method2.ipynb
 │   └── m3_ast_verification/
@@ -53,7 +56,8 @@ pip install -r requirements.txt
 export GEMINI_API_KEY=...        # Colab에서는 Secrets에 등록
 
 python methods/m3_ast_verification/run_method3.py        # 중단되면 다시 실행해 이어서 진행
-python methods/m1_prompt_engineering/run_method1.py --strategy G4
+python methods/m1_prompt_engineering/run_method1_g4r.py
+python methods/m1_prompt_engineering/run_method1_s1r.py
 python scripts/evaluate_all.py                            # results/integrated/ 갱신
 ```
 
@@ -65,7 +69,7 @@ Colab에서는 `!git clone <저장소 URL>` 후 `%cd <저장소>`에서 같은 �
 
 ## 남은 작업
 
-1. **M1 원본 G4 (선택):** 현재 M1 결과는 `run_method1_g4r.py`가 registry 명세로 재구성한 프롬프트(G4R)입니다. 원본 G4로 바꾸려면 프롬프트 담당자가 `promptbench` 패키지를 `methods/m1_prompt_engineering/gpt_handoff_20261124/04_prompts_schemas_and_docs/promptbench/`에 추가한 뒤 `run_method1.py --strategy G4`를 실행합니다.
+1. **M1:** 공통 비교표의 M1은 G4R로 확정했습니다(이슈 #2). 원본 키트 어댑터는 판정을 먼저 쓰는 스키마를 고정으로 불러오고 저장소에 없는 `fewshot.json`을 요구하므로 사용하지 않습니다. `gpt_handoff_20261124/`는 Gemini 비교표와 분리한 참고 자료입니다.
 2. **사례 분석:** [docs/CASE_STUDIES.md](docs/CASE_STUDIES.md)에 CWE별 결과와 사례를 정리했습니다. 담당별 후속 작업은 GitHub Issues에서 관리합니다.
 
 ## 협업 규칙
