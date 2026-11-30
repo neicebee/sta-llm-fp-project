@@ -111,10 +111,13 @@ def parse(raw, code, cwe):
             flags.append(f"e{i}:line_out_of_range")
             continue
         span = "\n".join(lines[a - 1:b])
-        norm = lambda s: re.sub(r"\s+", "", str(s))  # noqa: E731
-        if norm(e.get("snippet", "")) not in norm(span):
-            flags.append(f"e{i}:snippet_not_at_lines" if norm(e.get("snippet", "")) in norm(code)
-                         else f"e{i}:snippet_not_in_code")
+        # Ignore whitespace and backslashes: JSON turns a source "\\n" into a real newline.
+        norm = lambda s: re.sub(r"[\s\\]+", "", str(s))  # noqa: E731
+        snip = norm(e.get("snippet", ""))
+        if snip not in norm(span):
+            # Inexact copy (e.g. a dropped parenthesis) is not proof of a hallucination.
+            flags.append(f"e{i}:snippet_not_at_lines" if snip in norm(code)
+                         else f"e{i}:snippet_inexact")
     return verdict, flags
 
 

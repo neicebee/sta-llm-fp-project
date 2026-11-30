@@ -22,6 +22,7 @@
 ├── docs/
 │   ├── BASELINE.md           공통 baseline 기준과 기법별 규칙
 │   ├── RESULT_FORMAT.md      결과 CSV 형식, 새 기법 추가 방법
+│   ├── CASE_STUDIES.md       CWE별 결과와 성공·실패 사례
 │   ├── team_plan.pdf         팀 계획
 │   └── dataset_cwe_analysis.pdf  8개 CWE 취약·패치 분석
 ├── sta_common/               공통 모듈 (모델 설정, call_llm, baseline, 데이터, 지표)
@@ -64,7 +65,7 @@ Colab에서는 `!git clone <저장소 URL>` 후 `%cd <저장소>`에서 같은 �
 ## 남은 작업
 
 1. **M1 원본 G4 (선택):** 현재 M1 결과는 `run_method1_g4r.py`가 registry 명세로 재구성한 프롬프트(G4R)입니다. 원본 G4로 바꾸려면 프롬프트 담당자가 `promptbench` 패키지를 `methods/m1_prompt_engineering/gpt_handoff_20261124/04_prompts_schemas_and_docs/promptbench/`에 추가한 뒤 `run_method1.py --strategy G4`를 실행합니다.
-2. **사례 분석:** `results/integrated/case_matrix.csv`에서 성공·실패 사례를 고릅니다.
+2. **사례 분석:** [docs/CASE_STUDIES.md](docs/CASE_STUDIES.md)에 CWE별 결과와 사례를 정리했습니다. 담당별 후속 작업은 GitHub Issues에서 관리합니다.
 
 ## 협업 규칙
 
