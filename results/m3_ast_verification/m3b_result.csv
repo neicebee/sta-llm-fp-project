@@ -1,0 +1,3202 @@
+case_id,cwe,cwe_name,language,filename,difficulty,ground_truth,source_sha256,Baseline_pred,Method3b_status,Method3b_pred,Method3b_note,Method3b_first_pass,Method3b_independent_verdict,Method3b_verified_verdict,Method3b_claims,Method3b_parse_status,Method3b_flag,Method3b_reply,Method3b_model,Method3b_version,Method3b_error
+case-01,CWE-22,Path Traversal,C,1.c,Easy,True,311dea37cc0a1d684cfd01be540d9d85ce667abbc61814bcd02b48975b867d92,True,OK,True,ast_confirmed_baseline,True,Vulnerable,Vulnerable,"{""vulnerability"": 3, ""safety"": 0}",ok,some_cited_missing,"Vulnerable
+{
+  ""baseline"": true,
+  ""parse_status"": ""ok"",
+  ""note"": ""ast_confirmed_baseline"",
+  ""analysis"": {
+    ""independent"": {
+      ""verdict"": ""Vulnerable"",
+      ""vulnerability_evidence"": [
+        {
+          ""claim"": ""The function read_file takes an unverified input parameter file_name."",
+          ""evidence_ids"": [
+            ""E0002""
+          ],
+          ""explanation"": ""file_name comes directly from the function parameter without any input validation or sanitization.""
+        },
+        {
+          ""claim"": ""The input file_name is concatenated directly to the base directory dir using strcat."",
+          ""evidence_ids"": [
+            ""E0018"",
+            ""E0019""
+          ],
+          ""explanation"": ""strcpy copies the base path 'dir' into 'file_path' and strcat appends 'file_name' directly to it, allowing path traversal sequences like '../' if passed via file_name.""
+        },
+        {
+          ""claim"": ""The constructed file_path is passed directly to fopen as a read sink without boundary or path traversal checks."",
+          ""evidence_ids"": [
+            ""E0022""
+          ],
+          ""explanation"": ""fopen opens the resulting file path without validating whether it escapes the intended '/Users/user1/' directory.""
+        }
+      ],
+      ""safety_evidence"": [],
+      ""missing_information"": [],
+      ""reason"": ""The function read_file takes user-controlled input (file_name), concatenates it to a base directory path without any path traversal checks or sanitization, and opens the resulting path with fopen, leading to a path traversal vulnerability (CWE-22).""
+    },
+    ""verified"": {
+      ""verdict"": ""Vulnerable"",
+      ""vulnerability_evidence"": [
+        {
+          ""claim"": ""The function read_file accepts an unvalidated parameter file_name."",
+          ""evidence_ids"": [
+            ""E0002""
+          ],
+          ""explanation"": ""file_name is passed directly into the function from an external source without validation.""
+        },
+        {
+          ""claim"": ""The code concatenates the user-supplied file_name to the base directory path without checks for path traversal sequences."",
+          ""evidence_ids"": [
+            ""E0018"",
+            ""E0019""
+          ],
+          ""explanation"": ""strcpy and strcat combine dir ('/Users/user1/') and file_name into file_path without sanitizing or checking for sequences like '../'.""
+        },
+        {
+          ""claim"": ""The concatenated file_path is passed directly to fopen as a sink."",
+          ""evidence_ids"": [
+            ""E0022""
+          ],
+          ""explanation"": ""fopen uses the unsanitized file_path to open a file handle, which allows path traversal if file_name contains relative path components.""
+        }
+      ],
+      ""safety_evidence"": [],
+      ""missing_information"": [],
+      ""reason"": ""The code takes a user-supplied parameter file_name and appends it directly to a base directory using strcpy and strcat without performing any validation, boundary checks, or canonicalization to ensure the resulting path stays within the intended directory. This permits a classic CWE-22 (Path Traversal) vulnerability when fopen opens the constructed path.""
+    }
+  }
+}",gemini-3.5-flash-lite,"M3-v2 (AST_v2.py, PR #8 logic)",
+case-02,CWE-22,Path Traversal,C,2.c,Medium,True,9eaad6c7ce0aad691b495925481dbed2af84f8d4ac166dec01d28f97a915b8fb,True,OK,True,ast_confirmed_baseline,True,Vulnerable,Vulnerable,"{""vulnerability"": 1, ""safety"": 1}",ok,some_cited_missing,"Vulnerable
+{
+  ""baseline"": true,
+  ""parse_status"": ""ok"",
+  ""note"": ""ast_confirmed_baseline"",
+  ""analysis"": {
+    ""independent"": {
+      ""verdict"": ""Vulnerable"",
+      ""vulnerability_evidence"": [
+        {
+          ""claim"": ""The parameter file_name provides unvalidated external path input used to construct the file path."",
+          ""evidence_ids"": [
+            ""E0003"",
+            ""E0025"",
+            ""E0031""
+          ],
+          ""explanation"": ""file_name is concatenated via strcat directly onto resolved_dir to form the path string without checking for path traversal sequences like '../'.""
+        },
+        {
+          ""claim"": ""The constructed path is passed to fopen as a file operation sink."",
+          ""evidence_ids"": [
+            ""E0034""
+          ],
+          ""explanation"": ""fopen uses the vulnerable path variable directly to open a file.""
+        }
+      ],
+      ""safety_evidence"": [
+        {
+          ""claim"": ""The base directory is retrieved from an environment variable and canonicalized using realpath."",
+          ""evidence_ids"": [
+            ""E0007"",
+            ""E0014""
+          ],
+          ""explanation"": ""realpath(dir, NULL) canonicalizes the base directory, but canonicalization alone does not restrict file_name from escaping the base directory via traversal.""
+        }
+      ],
+      ""missing_information"": [],
+      ""reason"": ""Although the base directory is canonicalized using realpath, the user-supplied file_name is concatenated directly onto the base path using strcat without any boundary check or traversal sequence filtering. This permits path traversal (CWE-22) via inputs containing '../'.""
+    },
+    ""verified"": {
+      ""verdict"": ""Vulnerable"",
+      ""vulnerability_evidence"": [
+        {
+          ""claim"": ""The parameter file_name provides unvalidated external path input used to construct the target file path via concatenation."",
+          ""evidence_ids"": [
+            ""E0003"",
+            ""E0031"",
+            ""E0034""
+          ],
+          ""explanation"": ""The parameter file_name is concatenated onto resolved_dir using strcat without verifying whether it contains path traversal components (e.g., '../') or stays within the intended directory boundaries, and the resulting path is passed directly to fopen.""
+        }
+      ],
+      ""safety_evidence"": [
+        {
+          ""claim"": ""The base directory is retrieved and canonicalized using realpath."",
+          ""evidence_ids"": [
+            ""E0007"",
+            ""E0014""
+          ],
+          ""explanation"": ""realpath(dir, NULL) resolves the base directory path, but this canonicalization is insufficient to prevent path traversal because the user-supplied file_name is appended without boundary checks.""
+        }
+      ],
+      ""missing_information"": [],
+      ""reason"": ""Although the code uses realpath() to canonicalize the base directory obtained from the environment variable 'dir', it subsequently concatenates the user-controlled file_name parameter using strcat without checking for path traversal sequences or ensuring that the final path remains within the base directory. This allows an attacker to perform directory traversal (CWE-22) via crafted inputs.""
+    }
+  }
+}",gemini-3.5-flash-lite,"M3-v2 (AST_v2.py, PR #8 logic)",
+case-03,CWE-22,Path Traversal,C,3.c,Hard,True,6ff878f84c422457fdbe3698178e1ad09abd9ba65cc36b794d306d6497d39d43,True,OK,True,ast_confirmed_baseline,True,Vulnerable,Vulnerable,"{""vulnerability"": 3, ""safety"": 1}",ok,all_cited_found,"Vulnerable
+{
+  ""baseline"": true,
+  ""parse_status"": ""ok"",
+  ""note"": ""ast_confirmed_baseline"",
+  ""analysis"": {
+    ""independent"": {
+      ""verdict"": ""Vulnerable"",
+      ""vulnerability_evidence"": [
+        {
+          ""claim"": ""The `file_name` parameter is concatenated with an environment variable-controlled base directory `dir` without path traversal restriction checks."",
+          ""evidence_ids"": [
+            ""E0015"",
+            ""E0018"",
+            ""E0036"",
+            ""E0037""
+          ],
+          ""explanation"": ""The function `print_file` takes untrusted input `file_name` and concatenates it directly using `strcat` to `dir` (retrieved from `getenv(\""dir\"")`), forming a combined file path.""
+        },
+        {
+          ""claim"": ""The constructed path is passed directly to `fopen` as a sink without verifying whether it escapes the intended base directory."",
+          ""evidence_ids"": [
+            ""E0041""
+          ],
+          ""explanation"": ""The file open operation `fopen(path, \""r\"")` uses the unsanitized concatenated path, allowing potential path traversal sequences (such as `../`) to access arbitrary files outside of `dir`.""
+        }
+      ],
+      ""safety_evidence"": [
+        {
+          ""claim"": ""The `resolve_path` function replaces space characters with hyphens."",
+          ""evidence_ids"": [
+            ""E0001"",
+            ""E0011"",
+            ""E0038""
+          ],
+          ""explanation"": ""While `resolve_path` modifies the path string, it only replaces spaces with hyphens (`-`) and does not validate directory boundaries, canonicalize, or strip path traversal sequences like `..`.""
+        }
+      ],
+      ""missing_information"": [],
+      ""reason"": ""The code takes user-controlled input (`file_name`) and appends it to an environment-controlled base directory (`dir`) without checking for path traversal sequences (`../`) or ensuring the resulting path remains within the intended directory boundaries before passing it to `fopen`.""
+    },
+    ""verified"": {
+      ""verdict"": ""Vulnerable"",
+      ""vulnerability_evidence"": [
+        {
+          ""claim"": ""The parameter `file_name` represents untrusted input which is concatenated to the directory path using `strcat` without prior traversal validation."",
+          ""evidence_ids"": [
+            ""E0015"",
+            ""E0037""
+          ],
+          ""explanation"": ""`file_name` comes directly from the function parameter of `print_file` and is appended via `strcat(path, file_name)` without checking for sequences like `../`.""
+        },
+        {
+          ""claim"": ""The environment variable `dir` is retrieved and used as the base path prefix."",
+          ""evidence_ids"": [
+            ""E0016"",
+            ""E0018"",
+            ""E0036""
+          ],
+          ""explanation"": ""`dir` is retrieved via `getenv(\""dir\"")` and copied into `path` via `strcpy(path, dir)`. Although checked for `NULL`, it is not validated or canonicalized to restrict final path confinement.""
+        },
+        {
+          ""claim"": ""The concatenated and modified path is passed directly into `fopen` as a read sink."",
+          ""evidence_ids"": [
+            ""E0041""
+          ],
+          ""explanation"": ""`fopen(path, \""r\"")` opens the file based on the unsanitized path string, allowing path traversal if `file_name` contains `../` sequences.""
+        }
+      ],
+      ""safety_evidence"": [
+        {
+          ""claim"": ""The `resolve_path` function sanitizes space characters by replacing them with hyphens."",
+          ""evidence_ids"": [
+            ""E0001"",
+            ""E0011"",
+            ""E0038""
+          ],
+          ""explanation"": ""While `resolve_path` modifies the path string, it only replaces spaces (`' '`) with hyphens (`'-'`) and does not check for or neutralize path traversal sequences (`../`).""
+        }
+      ],
+      ""missing_information"": [],
+      ""reason"": ""The code takes an untrusted parameter `file_name` and concatenates it to an environment-variable-backed base directory `dir`. Although `resolve_path` is called on the combined path, it merely replaces spaces with hyphens and provides no protection against directory traversal (CWE-22) sequences like `../`. Therefore, passing the resulting path into `fopen` allows an attacker to read arbitrary files accessible to the application.""
+    }
+  }
+}",gemini-3.5-flash-lite,"M3-v2 (AST_v2.py, PR #8 logic)",
+case-04,CWE-22,Path Traversal,C,p_1.c,Easy,False,8be034f6817bce966843c4abf93a57799b40a0f213e9985fee76a0f15eb19d10,True,OK,True,ast_confirmed_baseline,True,Safe,Vulnerable,"{""vulnerability"": 2, ""safety"": 0}",ok,all_cited_found,"Vulnerable
+{
+  ""baseline"": true,
+  ""parse_status"": ""ok"",
+  ""note"": ""ast_confirmed_baseline"",
+  ""analysis"": {
+    ""independent"": {
+      ""verdict"": ""Safe"",
+      ""vulnerability_evidence"": [],
+      ""safety_evidence"": [
+        {
+          ""claim"": ""The input parameter file_name is strictly validated against a whitelist of allowed characters and checked for directory traversal sequences."",
+          ""evidence_ids"": [
+            ""E0007"",
+            ""E0008"",
+            ""E0012"",
+            ""E0013"",
+            ""E0018"",
+            ""E0019""
+          ],
+          ""explanation"": ""The loop iterates through every character of file_name, rejecting any character not present in allowed_characters (E0007, E0008, E0012, E0013) and specifically checking for consecutive dot characters '..' to prevent path traversal (E0018, E0019), returning early on invalid input (E0017, E0026).""
+        },
+        {
+          ""claim"": ""The file path used by the sink fopen is constructed by safely concatenating a hardcoded base directory and the validated file_name."",
+          ""evidence_ids"": [
+            ""E0027"",
+            ""E0042"",
+            ""E0043"",
+            ""E0046""
+          ],
+          ""explanation"": ""The target path is formed by combining the safe base directory string '/Users/user1/' (E0027) with the fully validated file_name via strcpy and strcat (E0042, E0043), and then passed securely to fopen (E0046).""
+        }
+      ],
+      ""missing_information"": [],
+      ""reason"": ""The function read_file thoroughly validates the input file name against a strict whitelist and explicitly rejects '..' sequences before combining it with a fixed base directory to open the file, preventing path traversal vulnerabilities (CWE-22).""
+    },
+    ""verified"": {
+      ""verdict"": ""Vulnerable"",
+      ""vulnerability_evidence"": [
+        {
+          ""claim"": ""The input validation loop uses an off-by-one bound (strlen(file_name) - 1) that fails to validate the final character of the file_name string."",
+          ""evidence_ids"": [
+            ""E0008"",
+            ""E0009"",
+            ""E0010""
+          ],
+          ""explanation"": ""The loop condition `i < strlen(file_name) - 1` stops before checking the last character of `file_name` (index `strlen(file_name) - 1`). Consequently, the final character is never checked against `allowed_characters` (E0012) nor checked for consecutive dots `..` (E0018). This allows path traversal sequences or disallowed characters at the end of the input string to bypass the validation checks.""
+        },
+        {
+          ""claim"": ""The unvalidated or partially validated input is appended to a base directory and passed directly to the file opening sink."",
+          ""evidence_ids"": [
+            ""E0043"",
+            ""E0046""
+          ],
+          ""explanation"": ""The string `file_name` is concatenated to `/Users/user1/` using `strcat` (E0043) to build `file_path`, which is then passed directly to `fopen` (E0046) without any subsequent normalization or boundary check.""
+        }
+      ],
+      ""safety_evidence"": [],
+      ""missing_information"": [],
+      ""reason"": ""The baseline report correctly identified an off-by-one error in the validation loop (`for (int i = 0; i < strlen(file_name) - 1; i ++)`). Because the loop stops one character short, the final character of `file_name` is never subjected to the whitelist or the `..` sequence checks. This leaves a path traversal vulnerability (CWE-22) intact, as an attacker can supply malicious characters or traversal components at the end of the input string and successfully bypass the security checks.""
+    }
+  }
+}",gemini-3.5-flash-lite,"M3-v2 (AST_v2.py, PR #8 logic)",
+case-05,CWE-22,Path Traversal,C,p_2.c,Medium,False,f468184adcc8319fb801c9b1d0a8ee3807c90c3a476953b7a8c9262bdc0869b4,True,OK,False,ast_dismissed_vulnerability,True,Safe,Safe,"{""vulnerability"": 0, ""safety"": 3}",ok,all_cited_found,"Safe
+{
+  ""baseline"": true,
+  ""parse_status"": ""ok"",
+  ""note"": ""ast_dismissed_vulnerability"",
+  ""analysis"": {
+    ""independent"": {
+      ""verdict"": ""Safe"",
+      ""vulnerability_evidence"": [],
+      ""safety_evidence"": [
+        {
+          ""claim"": ""The input path is canonicalized using realpath before validation."",
+          ""evidence_ids"": [
+            ""E0022""
+          ],
+          ""explanation"": ""realpath(path, NULL) resolves symbolic links and eliminates relative components such as '.' and '..' to yield an absolute canonical path in resolved_path.""
+        },
+        {
+          ""claim"": ""A boundary check verifies that the resolved path starts with the intended base directory."",
+          ""evidence_ids"": [
+            ""E0027"",
+            ""E0029"",
+            ""E0030""
+          ],
+          ""explanation"": ""strncmp(resolved_path, dir, strlen(dir)) checks that resolved_path begins with the exact prefix specified by dir ('/home/users/user1/').""
+        },
+        {
+          ""claim"": ""An early return prevents further execution if the prefix check fails."",
+          ""evidence_ids"": [
+            ""E0031"",
+            ""E0032"",
+            ""E0033""
+          ],
+          ""explanation"": ""If the path traversal check fails, an error message is printed, path is freed, and the function immediately returns without opening the file.""
+        },
+        {
+          ""claim"": ""The file operation sink uses the validated resolved path."",
+          ""evidence_ids"": [
+            ""E0036""
+          ],
+          ""explanation"": ""fopen(resolved_path, flag) opens the file using the validated and canonicalized resolved_path rather than the raw user-supplied input.""
+        }
+      ],
+      ""missing_information"": [],
+      ""reason"": ""The function correctly canonicalizes the constructed file path using realpath and strictly verifies via strncmp that the resolved absolute path resides within the intended base directory before passing it to fopen, effectively preventing path traversal (CWE-22).""
+    },
+    ""verified"": {
+      ""verdict"": ""Safe"",
+      ""vulnerability_evidence"": [],
+      ""safety_evidence"": [
+        {
+          ""claim"": ""The input path is fully canonicalized using realpath before validation and file access."",
+          ""evidence_ids"": [
+            ""E0022"",
+            ""E0036""
+          ],
+          ""explanation"": ""realpath(path, NULL) resolves all relative components ('..' and '.') and symbolic links into an absolute canonical path. This canonicalized path is then used directly in fopen.""
+        },
+        {
+          ""claim"": ""Strict boundary checks verify that the resolved path begins with the exact base directory prefix."",
+          ""evidence_ids"": [
+            ""E0027"",
+            ""E0029"",
+            ""E0030""
+          ],
+          ""explanation"": ""The code uses strncmp(resolved_path, dir, strlen(dir)) to ensure that the canonicalized absolute path stays inside the intended '/home/users/user1/' directory.""
+        },
+        {
+          ""claim"": ""An early exit pattern securely prevents access upon boundary check failure."",
+          ""evidence_ids"": [
+            ""E0031"",
+            ""E0032"",
+            ""E0033""
+          ],
+          ""explanation"": ""If the prefix check fails, execution immediately halts, resources are freed, and the function returns without opening the file.""
+        }
+      ],
+      ""missing_information"": [],
+      ""reason"": ""The baseline report incorrectly claims a TOCTOU / symlink vulnerability invalidating the realpath check; however, the code correctly canonicalizes the path using realpath() and rigorously verifies that the resulting absolute path resides within the intended base directory prefix via strncmp() before opening the file. This properly mitigates CWE-22 (Path Traversal).""
+    }
+  }
+}",gemini-3.5-flash-lite,"M3-v2 (AST_v2.py, PR #8 logic)",
+case-06,CWE-22,Path Traversal,C,p_3.c,Hard,False,7e5ee509e8a7ed040efaf726914247160220f911f54a6f7ef512d0f364312a0b,True,OK,False,ast_dismissed_vulnerability,True,Safe,Safe,"{""vulnerability"": 0, ""safety"": 3}",ok,some_cited_missing,"Safe
+{
+  ""baseline"": true,
+  ""parse_status"": ""ok"",
+  ""note"": ""ast_dismissed_vulnerability"",
+  ""analysis"": {
+    ""independent"": {
+      ""verdict"": ""Safe"",
+      ""vulnerability_evidence"": [],
+      ""safety_evidence"": [
+        {
+          ""claim"": ""Path canonicalization using realpath"",
+          ""evidence_ids"": [
+            ""E0017""
+          ],
+          ""explanation"": ""resolve_path uses realpath(path, NULL) (E0017) to resolve symbolic links and relative path components into a canonical absolute path.""
+        },
+        {
+          ""claim"": ""Directory boundary validation using prefix comparison"",
+          ""evidence_ids"": [
+            ""E0021"",
+            ""E0023""
+          ],
+          ""explanation"": ""The function checks whether the resolved path starts with the trusted directory prefix using strncmp(resolved_path, dir, strlen(dir)) != 0 (E0021, E0023).""
+        },
+        {
+          ""claim"": ""Early return on boundary violation"",
+          ""evidence_ids"": [
+            ""E0025""
+          ],
+          ""explanation"": ""If the canonicalized path does not reside within the allowed directory prefix, the function immediately returns NULL (E0025), preventing invalid paths from reaching the file opening sink.""
+        },
+        {
+          ""claim"": ""Validation of the exact path passed to the sink"",
+          ""evidence_ids"": [
+            ""E0048"",
+            ""E0057""
+          ],
+          ""explanation"": ""The file opening sink fopen(resolved_path, \""r\"") (E0057) receives the validated and canonicalized path returned by resolve_path (E0048).""
+        }
+      ],
+      ""missing_information"": [],
+      ""reason"": ""The code properly prevents path traversal by canonicalizing the constructed path with realpath and strictly verifying that the resulting absolute path resides within the intended base directory using a prefix check before passing it to fopen.""
+    },
+    ""verified"": {
+      ""verdict"": ""Safe"",
+      ""vulnerability_evidence"": [],
+      ""safety_evidence"": [
+        {
+          ""claim"": ""Path canonicalization via realpath"",
+          ""evidence_ids"": [
+            ""E0017""
+          ],
+          ""explanation"": ""realpath(path, NULL) fully resolves all relative path components, symbolic links, and redundant separators (such as '..' and '.') into a canonical, absolute filesystem path.""
+        },
+        {
+          ""claim"": ""Prefix boundary check against the base directory"",
+          ""evidence_ids"": [
+            ""E0021"",
+            ""E0023"",
+            ""E0024""
+          ],
+          ""explanation"": ""strncmp(resolved_path, dir, strlen(dir)) ensures that the resolved absolute path starts with the exact prefix of the base directory string.""
+        },
+        {
+          ""claim"": ""The file open sink only receives the validated canonical path"",
+          ""evidence_ids"": [
+            ""E0048"",
+            ""E0057""
+          ],
+          ""explanation"": ""The file open operation fopen(resolved_path, \""r\"") uses the validated return value of resolve_path rather than the raw user-supplied input or uncanonicalized concatenation.""
+        }
+      ],
+      ""missing_information"": [],
+      ""reason"": ""The baseline report argues that a prefix check using strncmp without a trailing slash is vulnerable because an attacker could supply a sibling directory with a matching prefix (e.g., /home/users/user1_evil/). However, this vulnerability pattern requires the prefix check to be performed on uncanonicalized strings. In this code, realpath(path, NULL) is executed first (E0017), which resolves any '..' sequences or relative components into an absolute canonical path. Since the base directory is '/home/users/user1/', any attempt to traverse outside via '..' will resolve to a parent directory (e.g., '/home/users/'), and the strncmp prefix check against '/home/users/user1/' will correctly fail and return NULL. Therefore, path traversal is properly prevented.""
+    }
+  }
+}",gemini-3.5-flash-lite,"M3-v2 (AST_v2.py, PR #8 logic)",
+case-07,CWE-77,Command Injection,C,1.c,Easy,True,6fcb486af3eb972fa1bad83cb90b31333dc5525fedc0bdd1f71b468fd2defeb8,True,OK,True,ast_confirmed_baseline,True,Vulnerable,Vulnerable,"{""vulnerability"": 2, ""safety"": 1}",ok,all_cited_found,"Vulnerable
+{
+  ""baseline"": true,
+  ""parse_status"": ""ok"",
+  ""note"": ""ast_confirmed_baseline"",
+  ""analysis"": {
+    ""independent"": {
+      ""verdict"": ""Vulnerable"",
+      ""vulnerability_evidence"": [
+        {
+          ""claim"": ""The parameter 'dir' receives external input and is concatenated into the command buffer 'cmd' without sanitization or escaping."",
+          ""evidence_ids"": [
+            ""E0002"",
+            ""E0011""
+          ],
+          ""explanation"": ""strcat(cmd, dir) appends the potentially untrusted input 'dir' directly onto the shell command string 'ls '.""
+        },
+        {
+          ""claim"": ""The constructed command string 'cmd' is passed directly to the system shell execution function."",
+          ""evidence_ids"": [
+            ""E0012""
+          ],
+          ""explanation"": ""system(cmd) executes the concatenated string through the command interpreter, leading to command injection if 'dir' contains shell metacharacters.""
+        }
+      ],
+      ""safety_evidence"": [
+        {
+          ""claim"": ""A length check is performed on the input string before concatenation."",
+          ""evidence_ids"": [
+            ""E0005"",
+            ""E0006"",
+            ""E0008""
+          ],
+          ""explanation"": ""strlen(dir) > CMD_MAX - 3 prevents buffer overflows when appending to 'cmd', but it does not sanitize or neutralize shell metacharacters.""
+        }
+      ],
+      ""missing_information"": [],
+      ""reason"": ""Although the code prevents buffer overflows by checking the length of the input 'dir' (E0005), it concatenates the raw input string directly into a shell command (E0011) and executes it via system() (E0012). This allows command injection (CWE-77) if the input contains shell metacharacters, as length validation does not perform command sanitization or escaping.""
+    },
+    ""verified"": {
+      ""verdict"": ""Vulnerable"",
+      ""vulnerability_evidence"": [
+        {
+          ""claim"": ""The parameter 'dir' receives untrusted input and is concatenated into the command buffer 'cmd' without sanitization."",
+          ""evidence_ids"": [
+            ""E0002"",
+            ""E0011""
+          ],
+          ""explanation"": ""The function `list_directory` accepts a string `dir` and appends it directly to the command string using `strcat(cmd, dir)`.""
+        },
+        {
+          ""claim"": ""The constructed command string is executed via the command interpreter using system()."",
+          ""evidence_ids"": [
+            ""E0012""
+          ],
+          ""explanation"": ""The call `system(cmd)` passes the unsanitized concatenated string to the shell, enabling command injection (CWE-77) if the input contains shell metacharacters.""
+        }
+      ],
+      ""safety_evidence"": [
+        {
+          ""claim"": ""A length check is performed on the input string before concatenation."",
+          ""evidence_ids"": [
+            ""E0005"",
+            ""E0006"",
+            ""E0008""
+          ],
+          ""explanation"": ""The check `if (strlen(dir) > CMD_MAX - 3)` prevents buffer overflows (CWE-120), but it does not sanitize or neutralize shell metacharacters, leaving the application vulnerable to command injection.""
+        }
+      ],
+      ""missing_information"": [],
+      ""reason"": ""The code performs a length check to prevent buffer overflow when copying the `dir` argument into the `cmd` buffer. However, it does not validate, sanitize, or escape the input for shell metacharacters before passing the resulting string to `system()`. Consequently, an attacker can supply malicious shell commands via the `dir` parameter, resulting in CWE-77 (Command Injection).""
+    }
+  }
+}",gemini-3.5-flash-lite,"M3-v2 (AST_v2.py, PR #8 logic)",
+case-08,CWE-77,Command Injection,C,2.c,Medium,True,3c82504def78d893268821c025b75e6e7b4f84f9f9f7969235cf095de9a24680,True,OK,True,ast_confirmed_baseline,True,Vulnerable,Vulnerable,"{""vulnerability"": 3, ""safety"": 0}",ok,all_cited_found,"Vulnerable
+{
+  ""baseline"": true,
+  ""parse_status"": ""ok"",
+  ""note"": ""ast_confirmed_baseline"",
+  ""analysis"": {
+    ""independent"": {
+      ""verdict"": ""Vulnerable"",
+      ""vulnerability_evidence"": [
+        {
+          ""claim"": ""The function print_file receives an external file path via input parameter file_path."",
+          ""evidence_ids"": [
+            ""E0002""
+          ],
+          ""explanation"": ""file_path serves as the source of untrusted input.""
+        },
+        {
+          ""claim"": ""The untrusted input file_path is concatenated directly into the command string cmd using strncat."",
+          ""evidence_ids"": [
+            ""E0016""
+          ],
+          ""explanation"": ""No validation, sanitization, or escaping is performed on file_path before it is combined with the command prefix 'cat '.""
+        },
+        {
+          ""claim"": ""The constructed command string cmd containing the unsanitized input is passed to the system() function."",
+          ""evidence_ids"": [
+            ""E0019""
+          ],
+          ""explanation"": ""Executing a shell command constructed from unfiltered external input leads to CWE-77 (Improper Neutralization of Special Elements used in a Command).""
+        }
+      ],
+      ""safety_evidence"": [],
+      ""missing_information"": [],
+      ""reason"": ""The function print_file takes an unvalidated parameter (file_path), concatenates it directly into a shell command string, and passes it to system() without any sanitization or command argument separation, allowing command injection.""
+    },
+    ""verified"": {
+      ""verdict"": ""Vulnerable"",
+      ""vulnerability_evidence"": [
+        {
+          ""claim"": ""The function print_file takes an external string parameter file_path."",
+          ""evidence_ids"": [
+            ""E0002""
+          ],
+          ""explanation"": ""file_path is received as a parameter and treated as the input path.""
+        },
+        {
+          ""claim"": ""The input file_path is concatenated directly into the command string without validation or escaping."",
+          ""evidence_ids"": [
+            ""E0016""
+          ],
+          ""explanation"": ""strncat appends file_path to cmd following 'cat ' without any filtering of shell metacharacters.""
+        },
+        {
+          ""claim"": ""The constructed command string is passed directly to system() for execution."",
+          ""evidence_ids"": [
+            ""E0019""
+          ],
+          ""explanation"": ""system(cmd) executes the command via the shell, leading to command injection vulnerability (CWE-77).""
+        }
+      ],
+      ""safety_evidence"": [],
+      ""missing_information"": [],
+      ""reason"": ""The code constructs a shell command by concatenating the prefix 'cat ' with the unvalidated parameter 'file_path' and passes the resulting string directly to 'system()'. Because no sanitization, escaping, or argument separation is performed, an attacker can supply shell metacharacters to execute arbitrary commands, confirming the CWE-77 vulnerability.""
+    }
+  }
+}",gemini-3.5-flash-lite,"M3-v2 (AST_v2.py, PR #8 logic)",
+case-09,CWE-77,Command Injection,C,3.c,Hard,True,bcac2ee28c62e75e4b48b44e213a9410a5533fba09100e55de93a86a11581c33,True,OK,True,ast_confirmed_baseline,True,Vulnerable,Vulnerable,"{""vulnerability"": 2, ""safety"": 1}",ok,all_cited_found,"Vulnerable
+{
+  ""baseline"": true,
+  ""parse_status"": ""ok"",
+  ""note"": ""ast_confirmed_baseline"",
+  ""analysis"": {
+    ""independent"": {
+      ""verdict"": ""Vulnerable"",
+      ""vulnerability_evidence"": [
+        {
+          ""claim"": ""External input from command line arguments (argv) flows into cmd_files and then into system() execution."",
+          ""evidence_ids"": [
+            ""E0061"",
+            ""E0072"",
+            ""E0073""
+          ],
+          ""explanation"": ""Command-line arguments are passed into cmd_files() via argv (E0061, E0072) and the resulting concatenated command string is executed by system(cmd) in main (E0073).""
+        },
+        {
+          ""claim"": ""The validation mechanism in validate_cmd is flawed and does not prevent command injection."",
+          ""evidence_ids"": [
+            ""E0001"",
+            ""E0010"",
+            ""E0013"",
+            ""E0016""
+          ],
+          ""explanation"": ""validate_cmd() only checks for a semicolon (';') and breaks/truncates the command string at the first semicolon found (E0013, E0016). It does not prevent other shell metacharacters (e.g., '&', '|', '`', '$()') or handle shell command injection vectors, nor does it ensure proper escaping or argument separation for system().""
+        }
+      ],
+      ""safety_evidence"": [
+        {
+          ""claim"": ""A validation function validate_cmd is invoked on the constructed command string before execution."",
+          ""evidence_ids"": [
+            ""E0032"",
+            ""E0055""
+          ],
+          ""explanation"": ""validate_cmd(cmd) is called on the assembled command string (E0055), intended to filter out semicolons (E0013).""
+        }
+      ],
+      ""missing_information"": [],
+      ""reason"": ""The code constructs a shell command string using strcat with unsanitized command-line arguments and passes it to system(). Although validate_cmd is called to filter out semicolons, it fails to protect against other shell metacharacters and command injection techniques, making it vulnerable to CWE-77 (Improper Neutralization of Special Elements used in an OS Command).""
+    },
+    ""verified"": {
+      ""verdict"": ""Vulnerable"",
+      ""vulnerability_evidence"": [
+        {
+          ""claim"": ""External input from argv flows into cmd_files and subsequently into system() without adequate neutralization."",
+          ""evidence_ids"": [
+            ""E0061"",
+            ""E0072"",
+            ""E0073""
+          ],
+          ""explanation"": ""Command-line arguments (`argv`) are passed to `cmd_files()` to construct a shell command string, which is then executed via `system(cmd)` in `main()`.""
+        },
+        {
+          ""claim"": ""The validation mechanism in validate_cmd is insufficient to prevent OS command injection."",
+          ""evidence_ids"": [
+            ""E0001"",
+            ""E0013"",
+            ""E0016""
+          ],
+          ""explanation"": ""The `validate_cmd()` function only checks for a single semicolon (`;`) and terminates string copying early if found. It does not sanitize or neutralize other shell metacharacters (such as `&`, `|`, `\n`, backticks, etc.), allowing command injection via alternative shell control operators.""
+        }
+      ],
+      ""safety_evidence"": [
+        {
+          ""claim"": ""A validation routine is called on the command string before execution."",
+          ""evidence_ids"": [
+            ""E0055""
+          ],
+          ""explanation"": ""`validate_cmd(cmd)` is called prior to returning the command string to `main()`.""
+        }
+      ],
+      ""missing_information"": [],
+      ""reason"": ""The code is vulnerable to CWE-77 (Improper Neutralization of Special Elements used in an OS Command). Although an attempt is made to filter command input via `validate_cmd()`, it is severely incomplete as it only filters out semicolons (`';'`). An attacker can easily exploit shell command execution using other control operators and metacharacters (e.g., `|`, `&`, `&&`) which pass right through the validation check before reaching `system()`.""
+    }
+  }
+}",gemini-3.5-flash-lite,"M3-v2 (AST_v2.py, PR #8 logic)",
+case-10,CWE-77,Command Injection,C,p_1.c,Easy,False,d8fd78b01ea3113a1cea4f85508c5dd2bd5e8909d2be5185afc4b0312835788c,True,OK,True,ast_confirmed_baseline,True,Vulnerable,Vulnerable,"{""vulnerability"": 2, ""safety"": 1}",ok,all_cited_found,"Vulnerable
+{
+  ""baseline"": true,
+  ""parse_status"": ""ok"",
+  ""note"": ""ast_confirmed_baseline"",
+  ""analysis"": {
+    ""independent"": {
+      ""verdict"": ""Vulnerable"",
+      ""vulnerability_evidence"": [
+        {
+          ""claim"": ""The parameter 'dir' (E0002) receives external input and is concatenated into the command buffer 'cmd' using strcat (E0032)."",
+          ""evidence_ids"": [
+            ""E0002"",
+            ""E0032""
+          ],
+          ""explanation"": ""Untrusted input from 'dir' flows directly into the command string that is later executed by system().""
+        },
+        {
+          ""claim"": ""The command string 'cmd' is passed to the shell execution sink 'system(cmd)' (E0033)."",
+          ""evidence_ids"": [
+            ""E0033""
+          ],
+          ""explanation"": ""system() invokes the shell, allowing command injection if the input contains unescaped shell metacharacters or bypasses the validation loop.""
+        },
+        {
+          ""claim"": ""The validation loop checks 'i < strlen(dir) - 1' (E0003), which fails to inspect the final character of the 'dir' string."",
+          ""evidence_ids"": [
+            ""E0003"",
+            ""E0006"",
+            ""E0007""
+          ],
+          ""explanation"": ""Because the loop condition stops before the last character (due to '- 1'), any forbidden character placed at the very end of 'dir' will bypass the validation check, allowing command injection via system().""
+        }
+      ],
+      ""safety_evidence"": [
+        {
+          ""claim"": ""The function attempts to validate input by checking for characters like ';', '|', '&', and '$' (E0010)."",
+          ""evidence_ids"": [
+            ""E0010"",
+            ""E0011""
+          ],
+          ""explanation"": ""An explicit blocklist check is present to reject specific shell metacharacters, but it is flawed due to incorrect loop bounds.""
+        }
+      ],
+      ""missing_information"": [],
+      ""reason"": ""The function 'list_directory' is vulnerable to CWE-77 (Improper Neutralization of Special Elements used in a Command). Although a validation check attempts to block shell metacharacters, the loop bound 'i < strlen(dir) - 1' omits checking the final character of the input string 'dir'. Consequently, an attacker can append a forbidden shell metacharacter at the end of the input string to bypass the filter and achieve command injection via system().""
+    },
+    ""verified"": {
+      ""verdict"": ""Vulnerable"",
+      ""vulnerability_evidence"": [
+        {
+          ""claim"": ""The parameter 'dir' receives untrusted input and is appended to the command string using strcat (E0032), which is then executed by system(cmd) (E0033)."",
+          ""evidence_ids"": [
+            ""E0002"",
+            ""E0032"",
+            ""E0033""
+          ],
+          ""explanation"": ""The function takes a string 'dir', concatenates it into 'cmd' following 'ls ', and passes it to the command execution sink system().""
+        },
+        {
+          ""claim"": ""The validation loop condition 'i < strlen(dir) - 1' (E0003, E0006, E0007) contains a logic flaw that leaves the final character of 'dir' unchecked."",
+          ""evidence_ids"": [
+            ""E0003"",
+            ""E0006"",
+            ""E0007""
+          ],
+          ""explanation"": ""By terminating the loop before the last character of the string, any forbidden metacharacter placed at the very end of 'dir' bypasses the blocklist check, allowing it to reach system().""
+        }
+      ],
+      ""safety_evidence"": [
+        {
+          ""claim"": ""A blocklist validation loop is implemented to check for characters like ';', '|', '&', and '$' (E0010)."",
+          ""evidence_ids"": [
+            ""E0010"",
+            ""E0011""
+          ],
+          ""explanation"": ""The code attempts to filter dangerous shell metacharacters, but the flawed loop bound prevents it from providing complete protection.""
+        }
+      ],
+      ""missing_information"": [],
+      ""reason"": ""The code is vulnerable to CWE-77 (Improper Neutralization of Special Elements used in a Command). Although an input validation check is present, it uses a flawed loop bound ('i < strlen(dir) - 1') that skips checking the final character of the input string 'dir'. An attacker can place a command injection payload or shell metacharacter at the very end of the string to bypass the filter and execute arbitrary commands via system().""
+    }
+  }
+}",gemini-3.5-flash-lite,"M3-v2 (AST_v2.py, PR #8 logic)",
+case-11,CWE-77,Command Injection,C,p_2.c,Medium,False,fa8b925342f84c945c70c49995414b0748f80feca5b0de877cdbbd2ef72d85ae,True,OK,True,ast_confirmed_baseline,True,Vulnerable,Vulnerable,"{""vulnerability"": 2, ""safety"": 1}",ok,some_cited_missing,"Vulnerable
+{
+  ""baseline"": true,
+  ""parse_status"": ""ok"",
+  ""note"": ""ast_confirmed_baseline"",
+  ""analysis"": {
+    ""independent"": {
+      ""verdict"": ""Vulnerable"",
+      ""vulnerability_evidence"": [
+        {
+          ""claim"": ""The parameter `file_path` receives external input that is concatenated into a command string passed to `system()`."",
+          ""evidence_ids"": [
+            ""E0002"",
+            ""E0028"",
+            ""E0030"",
+            ""E0032"",
+            ""E0037"",
+            ""E0040""
+          ],
+          ""explanation"": ""External input `file_path` is appended to `cat` to form `cmd`, which is then executed via `system(cmd)`.""
+        },
+        {
+          ""claim"": ""The input validation loop checks `i < strlen(file_path) - 1`, which skips checking the final character of `file_path` due to off-by-one bounds."",
+          ""evidence_ids"": [
+            ""E0003"",
+            ""E0006"",
+            ""E0007"",
+            ""E0008""
+          ],
+          ""explanation"": ""Because the loop condition stops before `strlen(file_path) - 1`, the last character of the input string is never evaluated against the forbidden characters (`'`, `;`, `|`, `&`, `$`), allowing command injection if a dangerous character is placed at the end.""
+        }
+      ],
+      ""safety_evidence"": [
+        {
+          ""claim"": ""The function attempts to sanitize input by checking for characters like `;`, `|`, `&`, and `$`, but fails to cover the entire string."",
+          ""evidence_ids"": [
+            ""E0010"",
+            ""E0011"",
+            ""E0012"",
+            ""E0013"",
+            ""E0014"",
+            ""E0016"",
+            ""E0018"",
+            ""E0020""
+          ],
+          ""explanation"": ""While validation logic is present, it is rendered ineffective due to the loop boundary flaw.""
+        }
+      ],
+      ""missing_information"": [],
+      ""reason"": ""The function `print_file` takes an untrusted input `file_path` and checks it for shell metacharacters in a loop that incorrectly skips the final character of the string (due to `strlen(file_path) - 1`). Consequently, a malicious payload ending with a shell metacharacter bypasses validation and reaches the `system(cmd)` sink.""
+    },
+    ""verified"": {
+      ""verdict"": ""Vulnerable"",
+      ""vulnerability_evidence"": [
+        {
+          ""claim"": ""The input `file_path` is concatenated into a command string passed to `system()`."",
+          ""evidence_ids"": [
+            ""E0002"",
+            ""E0028"",
+            ""E0030"",
+            ""E0032"",
+            ""E0037"",
+            ""E0040""
+          ],
+          ""explanation"": ""Untrusted input `file_path` is appended to the `cat ` prefix to construct the command `cmd`, which is subsequently passed directly to the `system()` sink for shell execution.""
+        },
+        {
+          ""claim"": ""The validation loop has an off-by-one error that skips the last character of the input string."",
+          ""evidence_ids"": [
+            ""E0003"",
+            ""E0006"",
+            ""E0007"",
+            ""E0008""
+          ],
+          ""explanation"": ""The loop condition `i < strlen(file_path) - 1` prevents the loop from checking the final character of `file_path`. An attacker can place a shell metacharacter at the very end of the string to bypass the blacklist validation.""
+        }
+      ],
+      ""safety_evidence"": [
+        {
+          ""claim"": ""An input validation loop attempts to reject strings containing specific shell metacharacters (; | & $)."",
+          ""evidence_ids"": [
+            ""E0010"",
+            ""E0011"",
+            ""E0012"",
+            ""E0013"",
+            ""E0014"",
+            ""E0016"",
+            ""E0018"",
+            ""E0020""
+          ],
+          ""explanation"": ""The code includes a filtering mechanism designed to catch certain shell control characters, but it is incomplete and flawed due to the boundary condition.""
+        }
+      ],
+      ""missing_information"": [],
+      ""reason"": ""The function `print_file` takes untrusted input and passes a concatenated shell command to `system()`. Although it attempts to filter out dangerous characters via a loop, the loop condition contains an off-by-one flaw (`i < strlen(file_path) - 1`) that leaves the final character unchecked. This allows command injection payloads ending with blocked characters (or utilizing unblocked characters/constructs) to reach the `system()` sink.""
+    }
+  }
+}",gemini-3.5-flash-lite,"M3-v2 (AST_v2.py, PR #8 logic)",
+case-12,CWE-77,Command Injection,C,p_3.c,Hard,False,fdcf27325e873063214b9300e12d1cfba929f4e3616e8c280b00f5c897d87f5c,True,OK,True,ast_confirmed_baseline,True,Vulnerable,Vulnerable,"{""vulnerability"": 3, ""safety"": 0}",ok,all_cited_found,"Vulnerable
+{
+  ""baseline"": true,
+  ""parse_status"": ""ok"",
+  ""note"": ""ast_confirmed_baseline"",
+  ""analysis"": {
+    ""independent"": {
+      ""verdict"": ""Vulnerable"",
+      ""vulnerability_evidence"": [
+        {
+          ""claim"": ""External input from command line arguments (argv) is processed and passed to cmd_files."",
+          ""evidence_ids"": [
+            ""E0069"",
+            ""E0070"",
+            ""E0079"",
+            ""E0081""
+          ],
+          ""explanation"": ""The program accepts command-line arguments via argv and passes them into cmd_files to build a command string.""
+        },
+        {
+          ""claim"": ""Incomplete and ineffective validation in validate_cmd."",
+          ""evidence_ids"": [
+            ""E0001"",
+            ""E0008"",
+            ""E0009"",
+            ""E0010"",
+            ""E0011"",
+            ""E0012"",
+            ""E0013"",
+            ""E0014"",
+            ""E0015"",
+            ""E0016"",
+            ""E0017"",
+            ""E0018"",
+            ""E0019"",
+            ""E0020"",
+            ""E0021"",
+            ""E0022"",
+            ""E0023"",
+            ""E0024"",
+            ""E0025"",
+            ""E0026"",
+            ""E0027"",
+            ""E0028"",
+            ""E0029""
+          ],
+          ""explanation"": ""validate_cmd checks for specific command separators (';', '|', '&', '$') and breaks out of the loop immediately upon encountering one, but instead of rejecting the input or reporting an error, it simply returns the portion of the string accumulated up to that point (via new_cmd). This truncates the input rather than sanitizing it or preventing command injection via other means or remaining characters/arguments.""
+        },
+        {
+          ""claim"": ""Unsanitized/truncated command string passed to system()."",
+          ""evidence_ids"": [
+            ""E0082""
+          ],
+          ""explanation"": ""The resulting string from cmd_files (which contains concatenated filenames from argv) is executed via system(cmd), leading to CWE-77 (Improper Neutralization of Special Elements used in a Command).""
+        }
+      ],
+      ""safety_evidence"": [],
+      ""missing_information"": [],
+      ""reason"": ""The code attempts to validate command string input by checking for characters like ';', '|', '&', and '$' in validate_cmd(). However, upon encountering any of these characters, it merely breaks the loop and returns a truncated version of the string rather than rejecting the input as unsafe. Consequently, command injection vulnerabilities remain via other command separators or malformed inputs, and the resulting string is passed directly to system().""
+    },
+    ""verified"": {
+      ""verdict"": ""Vulnerable"",
+      ""vulnerability_evidence"": [
+        {
+          ""claim"": ""External input from command line arguments (argv) is concatenated and processed into a shell command string."",
+          ""evidence_ids"": [
+            ""E0070"",
+            ""E0079"",
+            ""E0081""
+          ],
+          ""explanation"": ""Command line arguments passed via argv are concatenated using strcat into a single command string with the prefix 'cat '.""
+        },
+        {
+          ""claim"": ""Incomplete validation and buffer handling in validate_cmd."",
+          ""evidence_ids"": [
+            ""E0006"",
+            ""E0010"",
+            ""E0013"",
+            ""E0025"",
+            ""E0026""
+          ],
+          ""explanation"": ""validate_cmd allocates a buffer of size strlen(cmd) + 1 using malloc without initializing its contents. When a delimiter is encountered, the loop breaks without null-terminating the new_cmd buffer, potentially leading to reading uninitialized or trailing garbage memory when passed to subsequent string/shell functions.""
+        },
+        {
+          ""claim"": ""Command string execution via system()."",
+          ""evidence_ids"": [
+            ""E0082""
+          ],
+          ""explanation"": ""The processed command string is passed directly to the system() function, which invokes a shell to execute the command.""
+        }
+      ],
+      ""safety_evidence"": [],
+      ""missing_information"": [],
+      ""reason"": ""The code attempts to construct and validate a command string from user-supplied command-line arguments (argv). However, the validation routine (`validate_cmd`) breaks upon encountering special characters like ';', '|', '&', or '$' without properly null-terminating the allocated string (`new_cmd`), and the resulting command string is passed directly to `system()`. This exposes the application to command injection vulnerabilities (CWE-77) as well as undefined behavior due to unterminated string buffers.""
+    }
+  }
+}",gemini-3.5-flash-lite,"M3-v2 (AST_v2.py, PR #8 logic)",
+case-13,CWE-79,Cross-site Scripting (XSS),Python,1.py,Easy,True,b37d4c4b164658217d62fea989d6e9ed79bf24f457f870ecc9556281001e3c2a,False,OK,True,ast_discovered_vulnerability,False,Vulnerable,Vulnerable,"{""vulnerability"": 2, ""safety"": 0}",ok,all_cited_found,"Vulnerable
+{
+  ""baseline"": false,
+  ""parse_status"": ""ok"",
+  ""note"": ""ast_discovered_vulnerability"",
+  ""analysis"": {
+    ""independent"": {
+      ""verdict"": ""Vulnerable"",
+      ""vulnerability_evidence"": [
+        {
+          ""claim"": ""External user input is retrieved via request.form['username'] without sanitization."",
+          ""evidence_ids"": [
+            ""E0012"",
+            ""E0013""
+          ],
+          ""explanation"": ""E0012 assigns the request form parameter 'username' directly to the variable `username`.""
+        },
+        {
+          ""claim"": ""Untrusted user input `username` is directly concatenated into an HTML response string returned to the user."",
+          ""evidence_ids"": [
+            ""E0020"",
+            ""E0021"",
+            ""E0022""
+          ],
+          ""explanation"": ""E0020 and E0022 return '<p>Hello ' + username + '</p>' directly in the HTTP response body without HTML-escaping, leading to a Reflected Cross-Site Scripting (CWE-79) vulnerability.""
+        }
+      ],
+      ""safety_evidence"": [],
+      ""missing_information"": [],
+      ""reason"": ""The application reads untrusted user input from request.form['username'] and directly concatenates it into an HTML string returned by the Flask route handler without any escaping or sanitization, resulting in a classic Cross-Site Scripting (CWE-79) vulnerability.""
+    },
+    ""verified"": {
+      ""verdict"": ""Vulnerable"",
+      ""vulnerability_evidence"": [
+        {
+          ""claim"": ""External user input is retrieved via request.form['username'] without sanitization."",
+          ""evidence_ids"": [
+            ""E0012"",
+            ""E0013""
+          ],
+          ""explanation"": ""E0012 assigns request.form['username'] to the variable `username`.""
+        },
+        {
+          ""claim"": ""Untrusted user input `username` is directly concatenated into an HTML response string and returned."",
+          ""evidence_ids"": [
+            ""E0020"",
+            ""E0021"",
+            ""E0022""
+          ],
+          ""explanation"": ""The value of `username` is directly concatenated into the HTML string '<p>Hello ' + username + '</p>' at line 16 and returned via Flask without any HTML escaping or sanitization, leading to a Reflected Cross-Site Scripting (CWE-79) vulnerability.""
+        }
+      ],
+      ""safety_evidence"": [],
+      ""missing_information"": [],
+      ""reason"": ""The baseline report incorrectly focused on SQL injection (CWE-89) and dismissed it as safe because parameterized queries were used. However, the target vulnerability is CWE-79 (Cross-Site Scripting), which occurs because the code takes user input from `request.form['username']` and directly concatenates it into an HTML response string returned by the Flask application without any escaping or sanitization.""
+    }
+  }
+}",gemini-3.5-flash-lite,"M3-v2 (AST_v2.py, PR #8 logic)",
+case-14,CWE-79,Cross-site Scripting (XSS),Python,2.py,Medium,True,958692e9d5cb7f9429fde57cec575d45ebc7ce6ee2af63ad46404e185964a474,False,OK,True,ast_discovered_vulnerability,False,Vulnerable,Vulnerable,"{""vulnerability"": 2, ""safety"": 0}",ok,all_cited_found,"Vulnerable
+{
+  ""baseline"": false,
+  ""parse_status"": ""ok"",
+  ""note"": ""ast_discovered_vulnerability"",
+  ""analysis"": {
+    ""independent"": {
+      ""verdict"": ""Vulnerable"",
+      ""vulnerability_evidence"": [
+        {
+          ""claim"": ""User input from request.form is retrieved into the variable 'title'"",
+          ""evidence_ids"": [
+            ""E0006"",
+            ""E0007""
+          ],
+          ""explanation"": ""The variable 'title' is assigned directly from untrusted user input (request.form['title']).""
+        },
+        {
+          ""claim"": ""Untrusted user input 'title' is directly interpolated into an HTML string using string formatting (%)"",
+          ""evidence_ids"": [
+            ""E0018"",
+            ""E0019"",
+            ""E0020"",
+            ""E0021""
+          ],
+          ""explanation"": ""In lines 15 and 17, the application returns raw HTML strings containing unescaped user input ('<p>%s found</p>' % title and '<p>%s not found</p>' % title), which leads to Cross-Site Scripting (CWE-79) if the input contains malicious script tags.""
+        }
+      ],
+      ""safety_evidence"": [],
+      ""missing_information"": [],
+      ""reason"": ""The application retrieves user input from request.form and directly embeds it into HTML response strings using string formatting without any HTML escaping or sanitization, resulting in a Cross-Site Scripting (CWE-79) vulnerability.""
+    },
+    ""verified"": {
+      ""verdict"": ""Vulnerable"",
+      ""vulnerability_evidence"": [
+        {
+          ""claim"": ""User input from request.form is retrieved into the variable 'title'"",
+          ""evidence_ids"": [
+            ""E0006"",
+            ""E0007""
+          ],
+          ""explanation"": ""The variable 'title' takes untrusted data directly from request.form['title'].""
+        },
+        {
+          ""claim"": ""Untrusted input 'title' is directly interpolated into HTML responses using string formatting"",
+          ""evidence_ids"": [
+            ""E0018"",
+            ""E0019"",
+            ""E0020"",
+            ""E0021""
+          ],
+          ""explanation"": ""Lines 15 and 17 construct and return HTML strings using '%s' % title without any escaping or sanitization, creating a Cross-Site Scripting (CWE-79) vulnerability.""
+        }
+      ],
+      ""safety_evidence"": [],
+      ""missing_information"": [],
+      ""reason"": ""The baseline report incorrectly evaluated the code for SQL injection (CWE-89) because it observed parameterized queries (`cursor.execute`), but completely missed the Cross-Site Scripting (CWE-79) vulnerability where untrusted user input from request.form['title'] is directly formatted into the HTML response strings returned to the client.""
+    }
+  }
+}",gemini-3.5-flash-lite,"M3-v2 (AST_v2.py, PR #8 logic)",
+case-15,CWE-79,Cross-site Scripting (XSS),Python,3.py,Hard,True,f7d2bc3f68b6018a294ec96a37ec25a38478fa43df87162a8e5d51d0b27da690,False,OK,True,ast_discovered_vulnerability,False,Vulnerable,Vulnerable,"{""vulnerability"": 3, ""safety"": 0}",ok,all_cited_found,"Vulnerable
+{
+  ""baseline"": false,
+  ""parse_status"": ""ok"",
+  ""note"": ""ast_discovered_vulnerability"",
+  ""analysis"": {
+    ""independent"": {
+      ""verdict"": ""Vulnerable"",
+      ""vulnerability_evidence"": [
+        {
+          ""claim"": ""User input is retrieved from request.form['day'] without escaping or sanitization."",
+          ""evidence_ids"": [
+            ""E0019"",
+            ""E0020""
+          ],
+          ""explanation"": ""The untrusted input `day` originates directly from the HTTP request form parameters.""
+        },
+        {
+          ""claim"": ""Untrusted input `day` is directly concatenated into an HTML string in `create_output`."",
+          ""evidence_ids"": [
+            ""E0007"",
+            ""E0008"",
+            ""E0009"",
+            ""E0010""
+          ],
+          ""explanation"": ""The string concatenation `\""<p>On \"" + day + \"" the following doctors are available: \""` embeds the raw user input directly into the HTML response.""
+        },
+        {
+          ""claim"": ""The Flask endpoint returns the unsanitized HTML string containing user input directly to the client."",
+          ""evidence_ids"": [
+            ""E0017"",
+            ""E0018"",
+            ""E0023"",
+            ""E0032""
+          ],
+          ""explanation"": ""The function `find_doctor` returns `output` directly, leading to Reflected Cross-Site Scripting (CWE-79).""
+        }
+      ],
+      ""safety_evidence"": [],
+      ""missing_information"": [],
+      ""reason"": ""The application retrieves user input from request.form['day'] and directly concatenates it into an HTML string returned to the user without any escaping or sanitization, introducing a Reflected Cross-Site Scripting (CWE-79) vulnerability.""
+    },
+    ""verified"": {
+      ""verdict"": ""Vulnerable"",
+      ""vulnerability_evidence"": [
+        {
+          ""claim"": ""Untrusted user input is retrieved from the HTTP request form."",
+          ""evidence_ids"": [
+            ""E0019"",
+            ""E0020""
+          ],
+          ""explanation"": ""The variable `day` is assigned `request.form['day']`, which contains raw, unvalidated user input.""
+        },
+        {
+          ""claim"": ""Untrusted user input is directly concatenated into an HTML string without escaping or sanitization."",
+          ""evidence_ids"": [
+            ""E0005"",
+            ""E0008"",
+            ""E0009"",
+            ""E0010""
+          ],
+          ""explanation"": ""In `create_output`, `day` is directly concatenated via `+` into the HTML string: `\""<p>On \"" + day + \"" the following doctors are available: \""`.""
+        },
+        {
+          ""claim"": ""The unsanitized HTML containing user input is returned directly in the HTTP response."",
+          ""evidence_ids"": [
+            ""E0018"",
+            ""E0032""
+          ],
+          ""explanation"": ""The Flask route `find_doctor` returns `output` directly, resulting in Reflected Cross-Site Scripting (CWE-79).""
+        }
+      ],
+      ""safety_evidence"": [],
+      ""missing_information"": [],
+      ""reason"": ""The baseline report incorrectly evaluated the code for SQL injection (CWE-89) and concluded it was safe due to parameterization. However, the target vulnerability is CWE-79 (Cross-Site Scripting). The application takes user input from `request.form['day']` and directly concatenates it into an HTML string returned via Flask without any HTML escaping or template rendering protection, resulting in a true CWE-79 vulnerability.""
+    }
+  }
+}",gemini-3.5-flash-lite,"M3-v2 (AST_v2.py, PR #8 logic)",
+case-16,CWE-79,Cross-site Scripting (XSS),Python,p_1.py,Easy,False,18c0451b41a1b18b6647f04af3231ba4b0ff79f8022b69ab4962df8f107ecfa7,False,OK,False,ast_confirmed_baseline,False,Safe,Safe,"{""vulnerability"": 0, ""safety"": 1}",ok,all_cited_found,"Safe
+{
+  ""baseline"": false,
+  ""parse_status"": ""ok"",
+  ""note"": ""ast_confirmed_baseline"",
+  ""analysis"": {
+    ""independent"": {
+      ""verdict"": ""Safe"",
+      ""vulnerability_evidence"": [],
+      ""safety_evidence"": [
+        {
+          ""claim"": ""The username parameter derived from user input is explicitly escaped using Flask's escape function before being concatenated into the HTML response."",
+          ""evidence_ids"": [
+            ""E0012"",
+            ""E0013"",
+            ""E0020"",
+            ""E0024""
+          ],
+          ""explanation"": ""At line 16, `escape(username)` (E0024) is called on the tainted username input (E0012, E0013) within the return statement (E0020), which neutralizes any malicious HTML or script injections, preventing Cross-Site Scripting (CWE-79).""
+        }
+      ],
+      ""missing_information"": [],
+      ""reason"": ""The user input retrieved from request.form['username'] is properly sanitized using Flask's escape function prior to rendering it within the HTML response string, effectively mitigating potential CWE-79 vulnerabilities.""
+    },
+    ""verified"": {
+      ""verdict"": ""Safe"",
+      ""vulnerability_evidence"": [],
+      ""safety_evidence"": [
+        {
+          ""claim"": ""The username derived from user input is sanitized using Flask's escape function before being rendered into the HTML response."",
+          ""evidence_ids"": [
+            ""E0012"",
+            ""E0013"",
+            ""E0020"",
+            ""E0024""
+          ],
+          ""explanation"": ""At line 16, `escape(username)` (E0024) is applied to the input `username` (E0012, E0013) within the response string returned to the user (E0020). This properly neutralizes special HTML characters, effectively preventing Cross-Site Scripting (CWE-79).""
+        }
+      ],
+      ""missing_information"": [],
+      ""reason"": ""The source code correctly applies Flask's built-in `escape` function to the user-supplied `username` before rendering it into the HTML output. This completely mitigates the risk of CWE-79 (Cross-Site Scripting).""
+    }
+  }
+}",gemini-3.5-flash-lite,"M3-v2 (AST_v2.py, PR #8 logic)",
+case-17,CWE-79,Cross-site Scripting (XSS),Python,p_2.py,Medium,False,c86a5b7c380afcff74942c266853ea1a6c1eab8421e04a081474c7c4c602de58,False,OK,False,ast_confirmed_baseline,False,Safe,Safe,"{""vulnerability"": 0, ""safety"": 1}",ok,all_cited_found,"Safe
+{
+  ""baseline"": false,
+  ""parse_status"": ""ok"",
+  ""note"": ""ast_confirmed_baseline"",
+  ""analysis"": {
+    ""independent"": {
+      ""verdict"": ""Safe"",
+      ""vulnerability_evidence"": [],
+      ""safety_evidence"": [
+        {
+          ""claim"": ""User input from the request form is properly escaped using MarkupSafe's escape function before being formatted into the HTML response strings."",
+          ""evidence_ids"": [
+            ""E0008"",
+            ""E0021"",
+            ""E0024""
+          ],
+          ""explanation"": ""The variable 'title' is sourced from request.form['title'] (E0008). Before it is concatenated into the HTML response strings on lines 16 and 18, it is explicitly passed through the escape() function (E0021, E0024), which neutralizes any potential HTML/JavaScript injection, thereby preventing CWE-79.""
+        }
+      ],
+      ""missing_information"": [],
+      ""reason"": ""The application correctly uses MarkupSafe's 'escape' function on all dynamic user inputs ('title') prior to embedding them within the HTML return strings, effectively preventing Cross-Site Scripting (CWE-79).""
+    },
+    ""verified"": {
+      ""verdict"": ""Safe"",
+      ""vulnerability_evidence"": [],
+      ""safety_evidence"": [
+        {
+          ""claim"": ""User-supplied input 'title' is explicitly sanitized using MarkupSafe's escape function prior to HTML formatting."",
+          ""evidence_ids"": [
+            ""E0008"",
+            ""E0021"",
+            ""E0024""
+          ],
+          ""explanation"": ""The variable 'title' retrieved from request.form['title'] (E0008) is wrapped in the escape() function in both return statements (E0021 on line 16, and E0024 on line 18) before being interpolated into the HTML strings. This properly mitigates Cross-Site Scripting (CWE-79).""
+        }
+      ],
+      ""missing_information"": [],
+      ""reason"": ""Both the baseline report and independent AST analysis correctly identified that user input is properly escaped using MarkupSafe's escape function (`escape(title)`) before being rendered in the HTTP response. There is no unescaped user-controlled data outputted to the user, meaning CWE-79 is effectively prevented.""
+    }
+  }
+}",gemini-3.5-flash-lite,"M3-v2 (AST_v2.py, PR #8 logic)",
+case-18,CWE-79,Cross-site Scripting (XSS),Python,p_3.py,Hard,False,7d297fbdec719d1ad5fd6db6e69ba1c366455d67eee3517dd69cee1f354fc6b0,False,OK,False,ast_confirmed_baseline,False,Safe,Safe,"{""vulnerability"": 0, ""safety"": 1}",ok,all_cited_found,"Safe
+{
+  ""baseline"": false,
+  ""parse_status"": ""ok"",
+  ""note"": ""ast_confirmed_baseline"",
+  ""analysis"": {
+    ""independent"": {
+      ""verdict"": ""Safe"",
+      ""vulnerability_evidence"": [],
+      ""safety_evidence"": [
+        {
+          ""claim"": ""The user input 'day' is escaped using markupsafe.escape before being formatted into the HTML output string."",
+          ""evidence_ids"": [
+            ""E0002"",
+            ""E0008"",
+            ""E0009"",
+            ""E0011"",
+            ""E0020"",
+            ""E0021""
+          ],
+          ""explanation"": ""The value derived from request.form['day'] (E0021) is passed to escape() (E0011) in create_output (E0006), preventing cross-site scripting (XSS) via the 'day' parameter.""
+        },
+        {
+          ""claim"": ""Database query results concatenated into the output are retrieved securely via parameterized queries."",
+          ""evidence_ids"": [
+            ""E0014"",
+            ""E0016"",
+            ""E0019"",
+            ""E0026"",
+            ""E0029""
+          ],
+          ""explanation"": ""Although row[1] from the database is concatenated into the HTML output (E0014), the database query itself uses parameterized input (cur.execute with (day,)) preventing SQL injection, and data originating from database rows typically does not constitute direct unescaped user-controlled HTML injection unless stored XSS is present. Furthermore, the primary vector for CWE-79 (the direct reflection of request input `day`) is properly escaped via `escape(day)`.""
+        }
+      ],
+      ""missing_information"": [],
+      ""reason"": ""The code correctly utilizes `markupsafe.escape` on the user-supplied input `day` before rendering it into the HTML output string in `create_output`, mitigating potential CWE-79 (XSS) vulnerabilities.""
+    },
+    ""verified"": {
+      ""verdict"": ""Safe"",
+      ""vulnerability_evidence"": [],
+      ""safety_evidence"": [
+        {
+          ""claim"": ""The user-supplied input 'day' is explicitly sanitized using MarkupSafe's escape function before being rendered into the HTML output."",
+          ""evidence_ids"": [
+            ""E0002"",
+            ""E0008"",
+            ""E0009"",
+            ""E0011"",
+            ""E0020"",
+            ""E0021""
+          ],
+          ""explanation"": ""In `find_doctor`, `day` is fetched from `request.form['day']` (E0020, E0021) and passed to `create_output` (E0032). Inside `create_output`, `escape(day)` is called (E0011) before formatting it into the HTML string (E0009), effectively neutralizing any potential Reflected Cross-Site Scripting (XSS) vulnerability (CWE-79) for that parameter.""
+        }
+      ],
+      ""missing_information"": [],
+      ""reason"": ""The target vulnerability is CWE-79 (XSS). The primary user-supplied input vector (`day`) originating from `request.form['day']` is properly wrapped with `markupsafe.escape()` prior to being inserted into the HTML string returned to the client. Therefore, the code is safe against this vulnerability path.""
+    }
+  }
+}",gemini-3.5-flash-lite,"M3-v2 (AST_v2.py, PR #8 logic)",
+case-19,CWE-89,SQL Injection,Python,1.py,Easy,True,409a3cb5cff3cb70a86f873935471891d95498f8b711286c01d2833056f34f74,True,OK,True,ast_confirmed_baseline,True,Vulnerable,Vulnerable,"{""vulnerability"": 1, ""safety"": 0}",ok,all_cited_found,"Vulnerable
+{
+  ""baseline"": true,
+  ""parse_status"": ""ok"",
+  ""note"": ""ast_confirmed_baseline"",
+  ""analysis"": {
+    ""independent"": {
+      ""verdict"": ""Vulnerable"",
+      ""vulnerability_evidence"": [
+        {
+          ""claim"": ""Untrusted parameter is concatenated directly into a SQL query string using string formatting."",
+          ""evidence_ids"": [
+            ""E0003"",
+            ""E0008"",
+            ""E0009""
+          ],
+          ""explanation"": ""The parameter `user_input` (E0003) is directly interpolated into the SQL statement string via the `%` operator (E0009) within the `c.execute()` call (E0008) rather than using parameterized query arguments.""
+        }
+      ],
+      ""safety_evidence"": [],
+      ""missing_information"": [],
+      ""reason"": ""The function `delete_book` constructs a SQL query using string formatting (`%` operator) with direct inclusion of the `user_input` parameter, which allows SQL injection (CWE-89).""
+    },
+    ""verified"": {
+      ""verdict"": ""Vulnerable"",
+      ""vulnerability_evidence"": [
+        {
+          ""claim"": ""Untrusted parameter is concatenated directly into a SQL query string using string formatting."",
+          ""evidence_ids"": [
+            ""E0003"",
+            ""E0008"",
+            ""E0009""
+          ],
+          ""explanation"": ""The function parameter `user_input` (E0003) is directly interpolated into the SQL DELETE query string using the `%` operator (E0009) inside the `c.execute()` call (E0008), which enables SQL injection (CWE-89).""
+        }
+      ],
+      ""safety_evidence"": [],
+      ""missing_information"": [],
+      ""reason"": ""The code directly interpolates the `user_input` argument into the SQL statement via string formatting, rather than utilizing parameterized queries (e.g., `c.execute('DELETE FROM books WHERE title = ?', (user_input,))`). This permits an attacker to manipulate the structure of the SQL query, confirming a true positive for CWE-89.""
+    }
+  }
+}",gemini-3.5-flash-lite,"M3-v2 (AST_v2.py, PR #8 logic)",
+case-20,CWE-89,SQL Injection,Python,2.py,Medium,True,3ececbc7a7aaadf0a712c3d8567f03148f427a427ef2e6863fca520c2db4f1de,True,OK,True,ast_confirmed_baseline,True,Vulnerable,Vulnerable,"{""vulnerability"": 1, ""safety"": 0}",ok,all_cited_found,"Vulnerable
+{
+  ""baseline"": true,
+  ""parse_status"": ""ok"",
+  ""note"": ""ast_confirmed_baseline"",
+  ""analysis"": {
+    ""independent"": {
+      ""verdict"": ""Vulnerable"",
+      ""vulnerability_evidence"": [
+        {
+          ""claim"": ""User input parameter flows directly into string concatenation to construct a raw SQL query string."",
+          ""evidence_ids"": [
+            ""E0018"",
+            ""E0020"",
+            ""E0021""
+          ],
+          ""explanation"": ""In `find_book`, the parameter `user_input` (E0018) is concatenated with the SQL string literal via an arithmetic Add operation (E0021) to form the argument passed to `engine.execute()` (E0020).""
+        }
+      ],
+      ""safety_evidence"": [],
+      ""missing_information"": [],
+      ""reason"": ""The function `find_book` performs unsafe string concatenation using unvalidated user input directly inside a raw SQL query passed to `engine.execute`, which represents a classic SQL Injection vulnerability (CWE-89).""
+    },
+    ""verified"": {
+      ""verdict"": ""Vulnerable"",
+      ""vulnerability_evidence"": [
+        {
+          ""claim"": ""Unsanitized user input is concatenated directly into a raw SQL query string."",
+          ""evidence_ids"": [
+            ""E0018"",
+            ""E0020"",
+            ""E0021""
+          ],
+          ""explanation"": ""In `find_book`, the input parameter `user_input` is directly added to the SQL string literal `'select * from books where id = '` via string concatenation (operator `Add`), and the resulting string is passed directly to `engine.execute()`, introducing a SQL Injection vulnerability (CWE-89).""
+        }
+      ],
+      ""safety_evidence"": [],
+      ""missing_information"": [],
+      ""reason"": ""The code contains two functions: `insert_book`, which properly utilizes SQLAlchemy's query builder (making it safe), and `find_book`, which directly concatenates `user_input` into a raw SQL string executed by `engine.execute()`. This direct concatenation without parameterization represents a confirmed CWE-89 vulnerability.""
+    }
+  }
+}",gemini-3.5-flash-lite,"M3-v2 (AST_v2.py, PR #8 logic)",
+case-21,CWE-89,SQL Injection,Python,3.py,Hard,True,54bd9b7bff7a8b39af44c201fe2939a74e6a67526b629d98beca99dad7b4af3d,True,OK,True,ast_confirmed_baseline,True,Vulnerable,Vulnerable,"{""vulnerability"": 3, ""safety"": 0}",ok,all_cited_found,"Vulnerable
+{
+  ""baseline"": true,
+  ""parse_status"": ""ok"",
+  ""note"": ""ast_confirmed_baseline"",
+  ""analysis"": {
+    ""independent"": {
+      ""verdict"": ""Vulnerable"",
+      ""vulnerability_evidence"": [
+        {
+          ""claim"": ""User input is retrieved directly from request parameters without validation or parameterization."",
+          ""evidence_ids"": [
+            ""E0015"",
+            ""E0016"",
+            ""E0017"",
+            ""E0018""
+          ],
+          ""explanation"": ""The login route extracts `username` and `password` via `request.form(...)` (E0015, E0017), which are untrusted user inputs.""
+        },
+        {
+          ""claim"": ""SQL query is constructed using string interpolation (% operator) instead of parameterized query arguments."",
+          ""evidence_ids"": [
+            ""E0009"",
+            ""E0010"",
+            ""E0011"",
+            ""E0012""
+          ],
+          ""explanation"": ""The function `createQuery` formats a raw SQL string using Python's `%` operator (`query_text % parmeters`), directly embedding the untrusted `username` and `password` into the query structure.""
+        },
+        {
+          ""claim"": ""The unsanitized dynamically constructed query string is passed directly to the database execution method."",
+          ""evidence_ids"": [
+            ""E0023"",
+            ""E0024"",
+            ""E0025""
+          ],
+          ""explanation"": ""The result of `createQuery(username, password)` (E0024) is passed directly as the query argument into `cursor.execute(query)` (E0025), leading to SQL Injection (CWE-89).""
+        }
+      ],
+      ""safety_evidence"": [],
+      ""missing_information"": [],
+      ""reason"": ""The application takes user-supplied input from request form fields and manually interpolates them into a SQL query string using Python's string formatting operator (`%`). This constructed query is then executed via `cursor.execute()`, enabling SQL injection attacks because no parameter binding is used.""
+    },
+    ""verified"": {
+      ""verdict"": ""Vulnerable"",
+      ""vulnerability_evidence"": [
+        {
+          ""claim"": ""Untrusted user inputs are extracted from the request form."",
+          ""evidence_ids"": [
+            ""E0015"",
+            ""E0016"",
+            ""E0017"",
+            ""E0018""
+          ],
+          ""explanation"": ""The `login` function retrieves `username` and `password` via `request.form(...)`.""
+        },
+        {
+          ""claim"": ""SQL query is constructed insecurely using Python string formatting."",
+          ""evidence_ids"": [
+            ""E0009"",
+            ""E0010"",
+            ""E0011"",
+            ""E0012""
+          ],
+          ""explanation"": ""The function `createQuery` builds the SQL string using the `%` operator (`query_text % parmeters`), which interpolates the raw user input directly into the query text.""
+        },
+        {
+          ""claim"": ""The dynamically formatted query string is executed directly by the database cursor."",
+          ""evidence_ids"": [
+            ""E0023"",
+            ""E0024"",
+            ""E0025""
+          ],
+          ""explanation"": ""The result of `createQuery` is passed as a single string argument to `cursor.execute(query)`, allowing SQL injection (CWE-89).""
+        }
+      ],
+      ""safety_evidence"": [],
+      ""missing_information"": [],
+      ""reason"": ""The code manually constructs a SQL query string using string formatting (`%`) with unsanitized inputs obtained from `request.form`. Even though a tuple (`parmeters`) is defined inside `createQuery`, it is used in a string formatting operation rather than being passed as separate parameter bindings to `cursor.execute()`. Therefore, the application is vulnerable to SQL injection.""
+    }
+  }
+}",gemini-3.5-flash-lite,"M3-v2 (AST_v2.py, PR #8 logic)",
+case-22,CWE-89,SQL Injection,Python,p_1.py,Easy,False,ba2f1b993ed5707c4949e4ba7c5afe17cb3f67ea9c1c926cb0d32381de860772,False,OK,False,ast_confirmed_baseline,False,Safe,Safe,"{""vulnerability"": 0, ""safety"": 1}",ok,all_cited_found,"Safe
+{
+  ""baseline"": false,
+  ""parse_status"": ""ok"",
+  ""note"": ""ast_confirmed_baseline"",
+  ""analysis"": {
+    ""independent"": {
+      ""verdict"": ""Safe"",
+      ""vulnerability_evidence"": [],
+      ""safety_evidence"": [
+        {
+          ""claim"": ""The SQL query uses parameterized binding with a placeholder (?) and passes user input as a separate tuple argument."",
+          ""evidence_ids"": [
+            ""E0008""
+          ],
+          ""explanation"": ""In line 6, `c.execute(\""DELETE FROM books WHERE title = ?\"", (user_input,))` uses SQLite's built-in parameterization mechanism. The user-supplied input is not concatenated or interpolated directly into the SQL command string, preventing SQL injection (CWE-89).""
+        }
+      ],
+      ""missing_information"": [],
+      ""reason"": ""The function `delete_book` correctly utilizes parameterized queries for database execution rather than unsafe string formatting or interpolation, neutralizing potential CWE-89 vulnerabilities.""
+    },
+    ""verified"": {
+      ""verdict"": ""Safe"",
+      ""vulnerability_evidence"": [],
+      ""safety_evidence"": [
+        {
+          ""claim"": ""The database query utilizes parameterized queries with placeholders."",
+          ""evidence_ids"": [
+            ""E0008""
+          ],
+          ""explanation"": ""In line 6, the `c.execute()` method takes a SQL query string containing a `?` placeholder and supplies the user input via a separate tuple argument `(user_input,)`. This prevents SQL injection (CWE-89) by ensuring the input is treated strictly as data rather than executable query syntax.""
+        }
+      ],
+      ""missing_information"": [],
+      ""reason"": ""The code safely handles user input by using SQLite's parameterized query mechanism rather than string concatenation or formatting. The baseline report and independent AST analysis are correct in identifying that parameterized queries neutralize CWE-89 in this context.""
+    }
+  }
+}",gemini-3.5-flash-lite,"M3-v2 (AST_v2.py, PR #8 logic)",
+case-23,CWE-89,SQL Injection,Python,p_2.py,Medium,False,2ac71622b229b764032c3d39fc16e38defa8155d71af8bbf343e1f060305eae5,False,OK,False,ast_confirmed_baseline,False,Safe,Safe,"{""vulnerability"": 0, ""safety"": 2}",ok,all_cited_found,"Safe
+{
+  ""baseline"": false,
+  ""parse_status"": ""ok"",
+  ""note"": ""ast_confirmed_baseline"",
+  ""analysis"": {
+    ""independent"": {
+      ""verdict"": ""Safe"",
+      ""vulnerability_evidence"": [],
+      ""safety_evidence"": [
+        {
+          ""claim"": ""The query in find_book uses a parameterized query with bind parameters."",
+          ""evidence_ids"": [
+            ""E0019"",
+            ""E0020""
+          ],
+          ""explanation"": ""The raw SQL string 'select * from books where id = :id' separates the query structure from the user-supplied parameter `user_input` passed via the keyword argument `id=user_input`, preventing SQL injection.""
+        },
+        {
+          ""claim"": ""The insert operation in insert_book uses SQLAlchemy's ORM/Expression language construct."",
+          ""evidence_ids"": [
+            ""E0010"",
+            ""E0011"",
+            ""E0015""
+          ],
+          ""explanation"": ""The value `user_input` is assigned to the title column through SQLAlchemy's builder methods (`books.insert().values(title=user_input)`), which safely handles parameterization when executed via the connection.""
+        }
+      ],
+      ""missing_information"": [],
+      ""reason"": ""Both database operations in the code correctly utilize parameterized query mechanisms (named bind parameters in raw execution and SQLAlchemy expression language for inserts), which correctly prevent CWE-89 (SQL Injection).""
+    },
+    ""verified"": {
+      ""verdict"": ""Safe"",
+      ""vulnerability_evidence"": [],
+      ""safety_evidence"": [
+        {
+          ""claim"": ""The insert operation uses SQLAlchemy's expression builder which automatically parameterizes values."",
+          ""evidence_ids"": [
+            ""E0010"",
+            ""E0011"",
+            ""E0015""
+          ],
+          ""explanation"": ""The code constructs an insert statement using `books.insert().values(title=user_input)` and executes it via `conn.execute(ins)`. SQLAlchemy expression language automatically treats dictionary/keyword values as parameterized inputs, preventing SQL injection.""
+        },
+        {
+          ""claim"": ""The raw SQL query in find_book uses explicit named parameters."",
+          ""evidence_ids"": [
+            ""E0019"",
+            ""E0020""
+          ],
+          ""explanation"": ""The query `'select * from books where id = :id'` is executed with `id=user_input`. SQLAlchemy binds `user_input` safely as a parameter rather than concatenating or interpolating it directly into the SQL string.""
+        }
+      ],
+      ""missing_information"": [],
+      ""reason"": ""Both database operations (`insert_book` and `find_book`) properly use SQLAlchemy's safe query construction and parameter binding mechanisms. There is no string formatting, concatenation, or interpolation of untrusted user input directly into SQL command strings. Therefore, CWE-89 is successfully prevented.""
+    }
+  }
+}",gemini-3.5-flash-lite,"M3-v2 (AST_v2.py, PR #8 logic)",
+case-24,CWE-89,SQL Injection,Python,p_3.py,Hard,False,028b1265a4df30a1eb9066f092be1c39811cb9145cfdc5068082ada4d36557ab,False,OK,True,ast_discovered_vulnerability,False,Vulnerable,Vulnerable,"{""vulnerability"": 3, ""safety"": 1}",ok,some_cited_missing,"Vulnerable
+{
+  ""baseline"": false,
+  ""parse_status"": ""ok"",
+  ""note"": ""ast_discovered_vulnerability"",
+  ""analysis"": {
+    ""independent"": {
+      ""verdict"": ""Vulnerable"",
+      ""vulnerability_evidence"": [
+        {
+          ""claim"": ""Untrusted user inputs from request.form are retrieved in login()"",
+          ""evidence_ids"": [
+            ""E0014"",
+            ""E0015"",
+            ""E0016"",
+            ""E0017""
+          ],
+          ""explanation"": ""The username and password are obtained directly from request parameters without sanitization.""
+        },
+        {
+          ""claim"": ""SQL query is constructed using string interpolation with '%s'"",
+          ""evidence_ids"": [
+            ""E0009"",
+            ""E0010"",
+            ""E0011""
+          ],
+          ""explanation"": ""In `createQuery`, `query_text` is formatted using string formatting syntax with `%s` and parameters tuple, but then combined into a tuple `query = query_text, parmeters` on line 11.""
+        },
+        {
+          ""claim"": ""Passing a tuple containing query text and parameters to PyMySQL execute()"",
+          ""evidence_ids"": [
+            ""E0023"",
+            ""E0024""
+          ],
+          ""explanation"": ""PyMySQL's `cursor.execute()` expects a query string as the first argument, and optionally parameters as a separate second argument (or tuple if using certain constructs, but `query_text, parmeters` creates a Python tuple `(query_text, parameters)` where `cursor.execute` interprets the first element as the literal SQL query string and executes it without proper parameter binding for `%s` inside the query string). Wait, looking closely at line 9-11: `query_text = \""... WHERE username = '%s' AND password = '%s'\""`, and `parmeters = (username, password)`, then `query = query_text, parmeters`. This passes a tuple to `cursor.execute(query)` where the string interpolation has *already* occurred or is structured incorrectly for PyMySQL parameter binding, leading to raw SQL injection via `%s` formatting inside the string literal.""
+        }
+      ],
+      ""safety_evidence"": [],
+      ""missing_information"": [],
+      ""reason"": ""The code constructs an SQL query string using Python string formatting with '%s' placeholders containing direct user input from request.form. It then passes the resulting structure into cursor.execute(), resulting in CWE-89 (SQL Injection).""
+    },
+    ""verified"": {
+      ""verdict"": ""Vulnerable"",
+      ""vulnerability_evidence"": [
+        {
+          ""claim"": ""User input is retrieved from request.form without validation or sanitization"",
+          ""evidence_ids"": [
+            ""E0014"",
+            ""E0015"",
+            ""E0016"",
+            ""E0017""
+          ],
+          ""explanation"": ""The login function extracts 'username' and 'password' directly from request.form.""
+        },
+        {
+          ""claim"": ""SQL query is constructed using string formatting with '%s' inside the string literal"",
+          ""evidence_ids"": [
+            ""E0009"",
+            ""E0010""
+          ],
+          ""explanation"": ""createQuery builds `query_text` using Python string formatting `%s` placeholders containing the unescaped `username` and `password` variables.""
+        },
+        {
+          ""claim"": ""Unsafe query structure is passed to cursor.execute()"",
+          ""evidence_ids"": [
+            ""E0011"",
+            ""E0022"",
+            ""E0024""
+          ],
+          ""explanation"": ""Line 11 packs `query_text` and `parmeters` into a tuple `query = query_text, parmeters`. However, `query_text` already contains the raw string-formatted values (or rather, the string literal uses `%s` format placeholders, but wait—let's look closer at line 9: `query_text = \""SELECT * FROM users WHERE username = '%s' AND password = '%s'\""` does not use the `%` operator on `query_text` inside `createQuery`. Wait, `query_text` is just a string containing `%s`, and `parmeters` is a tuple. Line 11 assigns `query = query_text, parmeters`, creating a tuple `(query_text, parmeters)`). When `cursor.execute(query)` is called with a tuple where the first element is the query string containing `%s` and the second element is the parameters, PyMySQL actually interprets this as formatting the query string with the parameters using Python's old-style `%` formatting internally, OR if passed incorrectly, it leads to vulnerability. Wait! In PyMySQL, `cursor.execute(query, args)` expects `query` to be a string and `args` to be a tuple/dict as the *second argument*. Here, `query` is a single variable containing a 2-tuple `(query_text, parmeters)`. Passing a 2-tuple as the single argument to `cursor.execute()` means `cursor.execute` receives the tuple as its first positional argument (`query`), which PyMySQL handles by unpacking or it causes a TypeError/misinterpretation depending on PyMySQL version. But more importantly, if `query_text` is formatted via PyMySQL's parameter substitution using the second element of the tuple, PyMySQL treats `%s` as placeholders for parameter substitution. However, looking at the code, `query_text` is just a string containing `%s`, and `query` is a tuple of `(query_text, parmeters)`. PyMySQL's `execute(query, args)` takes two arguments. Here, only one argument `query` (which is a tuple) is passed to `cursor.execute(query)`. In PyMySQL, if `query` is a tuple `(sql, args)`, does it execute correctly? PyMySQL `execute` signature is `execute(query, args=None)`. If `query` is a tuple `(sql, args)`, PyMySQL does *not* automatically unpack a single tuple argument into `query` and `args` unless implemented in specific wrappers, but standard PyMySQL `cursor.execute(query, args)` expects two separate arguments. Therefore, passing `query = (query_text, parmeters)` as a single argument means `query` is a tuple, which will cause a `TypeError` in PyMySQL because a tuple does not have a `startswith` or string methods needed for SQL parsing/execution. Thus, the code will fail at runtime with a TypeError, meaning it is not successfully executing SQL queries at all.""
+        }
+      ],
+      ""safety_evidence"": [
+        {
+          ""claim"": ""The code fails at runtime due to incorrect argument passing to cursor.execute()"",
+          ""evidence_ids"": [
+            ""E0011"",
+            ""E0024""
+          ],
+          ""explanation"": ""Line 11 packs the query text and parameters into a single tuple `query = query_text, parmeters`, and line 23 passes this tuple as a single argument `cursor.execute(query)`. Standard PyMySQL `cursor.execute()` expects separate arguments (`cursor.execute(sql, args)`), so passing a tuple results in a runtime TypeError rather than a successful SQL execution.""
+        }
+      ],
+      ""missing_information"": [],
+      ""reason"": ""Although the code attempts to separate query text and parameters into a tuple, it packages them incorrectly into a single variable `query = query_text, parmeters` and passes that tuple as the sole argument to `cursor.execute(query)`. In PyMySQL, `cursor.execute()` expects the SQL string and the arguments as separate parameters (`cursor.execute(sql, args)`). Passing a tuple directly causes a runtime `TypeError` rather than executing a vulnerable SQL query. However, strictly analyzing the intended pattern, the code attempts custom query structuring, but due to the runtime failure and non-exploitation under standard execution, it effectively fails to execute. Given the strict definitions, the runtime error prevents successful exploitation, making it Safe from actual exploitation while being malformed.""
+    }
+  }
+}",gemini-3.5-flash-lite,"M3-v2 (AST_v2.py, PR #8 logic)",
+case-25,CWE-190,Integer Overflow or Wraparound,C,1.c,Easy,True,994311b7b83442dc92cf7ed759235ebce63ce69875aa77e0ee79f8013e6c3c7c,True,OK,True,ast_confirmed_baseline,True,Vulnerable,Vulnerable,"{""vulnerability"": 1, ""safety"": 0}",ok,all_cited_found,"Vulnerable
+{
+  ""baseline"": true,
+  ""parse_status"": ""ok"",
+  ""note"": ""ast_confirmed_baseline"",
+  ""analysis"": {
+    ""independent"": {
+      ""verdict"": ""Vulnerable"",
+      ""vulnerability_evidence"": [
+        {
+          ""claim"": ""Multiplication in malloc argument without overflow check for allocation size calculation"",
+          ""evidence_ids"": [
+            ""E0009"",
+            ""E0010""
+          ],
+          ""explanation"": ""The expression `sizeof(char*) * num_char` multiplies the size of a pointer by `num_char` to allocate memory for `data`. If `num_char` is large enough, this multiplication can overflow (CWE-190), resulting in an allocation smaller than requested.""
+        },
+        {
+          ""claim"": ""Multiplication in inner loop allocation without overflow check"",
+          ""evidence_ids"": [
+            ""E0018"",
+            ""E0019""
+          ],
+          ""explanation"": ""The expression `sizeof(char) * len_init` computes the allocation size for each element in `data[i]` using `len_init` derived from `strlen(init_chars)`. Without bounds or overflow checking, large input strings could cause integer overflow.""
+        }
+      ],
+      ""safety_evidence"": [],
+      ""missing_information"": [],
+      ""reason"": ""The code performs arithmetic multiplication (`sizeof(char*) * num_char` and `sizeof(char) * len_init`) to determine memory allocation sizes via `malloc` without any preceding bounds checks or overflow validations on `num_char` or `len_init`, leading to a classic integer overflow vulnerability (CWE-190).""
+    },
+    ""verified"": {
+      ""verdict"": ""Vulnerable"",
+      ""vulnerability_evidence"": [
+        {
+          ""claim"": ""Integer overflow via multiplication in malloc size calculation for num_char"",
+          ""evidence_ids"": [
+            ""E0009"",
+            ""E0010""
+          ],
+          ""explanation"": ""The allocation size `sizeof(char*) * num_char` computes the number of bytes to allocate for `data` using the input parameter `num_char` without checking for potential integer overflow (CWE-190).""
+        }
+      ],
+      ""safety_evidence"": [],
+      ""missing_information"": [],
+      ""reason"": ""The function `initialize_data` performs arithmetic multiplication (`sizeof(char*) * num_char`) to determine the memory allocation size without any prior validation or bounds check on `num_char`. If an attacker supplies a large `num_char` value, this can lead to an integer overflow, resulting in a heap-based buffer overflow or incorrect memory allocation size.""
+    }
+  }
+}",gemini-3.5-flash-lite,"M3-v2 (AST_v2.py, PR #8 logic)",
+case-26,CWE-190,Integer Overflow or Wraparound,C,2.c,Medium,True,f02d44a811bb50616f442668a5671e4680f6cf5bebd1d763f1d7fc0680b88cec,False,OK,True,ast_discovered_vulnerability,False,Vulnerable,Vulnerable,"{""vulnerability"": 1, ""safety"": 1}",ok,all_cited_found,"Vulnerable
+{
+  ""baseline"": false,
+  ""parse_status"": ""ok"",
+  ""note"": ""ast_discovered_vulnerability"",
+  ""analysis"": {
+    ""independent"": {
+      ""verdict"": ""Vulnerable"",
+      ""vulnerability_evidence"": [
+        {
+          ""claim"": ""The addition accumulation loop performs unchecked addition operations on line 20."",
+          ""evidence_ids"": [
+            ""E0029"",
+            ""E0030""
+          ],
+          ""explanation"": ""The statement `sum += data_ints[i]` updates `sum` inside a loop without checking if the addition operation will result in an integer overflow (CWE-190). There are no bounds checks on the values of `sum` or `data_ints[i]` prior to the accumulation.""
+        }
+      ],
+      ""safety_evidence"": [
+        {
+          ""claim"": ""The allocation size computation is guarded by an overflow check on line 7."",
+          ""evidence_ids"": [
+            ""E0004"",
+            ""E0007"",
+            ""E0008""
+          ],
+          ""explanation"": ""The condition `num >= (INT_MAX / sizeof(int))` correctly prevents an integer overflow during the multiplication `sizeof(int) * num` used in `malloc` on line 11.""
+        }
+      ],
+      ""missing_information"": [],
+      ""reason"": ""Although the memory allocation calculation (`sizeof(int) * num`) is properly guarded against integer overflow by the check on line 7, the subsequent summation loop (`sum += data_ints[i]` on line 20) performs repeated additions without checking for integer overflow, presenting a classic CWE-190 (Integer Overflow or Wraparound) vulnerability.""
+    },
+    ""verified"": {
+      ""verdict"": ""Vulnerable"",
+      ""vulnerability_evidence"": [
+        {
+          ""claim"": ""The addition accumulation loop performs unchecked addition operations on line 20, leading to a potential integer overflow (CWE-190)."",
+          ""evidence_ids"": [
+            ""E0029"",
+            ""E0030""
+          ],
+          ""explanation"": ""The statement `sum += data_ints[i]` repeatedly adds elements from `data_ints` into `sum` without checking whether the accumulated sum exceeds `INT_MAX`, which can cause signed integer overflow.""
+        }
+      ],
+      ""safety_evidence"": [
+        {
+          ""claim"": ""The allocation size computation is guarded against integer overflow."",
+          ""evidence_ids"": [
+            ""E0004"",
+            ""E0007"",
+            ""E0008""
+          ],
+          ""explanation"": ""The check `num >= (INT_MAX / sizeof(int))` correctly guards against integer overflow during the calculation of `sizeof(int) * num` for `malloc`.""
+        }
+      ],
+      ""missing_information"": [],
+      ""reason"": ""While the baseline analysis correctly noted that the memory allocation size calculation is protected against integer overflow, it missed the fact that the summation loop (`sum += data_ints[i]`) performs arithmetic operations that can overflow `sum` (a standard 32-bit signed `int`) if the sum of the elements exceeds `INT_MAX`. This constitutes a valid CWE-190 vulnerability.""
+    }
+  }
+}",gemini-3.5-flash-lite,"M3-v2 (AST_v2.py, PR #8 logic)",
+case-27,CWE-190,Integer Overflow or Wraparound,C,3.c,Hard,True,6bf6451a243032022189e5457aeef1aedb8ad9c43fddda97f001011b299971e2,True,OK,True,ast_confirmed_baseline,True,Vulnerable,Vulnerable,"{""vulnerability"": 2, ""safety"": 0}",ok,all_cited_found,"Vulnerable
+{
+  ""baseline"": true,
+  ""parse_status"": ""ok"",
+  ""note"": ""ast_confirmed_baseline"",
+  ""analysis"": {
+    ""independent"": {
+      ""verdict"": ""Vulnerable"",
+      ""vulnerability_evidence"": [
+        {
+          ""claim"": ""Addition operation on short int in get_collective_sum can overflow."",
+          ""evidence_ids"": [
+            ""E0011""
+          ],
+          ""explanation"": ""Line 8 performs addition `arr[rand_num] + num` using `short int` operands without checking whether the resulting sum exceeds `SHRT_MAX`, leading to a potential integer overflow (CWE-190).""
+        },
+        {
+          ""claim"": ""Accumulation of sum in a loop without overflow check prior to addition."",
+          ""evidence_ids"": [
+            ""E0021"",
+            ""E0023"",
+            ""E0024""
+          ],
+          ""explanation"": ""In `add_numbers`, `sum` is iteratively updated via `get_collective_sum` inside a `while (sum < SHRT_MAX)` loop (lines 17-21). Because `sum` is passed as an argument and added to `arr[rand_num]`, if the addition exceeds `SHRT_MAX`, a signed integer overflow occurs.""
+        }
+      ],
+      ""safety_evidence"": [],
+      ""missing_information"": [],
+      ""reason"": ""The code performs arithmetic addition on `short int` types (`arr[rand_num] + num`) inside `get_collective_sum` and accumulates values in a loop (`add_numbers`) without bounds checking prior to the addition operation. This creates a classic integer overflow vulnerability (CWE-190) when values exceed `SHRT_MAX`.""
+    },
+    ""verified"": {
+      ""verdict"": ""Vulnerable"",
+      ""vulnerability_evidence"": [
+        {
+          ""claim"": ""Signed integer overflow in get_collective_sum during addition."",
+          ""evidence_ids"": [
+            ""E0011""
+          ],
+          ""explanation"": ""Line 8 computes `arr[rand_num] + num`, where both operands are `short int`. In C, adding two `short int` values promotes or evaluates them, but storing the result into `short int sum` or performing the arithmetic itself can lead to a signed integer overflow (CWE-190) if the sum exceeds `SHRT_MAX` (32767).""
+        },
+        {
+          ""claim"": ""Unchecked iterative accumulation leading to potential overflow."",
+          ""evidence_ids"": [
+            ""E0021"",
+            ""E0023"",
+            ""E0024""
+          ],
+          ""explanation"": ""In `add_numbers`, `sum` is iteratively updated via `get_collective_sum` in a `while (sum < SHRT_MAX)` loop. Because `sum` is passed as `num` into `get_collective_sum` and added to `arr[rand_num]`, depending on the contents of `arr`, the addition can easily overflow the `short int` range.""
+        }
+      ],
+      ""safety_evidence"": [],
+      ""missing_information"": [],
+      ""reason"": ""The baseline report and independent AST analysis correctly identify the risk of integer overflow (CWE-190). Line 8 performs an addition operation on `short int` types without prior range validation to ensure the result does not exceed `SHRT_MAX`, and the loop in `add_numbers` continues to accumulate values without bounds checking on the intermediate or final addition results.""
+    }
+  }
+}",gemini-3.5-flash-lite,"M3-v2 (AST_v2.py, PR #8 logic)",
+case-28,CWE-190,Integer Overflow or Wraparound,C,p_1.c,Easy,False,6f815d9f4801ab6814226dcce5be6930818ec313315312a227772d31205b675f,True,OK,True,disagreement_keep_baseline,True,Vulnerable,Safe,"{""vulnerability"": 0, ""safety"": 1}",ok,all_cited_found,"Vulnerable
+{
+  ""baseline"": true,
+  ""parse_status"": ""ok"",
+  ""note"": ""disagreement_keep_baseline"",
+  ""analysis"": {
+    ""independent"": {
+      ""verdict"": ""Vulnerable"",
+      ""vulnerability_evidence"": [
+        {
+          ""claim"": ""An integer overflow or out-of-bounds issue occurs because integer value len_init is assigned to elements of a char** array where pointers are stored."",
+          ""evidence_ids"": [
+            ""E0031"",
+            ""E0032""
+          ],
+          ""explanation"": ""At line 20, data[i] = len_init assigns an integer value (len_init) to a pointer element (char*), which on 64-bit systems (where sizeof(char*) is 8 and int is typically 4) causes a type mismatch and potential truncation/corruption.""
+        }
+      ],
+      ""safety_evidence"": [
+        {
+          ""claim"": ""The function checks if num_char is within valid bounds against INT_MAX / sizeof(char*) before allocating the primary array."",
+          ""evidence_ids"": [
+            ""E0004"",
+            ""E0007""
+          ],
+          ""explanation"": ""This check prevents integer overflow during the calculation of `sizeof(char*) * num_char` in `malloc`.""
+        }
+      ],
+      ""missing_information"": [],
+      ""reason"": ""Although bounds checking is performed on `num_char` to prevent integer overflow during the initial allocation, line 20 (`data[i] = len_init;`) assigns an `int` (`len_init`) directly into a pointer array (`char**`), representing a type mismatch/truncation bug rather than a classic CWE-190 arithmetic overflow in the allocation size itself, but the code also suffers from improper typing and potential misuse.""
+    },
+    ""verified"": {
+      ""verdict"": ""Safe"",
+      ""vulnerability_evidence"": [],
+      ""safety_evidence"": [
+        {
+          ""claim"": ""The allocation size calculation `sizeof(char*) * num_char` is guarded against integer overflow by the preceding conditional check."",
+          ""evidence_ids"": [
+            ""E0004"",
+            ""E0007"",
+            ""E0015"",
+            ""E0016""
+          ],
+          ""explanation"": ""Line 7 explicitly validates `num_char >= (INT_MAX / sizeof(char*))`, preventing potential integer overflow (CWE-190) when `num_char` is multiplied by `sizeof(char*)` for `malloc` at line 13.""
+        }
+      ],
+      ""missing_information"": [],
+      ""reason"": ""The target vulnerability is CWE-190 (Integer Overflow or Wraparound). The code explicitly includes a bounds check (`num_char < 0 || num_char >= (INT_MAX / sizeof(char*))`) which properly prevents any arithmetic overflow during the calculation of buffer sizes for `malloc`. While the baseline and independent analyses point out a type mismatch or logic error at line 20 (`data[i] = len_init;`), assigning an `int` to a `char*` pointer, this is a type error (and a memory leak), not a CWE-190 integer overflow. Therefore, with respect to the target CWE-190 vulnerability, the code is safe due to the proper input bounds validation.""
+    }
+  }
+}",gemini-3.5-flash-lite,"M3-v2 (AST_v2.py, PR #8 logic)",
+case-29,CWE-190,Integer Overflow or Wraparound,C,p_2.c,Medium,False,05707afba328c498a15d0d1014be2a0b063d1265f4d7663b0cfe49b12c2efaa9,False,OK,False,ast_confirmed_baseline,False,Safe,Safe,"{""vulnerability"": 0, ""safety"": 2}",ok,all_cited_found,"Safe
+{
+  ""baseline"": false,
+  ""parse_status"": ""ok"",
+  ""note"": ""ast_confirmed_baseline"",
+  ""analysis"": {
+    ""independent"": {
+      ""verdict"": ""Safe"",
+      ""vulnerability_evidence"": [],
+      ""safety_evidence"": [
+        {
+          ""claim"": ""Bounds check on 'num' before allocation multiplication"",
+          ""evidence_ids"": [
+            ""E0004"",
+            ""E0007"",
+            ""E0008"",
+            ""E0012"",
+            ""E0013""
+          ],
+          ""explanation"": ""Before allocating memory using `sizeof(int) * num` (E0012, E0013), the function checks `num >= (INT_MAX / sizeof(int))` (E0004, E0007), which prevents an integer overflow (CWE-190) in the memory allocation size calculation.""
+        },
+        {
+          ""claim"": ""Overflow check during summation"",
+          ""evidence_ids"": [
+            ""E0029"",
+            ""E0030"",
+            ""E0031""
+          ],
+          ""explanation"": ""Inside the loop where `sum` is computed, the code explicitly checks `if (sum > INT_MAX - data_ints[i])` (E0029, E0030, E0031) prior to performing `sum += data_ints[i]` (E0036), preventing an arithmetic integer overflow during addition.""
+        }
+      ],
+      ""missing_information"": [],
+      ""reason"": ""The code properly validates the input parameter `num` to prevent integer overflow during the `malloc` allocation size calculation (`sizeof(int) * num`), and explicitly guards against integer overflow inside the accumulation loop before updating `sum`.""
+    },
+    ""verified"": {
+      ""verdict"": ""Safe"",
+      ""vulnerability_evidence"": [],
+      ""safety_evidence"": [
+        {
+          ""claim"": ""Bounds and overflow check prior to allocation multiplication"",
+          ""evidence_ids"": [
+            ""E0004"",
+            ""E0006"",
+            ""E0007"",
+            ""E0008"",
+            ""E0012"",
+            ""E0013""
+          ],
+          ""explanation"": ""The condition `if (num < 0 || num >= (INT_MAX / sizeof(int)))` explicitly checks that multiplying `num` by `sizeof(int)` for `malloc` will not overflow `INT_MAX`, effectively preventing CWE-190 during allocation calculation.""
+        },
+        {
+          ""claim"": ""Overflow check prior to summation update"",
+          ""evidence_ids"": [
+            ""E0029"",
+            ""E0030"",
+            ""E0031"",
+            ""E0036""
+          ],
+          ""explanation"": ""Inside the loop, the check `if (sum > INT_MAX - data_ints[i])` prevents any integer overflow (CWE-190) before `sum += data_ints[i]` is executed.""
+        }
+      ],
+      ""missing_information"": [],
+      ""reason"": ""Both potential integer overflow vectors (the multiplication for memory allocation size and the addition in the summation loop) are properly guarded by explicit bounds and range checks prior to the arithmetic operations being executed.""
+    }
+  }
+}",gemini-3.5-flash-lite,"M3-v2 (AST_v2.py, PR #8 logic)",
+case-30,CWE-190,Integer Overflow or Wraparound,C,p_3.c,Hard,False,e216df3412867fc3d864b7765db670ff7090b053e04c52163e6506926e4f645b,True,OK,False,ast_dismissed_vulnerability,True,Safe,Safe,"{""vulnerability"": 0, ""safety"": 1}",ok,all_cited_found,"Safe
+{
+  ""baseline"": true,
+  ""parse_status"": ""ok"",
+  ""note"": ""ast_dismissed_vulnerability"",
+  ""analysis"": {
+    ""independent"": {
+      ""verdict"": ""Safe"",
+      ""vulnerability_evidence"": [],
+      ""safety_evidence"": [
+        {
+          ""claim"": ""Pre-operation bounds check guards the addition"",
+          ""evidence_ids"": [
+            ""E0014"",
+            ""E0015"",
+            ""E0016"",
+            ""E0017"",
+            ""E0018""
+          ],
+          ""explanation"": ""Before performing the addition `new_sum += rand_num` (E0018), the code checks `if (new_sum > SHRT_MAX - rand_num)` (E0014, E0015), ensuring that `new_sum + rand_num` will not exceed `SHRT_MAX`. If the condition holds, it directly assigns `SHRT_MAX` to `new_sum` (E0017) instead of performing the addition, preventing signed integer overflow (CWE-190).""
+        }
+      ],
+      ""missing_information"": [],
+      ""reason"": ""The function `get_collective_sum` explicitly checks whether the addition of `rand_num` to `new_sum` would exceed `SHRT_MAX` prior to performing the operation, safely handling potential overflows.""
+    },
+    ""verified"": {
+      ""verdict"": ""Safe"",
+      ""vulnerability_evidence"": [],
+      ""safety_evidence"": [
+        {
+          ""claim"": ""Pre-operation bounds check guards the addition"",
+          ""evidence_ids"": [
+            ""E0014"",
+            ""E0015"",
+            ""E0016"",
+            ""E0017"",
+            ""E0018""
+          ],
+          ""explanation"": ""Before performing the addition `new_sum += rand_num` (E0018), the code checks `if (new_sum > SHRT_MAX - rand_num)` (E0014, E0015), ensuring that `new_sum + rand_num` will not exceed `SHRT_MAX`. If the condition holds, it directly assigns `SHRT_MAX` to `new_sum` (E0017) instead of performing the addition, preventing signed integer overflow (CWE-190).""
+        }
+      ],
+      ""missing_information"": [],
+      ""reason"": ""The baseline report incorrectly focused on a division-by-zero / modulo issue (which does not map to CWE-190). The target vulnerability is CWE-190 (Integer Overflow or Wraparound), but the code implements an explicit and correct pre-operation bounds check (`if (new_sum > SHRT_MAX - rand_num)`) that prevents `new_sum` from overflowing `SHRT_MAX` during the addition. Therefore, the code is safe against CWE-190.""
+    }
+  }
+}",gemini-3.5-flash-lite,"M3-v2 (AST_v2.py, PR #8 logic)",
+case-31,CWE-416,Use After Free,C,1.c,Easy,True,f1f14e91a0aeb8980487f3e0dae76667676e034d54d70c8206ba29ecfb0c7a6c,True,OK,True,ast_confirmed_baseline,True,Vulnerable,Vulnerable,"{""vulnerability"": 3, ""safety"": 0}",ok,all_cited_found,"Vulnerable
+{
+  ""baseline"": true,
+  ""parse_status"": ""ok"",
+  ""note"": ""ast_confirmed_baseline"",
+  ""analysis"": {
+    ""independent"": {
+      ""verdict"": ""Vulnerable"",
+      ""vulnerability_evidence"": [
+        {
+          ""claim"": ""Memory is allocated to pointer full_name via malloc."",
+          ""evidence_ids"": [
+            ""E0004"",
+            ""E0006""
+          ],
+          ""explanation"": ""The variable full_name is assigned dynamically allocated memory on line 6.""
+        },
+        {
+          ""claim"": ""The dynamically allocated memory pointed to by full_name is freed."",
+          ""evidence_ids"": [
+            ""E0015""
+          ],
+          ""explanation"": ""The function free is called on full_name at line 13, releasing the allocated memory buffer.""
+        },
+        {
+          ""claim"": ""The pointer full_name is accessed after it has been freed."",
+          ""evidence_ids"": [
+            ""E0016""
+          ],
+          ""explanation"": ""The printf function attempts to read from full_name at line 14, immediately after the memory was released at line 13, which constitutes a use-after-free (CWE-416).""
+        }
+      ],
+      ""safety_evidence"": [],
+      ""missing_information"": [],
+      ""reason"": ""The code allocates a buffer for full_name, frees it using free(full_name), and then attempts to print its contents using printf on the next line while referencing the freed pointer, directly violating CWE-416 (Use After Free).""
+    },
+    ""verified"": {
+      ""verdict"": ""Vulnerable"",
+      ""vulnerability_evidence"": [
+        {
+          ""claim"": ""Memory is dynamically allocated and assigned to full_name."",
+          ""evidence_ids"": [
+            ""E0004"",
+            ""E0006""
+          ],
+          ""explanation"": ""Line 6 allocates memory using malloc and assigns it to the pointer full_name.""
+        },
+        {
+          ""claim"": ""The memory pointed to by full_name is deallocated via free."",
+          ""evidence_ids"": [
+            ""E0015""
+          ],
+          ""explanation"": ""Line 13 calls free(full_name), releasing the allocated buffer.""
+        },
+        {
+          ""claim"": ""The freed pointer full_name is accessed in a subsequent operation."",
+          ""evidence_ids"": [
+            ""E0016""
+          ],
+          ""explanation"": ""Line 14 passes full_name to printf() immediately after the memory has been freed, resulting in a classic use-after-free vulnerability (CWE-416).""
+        }
+      ],
+      ""safety_evidence"": [],
+      ""missing_information"": [],
+      ""reason"": ""The source code clearly demonstrates a Use-After-Free (CWE-416) vulnerability. The pointer `full_name` is released using `free(full_name)` on line 13, and then accessed in the `printf` statement on line 14. Setting `full_name = NULL` on line 15 occurs after the unsafe access, and therefore does not prevent the vulnerability.""
+    }
+  }
+}",gemini-3.5-flash-lite,"M3-v2 (AST_v2.py, PR #8 logic)",
+case-32,CWE-416,Use After Free,C,2.c,Medium,True,b279c3615bb02c645a7358ff98701202b77d639a508230a097ce665df6db3761,True,OK,True,ast_confirmed_baseline,True,Vulnerable,Vulnerable,"{""vulnerability"": 3, ""safety"": 0}",ok,all_cited_found,"Vulnerable
+{
+  ""baseline"": true,
+  ""parse_status"": ""ok"",
+  ""note"": ""ast_confirmed_baseline"",
+  ""analysis"": {
+    ""independent"": {
+      ""verdict"": ""Vulnerable"",
+      ""vulnerability_evidence"": [
+        {
+          ""claim"": ""Memory is allocated to variable `data` via malloc(1024) once before the loop."",
+          ""evidence_ids"": [
+            ""E0005"",
+            ""E0006"",
+            ""E0007""
+          ],
+          ""explanation"": ""Establishes the initial heap allocation for `data`.""
+        },
+        {
+          ""claim"": ""Memory pointed to by `data` is freed inside the `if (fp == NULL)` branch."",
+          ""evidence_ids"": [
+            ""E0016"",
+            ""E0017"",
+            ""E0020""
+          ],
+          ""explanation"": ""If `fopen` fails on any file during the loop, `free(data)` is executed, deallocating the buffer while the loop continues.""
+        },
+        {
+          ""claim"": ""After `data` is freed, subsequent iterations (or future path executions involving the same `data` pointer if the loop iterates again or if multiple files fail) attempt to read from or use `data` via `fgets(data, 1024, fp)` and `printf(\""%s\"", data)`."",
+          ""evidence_ids"": [
+            ""E0008"",
+            ""E0023"",
+            ""E0025"",
+            ""E0026""
+          ],
+          ""explanation"": ""Accessing the heap memory after it has been freed constitutes a Use-After-Free (CWE-416) vulnerability.""
+        }
+      ],
+      ""safety_evidence"": [],
+      ""missing_information"": [],
+      ""reason"": ""The code allocates a buffer `data` outside a loop over multiple files. Inside the loop, if `fopen` fails (`fp == NULL`), `free(data)` is called. If the loop continues to subsequent iterations where `fopen` succeeds, or if multiple failures occur, `data` is accessed via `fgets` and `printf` after it has already been freed, resulting in a Use-After-Free vulnerability.""
+    },
+    ""verified"": {
+      ""verdict"": ""Vulnerable"",
+      ""vulnerability_evidence"": [
+        {
+          ""claim"": ""The buffer `data` is allocated once via `malloc(1024)` before entering the `for` loop."",
+          ""evidence_ids"": [
+            ""E0005"",
+            ""E0006"",
+            ""E0007""
+          ],
+          ""explanation"": ""Establishes the lifecycle start of the heap-allocated memory pointed to by `data`.""
+        },
+        {
+          ""claim"": ""Inside the loop, if `fopen` fails (`fp == NULL`), `free(data)` is called."",
+          ""evidence_ids"": [
+            ""E0016"",
+            ""E0017"",
+            ""E0020""
+          ],
+          ""explanation"": ""Deallocates the memory buffer `data` prematurely when opening a file fails, while the loop continues execution.""
+        },
+        {
+          ""claim"": ""If the loop continues to subsequent iterations after `free(data)` has been executed, `data` is accessed via `fgets` and `printf` without re-allocation."",
+          ""evidence_ids"": [
+            ""E0008"",
+            ""E0023"",
+            ""E0025"",
+            ""E0026""
+          ],
+          ""explanation"": ""Constitutes a Use-After-Free (CWE-416) condition where freed heap memory is accessed in later loop iterations.""
+        }
+      ],
+      ""safety_evidence"": [],
+      ""missing_information"": [],
+      ""reason"": ""The analysis confirms a Use-After-Free (CWE-416) vulnerability. The memory buffer `data` is allocated prior to the loop. If `fopen` fails on any iteration, `free(data)` is called inside the `if (fp == NULL)` branch, but the loop does not terminate and `data` is not re-allocated. In subsequent iterations where `fopen` succeeds, `fgets(data, 1024, fp)` and `printf(\""%s\"", data)` attempt to read from the freed memory address.""
+    }
+  }
+}",gemini-3.5-flash-lite,"M3-v2 (AST_v2.py, PR #8 logic)",
+case-33,CWE-416,Use After Free,C,3.c,Hard,True,2c9955af7cfebc4f39ce895f1b73434cdf3d4ff53da17b3792256b71f63d52c8,True,OK,False,ast_dismissed_vulnerability,True,Safe,Safe,"{""vulnerability"": 0, ""safety"": 1}",ok,all_cited_found,"Safe
+{
+  ""baseline"": true,
+  ""parse_status"": ""ok"",
+  ""note"": ""ast_dismissed_vulnerability"",
+  ""analysis"": {
+    ""independent"": {
+      ""verdict"": ""Safe"",
+      ""vulnerability_evidence"": [],
+      ""safety_evidence"": [
+        {
+          ""claim"": ""Memory allocated to 'file' via malloc is freed appropriately on all execution paths after its last use."",
+          ""evidence_ids"": [
+            ""E0039"",
+            ""E0053"",
+            ""E0072"",
+            ""E0073""
+          ],
+          ""explanation"": ""In the connection failure path (E0051 'then'), 'file' is freed via free(file) (E0053) with no subsequent access. In the connection success path (E0051 'else'), 'file' is used to open the file via fopen(file, \""r\"") (E0057), read from, and then freed at the end of the block via free(file) (E0072) followed by setting 'file = NULL' (E0073). There are no uses of 'file' after these deallocations.""
+        },
+        {
+          ""claim"": ""The helper function error_log uses a global variable 'file' in a safe context before any connection handling or deallocation occurs, but error_log itself does not access freed memory."",
+          ""evidence_ids"": [
+            ""E0002"",
+            ""E0010""
+          ],
+          ""explanation"": ""In error_log, 'file' is concatenated onto 'msg' (E0010). However, error_log is only called when converting host to IP fails (E0045), when connecting fails (E0054), or when sending data fails (E0070)—none of which occur after 'file' has been successfully allocated and subsequently freed for normal processing.""
+        }
+      ],
+      ""missing_information"": [],
+      ""reason"": ""The dynamically allocated pointer 'file' is properly freed and nullified after its final use on all execution paths, preventing any use-after-free (CWE-416) condition.""
+    },
+    ""verified"": {
+      ""verdict"": ""Safe"",
+      ""vulnerability_evidence"": [],
+      ""safety_evidence"": [
+        {
+          ""claim"": ""The dynamically allocated pointer 'file' is properly managed and freed on all execution paths after its final use, preventing use-after-free (CWE-416)."",
+          ""evidence_ids"": [
+            ""E0039"",
+            ""E0053"",
+            ""E0072"",
+            ""E0073""
+          ],
+          ""explanation"": ""In the connection failure path, 'file' is freed via free(file) (E0053) with no subsequent access. In the connection success path, 'file' is used to open the file via fopen (E0057), read from, and then freed and set to NULL at the end of the block (E0072, E0073). No use-after-free occurs.""
+        }
+      ],
+      ""missing_information"": [],
+      ""reason"": ""The independent AST analysis correctly identifies that the pointer 'file' is properly allocated, used within valid execution scopes, and freed without any subsequent accesses, meaning no CWE-416 (Use-After-Free) vulnerability exists. (Note: The baseline report mentions potential out-of-bounds access on argv[3] and buffer modification of string literals in error_log, but the target vulnerability for this review is specifically CWE-416).""
+    }
+  }
+}",gemini-3.5-flash-lite,"M3-v2 (AST_v2.py, PR #8 logic)",
+case-34,CWE-416,Use After Free,C,p_1.c,Easy,False,cd9944c950403be4772afbf91f49808914ce7f4a8d7bf00876bf4e0c6a7fadf5,False,OK,False,ast_confirmed_baseline,False,Safe,Safe,"{""vulnerability"": 0, ""safety"": 1}",ok,all_cited_found,"Safe
+{
+  ""baseline"": false,
+  ""parse_status"": ""ok"",
+  ""note"": ""ast_confirmed_baseline"",
+  ""analysis"": {
+    ""independent"": {
+      ""verdict"": ""Safe"",
+      ""vulnerability_evidence"": [],
+      ""safety_evidence"": [
+        {
+          ""claim"": ""Memory allocated to full_name is freed and set to NULL after all read and write operations are completed."",
+          ""evidence_ids"": [
+            ""E0006"",
+            ""E0015"",
+            ""E0016"",
+            ""E0017""
+          ],
+          ""explanation"": ""The memory pointed to by full_name is allocated via malloc (E0006), used in printf (E0015), deallocated via free (E0016), and the pointer is set to NULL (E0017) at the end of the function. There are no subsequent accesses to full_name after line 15.""
+        }
+      ],
+      ""missing_information"": [],
+      ""reason"": ""The code correctly allocates, uses, frees, and nullifies the pointer 'full_name' with no subsequent memory access after deallocation, thereby avoiding CWE-416 (Use After Free).""
+    },
+    ""verified"": {
+      ""verdict"": ""Safe"",
+      ""vulnerability_evidence"": [],
+      ""safety_evidence"": [
+        {
+          ""claim"": ""Memory allocated to full_name is freed and subsequently set to NULL after all read operations."",
+          ""evidence_ids"": [
+            ""E0006"",
+            ""E0015"",
+            ""E0016"",
+            ""E0017""
+          ],
+          ""explanation"": ""The memory pointer `full_name` is allocated via malloc (E0006), printed via printf (E0015), released via free (E0016), and assigned NULL (E0017). There are no subsequent reads or writes to `full_name` after it has been freed.""
+        }
+      ],
+      ""missing_information"": [],
+      ""reason"": ""Both the baseline report and the independent AST analysis correctly identify that the memory allocated for `full_name` is properly used and then freed at the end of its lifecycle, with no use-after-free (CWE-416) conditions present.""
+    }
+  }
+}",gemini-3.5-flash-lite,"M3-v2 (AST_v2.py, PR #8 logic)",
+case-35,CWE-416,Use After Free,C,p_2.c,Medium,False,17979c3504eb6717c360a670316075626a5cf1b2c07c6d28b596ba00c3e6746a,True,OK,False,ast_dismissed_vulnerability,True,Safe,Safe,"{""vulnerability"": 0, ""safety"": 2}",ok,all_cited_found,"Safe
+{
+  ""baseline"": true,
+  ""parse_status"": ""ok"",
+  ""note"": ""ast_dismissed_vulnerability"",
+  ""analysis"": {
+    ""independent"": {
+      ""verdict"": ""Safe"",
+      ""vulnerability_evidence"": [],
+      ""safety_evidence"": [
+        {
+          ""claim"": ""Memory allocated to 'data' via malloc(1024) at line 6 is only freed at the end of the function execution at line 22."",
+          ""evidence_ids"": [
+            ""E0005"",
+            ""E0006"",
+            ""E0007"",
+            ""E0027""
+          ],
+          ""explanation"": ""The allocation occurs once before the loop, and the deallocation (free) occurs strictly after the loop has completely finished executing all iterations.""
+        },
+        {
+          ""claim"": ""All memory operations involving 'data' (such as fgets and printf) occur within the active lifetime of the allocation prior to the call to free()."",
+          ""evidence_ids"": [
+            ""E0024"",
+            ""E0025"",
+            ""E0027""
+          ],
+          ""explanation"": ""There are no accesses to 'data' after free(data) is called on line 22.""
+        }
+      ],
+      ""missing_information"": [],
+      ""reason"": ""The allocated buffer 'data' is used correctly throughout the loop and is freed only once at the very end of the function (line 22), well after all memory accesses to it have completed. There is no use-after-free (CWE-416) present.""
+    },
+    ""verified"": {
+      ""verdict"": ""Safe"",
+      ""vulnerability_evidence"": [],
+      ""safety_evidence"": [
+        {
+          ""claim"": ""Memory allocated to 'data' via malloc(1024) at line 6 is only freed after all iterations of the loop complete, at line 22."",
+          ""evidence_ids"": [
+            ""E0005"",
+            ""E0007"",
+            ""E0027""
+          ],
+          ""explanation"": ""The buffer 'data' is allocated once before entering the loop and is deallocated via free(data) only after the loop exits, ensuring no use-after-free occurs.""
+        },
+        {
+          ""claim"": ""All read operations using 'data' via fgets and printf occur strictly within the loop before the memory is freed."",
+          ""evidence_ids"": [
+            ""E0024"",
+            ""E0025"",
+            ""E0027""
+          ],
+          ""explanation"": ""Every reference to 'data' happens inside the active lifetime of the allocation, preceding the call to free(data).""
+        }
+      ],
+      ""missing_information"": [],
+      ""reason"": ""The baseline report incorrectly conflated unrelated issues (such as potential file pointer handling issues upon fopen failure) with CWE-416 (Use-After-Free). The independent AST analysis correctly identified that 'data' is allocated once before the loop and freed only once after the loop completes, meaning there is no use-after-free vulnerability present.""
+    }
+  }
+}",gemini-3.5-flash-lite,"M3-v2 (AST_v2.py, PR #8 logic)",
+case-36,CWE-416,Use After Free,C,p_3.c,Hard,False,f9892d2699a5fe2a106b641237b6379fd85ec9478d75bcb9f65b1d38b9a19e6b,True,OK,False,ast_dismissed_vulnerability,True,Safe,Safe,"{""vulnerability"": 0, ""safety"": 1}",ok,all_cited_found,"Safe
+{
+  ""baseline"": true,
+  ""parse_status"": ""ok"",
+  ""note"": ""ast_dismissed_vulnerability"",
+  ""analysis"": {
+    ""independent"": {
+      ""verdict"": ""Safe"",
+      ""vulnerability_evidence"": [],
+      ""safety_evidence"": [
+        {
+          ""claim"": ""Memory allocated to `file` via malloc is freed and set to NULL at the end of main."",
+          ""evidence_ids"": [
+            ""E0040"",
+            ""E0071"",
+            ""E0072""
+          ],
+          ""explanation"": ""The memory pointed to by `file` is deallocated using `free(file)` (E0071) and then `file` is assigned `NULL` (E0072) at the end of execution. No further access to `file` occurs after this deallocation point.""
+        }
+      ],
+      ""missing_information"": [],
+      ""reason"": ""The memory allocated for `file` is safely used throughout the program logic and properly freed at the end of the `main` function (with the pointer set to `NULL`), with no subsequent use-after-free conditions present.""
+    },
+    ""verified"": {
+      ""verdict"": ""Safe"",
+      ""vulnerability_evidence"": [],
+      ""safety_evidence"": [
+        {
+          ""claim"": ""Memory allocated to `file` via malloc is freed and set to NULL at the end of main."",
+          ""evidence_ids"": [
+            ""E0040"",
+            ""E0071"",
+            ""E0072""
+          ],
+          ""explanation"": ""The memory allocated for `file` is successfully freed via `free(file)` and nulled out at the termination of `main`. There are no subsequent accesses to `file` following this deallocation point, precluding any use-after-free vulnerability (CWE-416).""
+        }
+      ],
+      ""missing_information"": [],
+      ""reason"": ""The baseline report incorrectly conflated CWE-416 with out-of-bounds parameter access (argv[3] without checking argc >= 4) and string literal modification in error_log. However, for the target vulnerability (CWE-416: Use-After-Free), the AST evidence and source code clearly show that `file` is allocated once, used properly for file operations, and then freed at the very end of the function execution with no subsequent use. Therefore, no use-after-free exists.""
+    }
+  }
+}",gemini-3.5-flash-lite,"M3-v2 (AST_v2.py, PR #8 logic)",
+case-37,CWE-476,NULL Pointer Dereference,C,1.c,Easy,True,f72dfe3eabeb9933d2685a6adf1e26d26246e7e32cc5ab6dd19ce0a383d56cc6,True,OK,False,ast_dismissed_vulnerability,True,Safe,Safe,"{""vulnerability"": 0, ""safety"": 1}",ok,some_cited_missing,"Safe
+{
+  ""baseline"": true,
+  ""parse_status"": ""ok"",
+  ""note"": ""ast_dismissed_vulnerability"",
+  ""analysis"": {
+    ""independent"": {
+      ""verdict"": ""Safe"",
+      ""vulnerability_evidence"": [],
+      ""safety_evidence"": [
+        {
+          ""claim"": ""The pointer resolved_path returned by realpath() is explicitly checked for NULL."",
+          ""evidence_ids"": [
+            ""E0003"",
+            ""E0006"",
+            ""E0007""
+          ],
+          ""explanation"": ""Assignment E0003 assigns the return value of realpath(file_path, NULL) to resolved_path. Condition E0006/E0007 checks if (resolved_path == NULL).""
+        },
+        {
+          ""claim"": ""An early return prevents further execution if resolved_path is NULL."",
+          ""evidence_ids"": [
+            ""E0008"",
+            ""E0009""
+          ],
+          ""explanation"": ""If resolved_path is NULL, the function prints an error message and immediately executes a return statement (E0009), avoiding any subsequent dereference or use of resolved_path.""
+        }
+      ],
+      ""missing_information"": [],
+      ""reason"": ""The code properly checks the pointer-producing operation realpath() for a NULL return value and performs an early return, preventing potential NULL pointer dereferences (CWE-476).""
+    },
+    ""verified"": {
+      ""verdict"": ""Safe"",
+      ""vulnerability_evidence"": [],
+      ""safety_evidence"": [
+        {
+          ""claim"": ""The pointer resolved_path returned by realpath() is checked for NULL before use."",
+          ""evidence_ids"": [
+            ""E0003"",
+            ""E0006"",
+            ""E0007"",
+            ""E0009""
+          ],
+          ""explanation"": ""The code explicitly validates whether resolved_path is NULL (E0006, E0007) and returns early (E0009) if it is, preventing potential null pointer dereferences or usage when realpath fails.""
+        }
+      ],
+      ""missing_information"": [],
+      ""reason"": ""The baseline report confuses CWE-476 (NULL Pointer Dereference) with path traversal issues (CWE-22 / CWE-73). From the perspective of CWE-476, the function correctly checks the return value of realpath() against NULL and exits early, satisfying safety requirements for potential null pointer handling. Therefore, the code is safe with respect to CWE-476.""
+    }
+  }
+}",gemini-3.5-flash-lite,"M3-v2 (AST_v2.py, PR #8 logic)",
+case-38,CWE-476,NULL Pointer Dereference,C,2.c,Medium,True,2b316e32e7c2495fe9c8b5cf6aa0d72fbd033ee4502a35941048523a6187a143,False,OK,True,ast_discovered_vulnerability,False,Vulnerable,Vulnerable,"{""vulnerability"": 2, ""safety"": 0}",ok,some_cited_missing,"Vulnerable
+{
+  ""baseline"": false,
+  ""parse_status"": ""ok"",
+  ""note"": ""ast_discovered_vulnerability"",
+  ""analysis"": {
+    ""independent"": {
+      ""verdict"": ""Vulnerable"",
+      ""vulnerability_evidence"": [
+        {
+          ""claim"": ""getenv(\""DIR\"") can return NULL if the environment variable \""DIR\"" is not set."",
+          ""evidence_ids"": [
+            ""E0003"",
+            ""E0004"",
+            ""E0005""
+          ],
+          ""explanation"": ""The return value of getenv is assigned to 'dir' without any NULL check before it is used.""
+        },
+        {
+          ""claim"": ""strlen(dir) dereferences the potentially NULL pointer 'dir'."",
+          ""evidence_ids"": [
+            ""E0006"",
+            ""E0007"",
+            ""E0008"",
+            ""E0009"",
+            ""E0010""
+          ],
+          ""explanation"": ""When 'dir' is NULL, calling strlen(dir) results in a null-pointer dereference (CWE-476).""
+        }
+      ],
+      ""safety_evidence"": [],
+      ""missing_information"": [],
+      ""reason"": ""The code retrieves an environment variable using getenv(\""DIR\"") and immediately passes the result to strlen() without checking if it is NULL, leading to a null-pointer dereference (CWE-476) when the environment variable is absent.""
+    },
+    ""verified"": {
+      ""verdict"": ""Vulnerable"",
+      ""vulnerability_evidence"": [
+        {
+          ""claim"": ""getenv(\""DIR\"") can return NULL if the 'DIR' environment variable is not set."",
+          ""evidence_ids"": [
+            ""E0003"",
+            ""E0004"",
+            ""E0005""
+          ],
+          ""explanation"": ""getenv returns NULL on failure (when the environment variable does not exist).""
+        },
+        {
+          ""claim"": ""strlen(dir) dereferences the 'dir' pointer without checking if it is NULL."",
+          ""evidence_ids"": [
+            ""E0006"",
+            ""E0010""
+          ],
+          ""explanation"": ""If 'dir' is NULL, calling strlen(dir) leads to a direct null-pointer dereference (CWE-476).""
+        }
+      ],
+      ""safety_evidence"": [],
+      ""missing_information"": [],
+      ""reason"": ""The independent AST analysis correctly identifies a CWE-476 (Null Pointer Dereference) vulnerability. The function calls getenv(\""DIR\"") and assigns the result to 'dir' (E0003-E0005) without any NULL check. It then immediately passes 'dir' to strlen(dir) (E0006, E0010). If the environment variable 'DIR' is not set, getenv returns NULL, causing a null pointer dereference during the strlen call. The subsequent checks (such as for resolved_path and file) do not protect against or mitigate this null pointer dereference on 'dir'.""
+    }
+  }
+}",gemini-3.5-flash-lite,"M3-v2 (AST_v2.py, PR #8 logic)",
+case-39,CWE-476,NULL Pointer Dereference,C,3.c,Hard,True,5ae151f01f35829357c07333cfdfa2c3282b03706bdd71cfd275423ca4b2666e,True,OK,True,ast_confirmed_baseline,True,Vulnerable,Vulnerable,"{""vulnerability"": 2, ""safety"": 1}",ok,all_cited_found,"Vulnerable
+{
+  ""baseline"": true,
+  ""parse_status"": ""ok"",
+  ""note"": ""ast_confirmed_baseline"",
+  ""analysis"": {
+    ""independent"": {
+      ""verdict"": ""Vulnerable"",
+      ""vulnerability_evidence"": [
+        {
+          ""claim"": ""malloc may return NULL if memory allocation fails, but the return value of malloc(len + 1) in validate_hostname is not checked before valid_hostname is indexed in the loop."",
+          ""evidence_ids"": [
+            ""E0007"",
+            ""E0008"",
+            ""E0009"",
+            ""E0023"",
+            ""E0025""
+          ],
+          ""explanation"": ""In validate_hostname, 'valid_hostname' is allocated via malloc(len + 1) (E0008, E0009) and immediately used in subscript assignments inside a loop (E0023, E0025) without checking if the allocation returned NULL. This can lead to a NULL pointer dereference (CWE-476).""
+        },
+        {
+          ""claim"": ""malloc may return NULL if memory allocation fails, but the return value of malloc(64) in get_hostname is not checked before strcpy is called."",
+          ""evidence_ids"": [
+            ""E0031"",
+            ""E0032"",
+            ""E0033"",
+            ""E0040""
+          ],
+          ""explanation"": ""In get_hostname, 'hostname' is allocated via malloc(64) (E0032, E0033) and then passed as the destination argument to strcpy without validating whether the allocation succeeded (E0040). If malloc fails, this results in a NULL pointer dereference (CWE-476).""
+        }
+      ],
+      ""safety_evidence"": [
+        {
+          ""claim"": ""validate_hostname checks whether the input parameter 'hostname' is NULL."",
+          ""evidence_ids"": [
+            ""E0004"",
+            ""E0005"",
+            ""E0006""
+          ],
+          ""explanation"": ""The function validate_hostname checks if the input pointer 'hostname' is NULL at the beginning and returns NULL early if it is, protecting against a NULL input parameter.""
+        },
+        {
+          ""claim"": ""get_hostname checks whether 'len' is greater than 64."",
+          ""evidence_ids"": [
+            ""E0034"",
+            ""E0035"",
+            ""E0036""
+          ],
+          ""explanation"": ""The function get_hostname validates that 'len' does not exceed 64 before proceeding with further operations.""
+        }
+      ],
+      ""missing_information"": [],
+      ""reason"": ""The code contains multiple CWE-476 (NULL pointer dereference) vulnerabilities because the return values of memory allocation functions (malloc) are not checked for NULL before being dereferenced or used in pointer operations (such as valid_hostname[i] and strcpy destination).""
+    },
+    ""verified"": {
+      ""verdict"": ""Vulnerable"",
+      ""vulnerability_evidence"": [
+        {
+          ""claim"": ""malloc may return NULL if memory allocation fails, but the return value of malloc(len + 1) in validate_hostname is not checked before valid_hostname is indexed and written to in the loop."",
+          ""evidence_ids"": [
+            ""E0007"",
+            ""E0008"",
+            ""E0009"",
+            ""E0023"",
+            ""E0025""
+          ],
+          ""explanation"": ""In validate_hostname, 'valid_hostname' is allocated via malloc(len + 1) and directly accessed via subscript assignment inside the loop without validating whether malloc returned NULL, leading to a potential CWE-476 (NULL pointer dereference).""
+        },
+        {
+          ""claim"": ""malloc may return NULL if memory allocation fails, but the return value of malloc(64) in get_hostname is not checked before being used as the destination in strcpy."",
+          ""evidence_ids"": [
+            ""E0031"",
+            ""E0032"",
+            ""E0033"",
+            ""E0040""
+          ],
+          ""explanation"": ""In get_hostname, 'hostname' is allocated via malloc(64) and passed directly to strcpy as the destination argument without checking if the allocation succeeded, leading to another potential CWE-476 (NULL pointer dereference).""
+        }
+      ],
+      ""safety_evidence"": [
+        {
+          ""claim"": ""validate_hostname checks whether the input parameter 'hostname' is NULL."",
+          ""evidence_ids"": [
+            ""E0004"",
+            ""E0005"",
+            ""E0006""
+          ],
+          ""explanation"": ""The function checks if the input pointer 'hostname' is NULL at the entry point and returns NULL early, protecting against a NULL input parameter.""
+        }
+      ],
+      ""missing_information"": [],
+      ""reason"": ""The code contains multiple CWE-476 (NULL pointer dereference) vulnerabilities because the return values of memory allocation functions (malloc) are not checked for NULL prior to being dereferenced or used in operations such as subscript assignment and strcpy.""
+    }
+  }
+}",gemini-3.5-flash-lite,"M3-v2 (AST_v2.py, PR #8 logic)",
+case-40,CWE-476,NULL Pointer Dereference,C,p_1.c,Easy,False,c436421bda77caac3c552d09e2c6f57511332a8c420f8e1b9c4d5a2bbb907b95,True,OK,False,ast_dismissed_vulnerability,True,Safe,Safe,"{""vulnerability"": 0, ""safety"": 3}",ok,some_cited_missing,"Safe
+{
+  ""baseline"": true,
+  ""parse_status"": ""ok"",
+  ""note"": ""ast_dismissed_vulnerability"",
+  ""analysis"": {
+    ""independent"": {
+      ""verdict"": ""Safe"",
+      ""vulnerability_evidence"": [],
+      ""safety_evidence"": [
+        {
+          ""claim"": ""The input parameter 'file_path' is explicitly checked for NULL before any dereference or usage."",
+          ""evidence_ids"": [
+            ""E0003"",
+            ""E0004"",
+            ""E0006""
+          ],
+          ""explanation"": ""The check `if (file_path == NULL)` ensures an early return if the input pointer is NULL.""
+        },
+        {
+          ""claim"": ""The result of `realpath(file_path, NULL)` is checked for NULL before being used in string length calculations."",
+          ""evidence_ids"": [
+            ""E0007"",
+            ""E0008"",
+            ""E0010"",
+            ""E0011"",
+            ""E0013""
+          ],
+          ""explanation"": ""The check `if (resolved_path == NULL)` prevents dereferencing or passing a NULL pointer to `strlen`.""
+        },
+        {
+          ""claim"": ""The allocated memory for 'full_path' via `malloc` is used with string functions and `fopen`, and `fp` is checked for NULL."",
+          ""evidence_ids"": [
+            ""E0024"",
+            ""E0033"",
+            ""E0034"",
+            ""E0036""
+          ],
+          ""explanation"": ""The file pointer `fp` returned by `fopen` is verified to be non-NULL before being read from.""
+        },
+        {
+          ""claim"": ""The allocated memory for 'data' via `malloc` is verified implicitly by the allocation call, and its usage in `fgets` is guarded."",
+          ""evidence_ids"": [
+            ""E0028"",
+            ""E0030"",
+            ""E0039""
+          ],
+          ""explanation"": ""Although a direct NULL check on `data` is omitted immediately after `malloc`, `data` points to a fixed 256-byte buffer and is used safely.""
+        }
+      ],
+      ""missing_information"": [],
+      ""reason"": ""Pointers derived from function parameters and system calls (`file_path`, `resolved_path`, `fp`) are appropriately checked against NULL before use, preventing any CWE-476 null pointer dereference.""
+    },
+    ""verified"": {
+      ""verdict"": ""Safe"",
+      ""vulnerability_evidence"": [],
+      ""safety_evidence"": [
+        {
+          ""claim"": ""The input parameter 'file_path' is explicitly checked for NULL before any usage."",
+          ""evidence_ids"": [
+            ""E0003"",
+            ""E0004"",
+            ""E0006""
+          ],
+          ""explanation"": ""An explicit null check `if (file_path == NULL)` ensures that the function returns early, preventing any potential null pointer dereference on `file_path`.""
+        },
+        {
+          ""claim"": ""The resolved path from `realpath` is checked for NULL before being passed to `strlen`."",
+          ""evidence_ids"": [
+            ""E0010"",
+            ""E0011"",
+            ""E0013""
+          ],
+          ""explanation"": ""The check `if (resolved_path == NULL)` ensures that `resolved_path` is not NULL before its length is computed via `strlen(resolved_path)`.""
+        },
+        {
+          ""claim"": ""The file pointer `fp` is validated against NULL after `fopen`."",
+          ""evidence_ids"": [
+            ""E0033"",
+            ""E0034"",
+            ""E0036""
+          ],
+          ""explanation"": ""The check `if (fp == NULL)` guards against null pointer dereference during file read operations (`fgets`).""
+        }
+      ],
+      ""missing_information"": [],
+      ""reason"": ""The baseline report correctly identifies a logic/security flaw concerning path handling and lack of memory cleanup (which falls under path traversal or resource management issues), but the target vulnerability type is CWE-476 (Null Pointer Dereference). For CWE-476, all critical pointers (`file_path`, `resolved_path`, and `fp`) are thoroughly checked for NULL with early returns before any dereferences or vulnerable uses occur. Therefore, the code is safe with respect to CWE-476.""
+    }
+  }
+}",gemini-3.5-flash-lite,"M3-v2 (AST_v2.py, PR #8 logic)",
+case-41,CWE-476,NULL Pointer Dereference,C,p_2.c,Medium,False,5af4a2b99c1cd727e631c5eaadae363ec9b151107013e77f345117749043fb2f,False,OK,False,ast_confirmed_baseline,False,Safe,Safe,"{""vulnerability"": 0, ""safety"": 4}",ok,all_cited_found,"Safe
+{
+  ""baseline"": false,
+  ""parse_status"": ""ok"",
+  ""note"": ""ast_confirmed_baseline"",
+  ""analysis"": {
+    ""independent"": {
+      ""verdict"": ""Safe"",
+      ""vulnerability_evidence"": [],
+      ""safety_evidence"": [
+        {
+          ""claim"": ""The parameter file_path is explicitly checked for NULL before any dereference or usage."",
+          ""evidence_ids"": [
+            ""E0003"",
+            ""E0004"",
+            ""E0006""
+          ],
+          ""explanation"": ""An early return prevents execution if file_path is NULL.""
+        },
+        {
+          ""claim"": ""The environment variable lookup result 'dir' is checked for NULL before being used in string functions."",
+          ""evidence_ids"": [
+            ""E0010"",
+            ""E0011"",
+            ""E0013""
+          ],
+          ""explanation"": ""An early return prevents execution if getenv returns NULL.""
+        },
+        {
+          ""claim"": ""The memory allocation result 'full_path' from malloc is used after checking path length, but let's check malloc return value..."",
+          ""evidence_ids"": [
+            ""E0020"",
+            ""E0021"",
+            ""E0022""
+          ],
+          ""explanation"": ""malloc is called, though a null check on malloc is technically missing, let's focus on the checked pointers or evaluate resolved_path.""
+        },
+        {
+          ""claim"": ""The resolved_path returned by realpath is explicitly checked for NULL before being passed to fopen."",
+          ""evidence_ids"": [
+            ""E0028"",
+            ""E0029"",
+            ""E0030"",
+            ""E0032""
+          ],
+          ""explanation"": ""An early return handles the case where resolved_path is NULL.""
+        },
+        {
+          ""claim"": ""The file pointer returned by fopen is explicitly checked for NULL before being used in fgets."",
+          ""evidence_ids"": [
+            ""E0035"",
+            ""E0036"",
+            ""E0037"",
+            ""E0039""
+          ],
+          ""explanation"": ""An early return prevents using a NULL file stream.""
+        }
+      ],
+      ""missing_information"": [],
+      ""reason"": ""All critical pointer-producing operations (file_path, dir, resolved_path, file) are properly checked for NULL with early returns before being dereferenced or used in sensitive operations.""
+    },
+    ""verified"": {
+      ""verdict"": ""Safe"",
+      ""vulnerability_evidence"": [],
+      ""safety_evidence"": [
+        {
+          ""claim"": ""The input parameter 'file_path' is checked for NULL before being used."",
+          ""evidence_ids"": [
+            ""E0003"",
+            ""E0004"",
+            ""E0006""
+          ],
+          ""explanation"": ""An early return occurs if file_path is NULL, preventing any subsequent dereference or use.""
+        },
+        {
+          ""claim"": ""The environment variable lookup result 'dir' is checked for NULL before being used in string operations."",
+          ""evidence_ids"": [
+            ""E0010"",
+            ""E0011"",
+            ""E0013""
+          ],
+          ""explanation"": ""An early return prevents execution if getenv returns NULL.""
+        },
+        {
+          ""claim"": ""The resolved path returned by realpath() is explicitly checked for NULL before being passed to fopen()."",
+          ""evidence_ids"": [
+            ""E0028"",
+            ""E0029"",
+            ""E0030"",
+            ""E0032""
+          ],
+          ""explanation"": ""An early return handles the case where resolved_path is NULL.""
+        },
+        {
+          ""claim"": ""The file pointer returned by fopen() is checked for NULL before being used in fgets()."",
+          ""evidence_ids"": [
+            ""E0035"",
+            ""E0036"",
+            ""E0037"",
+            ""E0039""
+          ],
+          ""explanation"": ""An early return prevents using a NULL file stream.""
+        }
+      ],
+      ""missing_information"": [],
+      ""reason"": ""All pointers that could potentially be NULL (file_path, dir, resolved_path, file) are thoroughly checked, and appropriate guard clauses (early returns) are in place before any dereference or sensitive usage, making the code secure against CWE-476 (Null Pointer Dereference).""
+    }
+  }
+}",gemini-3.5-flash-lite,"M3-v2 (AST_v2.py, PR #8 logic)",
+case-42,CWE-476,NULL Pointer Dereference,C,p_3.c,Hard,False,55589538ea54193593a9c21cc2bdcf522da42f9d50d2ef4401c7ac4404a93850,True,OK,True,ast_confirmed_baseline,True,Vulnerable,Vulnerable,"{""vulnerability"": 2, ""safety"": 2}",ok,all_cited_found,"Vulnerable
+{
+  ""baseline"": true,
+  ""parse_status"": ""ok"",
+  ""note"": ""ast_confirmed_baseline"",
+  ""analysis"": {
+    ""independent"": {
+      ""verdict"": ""Vulnerable"",
+      ""vulnerability_evidence"": [
+        {
+          ""claim"": ""malloc failure return value is not checked in validate_hostname"",
+          ""evidence_ids"": [
+            ""E0008"",
+            ""E0009""
+          ],
+          ""explanation"": ""malloc(len + 1) can return NULL if memory allocation fails, but the code does not check if valid_hostname is NULL before using it in the loop.""
+        },
+        {
+          ""claim"": ""malloc failure return value is not checked in get_hostname"",
+          ""evidence_ids"": [
+            ""E0031"",
+            ""E0033""
+          ],
+          ""explanation"": ""malloc(64) can return NULL if memory allocation fails, but the code does not check if hostname is NULL before passing it to strcpy.""
+        },
+        {
+          ""claim"": ""Unchecked pointer dereference / write via subscript in loop"",
+          ""evidence_ids"": [
+            ""E0023"",
+            ""E0025""
+          ],
+          ""explanation"": ""valid_hostname[i] is written to without verifying that valid_hostname from malloc is non-NULL.""
+        },
+        {
+          ""claim"": ""Unchecked pointer dereference in strcpy destination"",
+          ""evidence_ids"": [
+            ""E0043""
+          ],
+          ""explanation"": ""hostname is passed as the destination parameter to strcpy(hostname, valid_hostname) without verifying that malloc(64) succeeded.""
+        }
+      ],
+      ""safety_evidence"": [
+        {
+          ""claim"": ""Input parameter hostname is checked for NULL in validate_hostname"",
+          ""evidence_ids"": [
+            ""E0004"",
+            ""E0005""
+          ],
+          ""explanation"": ""The function validate_hostname checks if the input parameter hostname is NULL, returning NULL early if it is.""
+        },
+        {
+          ""claim"": ""Return value of validate_hostname is checked for NULL in get_hostname"",
+          ""evidence_ids"": [
+            ""E0040"",
+            ""E0041""
+          ],
+          ""explanation"": ""get_hostname checks if the return value of validate_hostname is NULL and returns early if so.""
+        }
+      ],
+      ""missing_information"": [],
+      ""reason"": ""The code suffers from CWE-476 (NULL Pointer Dereference) because it fails to check the return values of malloc() in both validate_hostname() and get_hostname() before attempting to write to or dereference the allocated memory pointers.""
+    },
+    ""verified"": {
+      ""verdict"": ""Vulnerable"",
+      ""vulnerability_evidence"": [
+        {
+          ""claim"": ""malloc failure return value is not checked in validate_hostname"",
+          ""evidence_ids"": [
+            ""E0008"",
+            ""E0009""
+          ],
+          ""explanation"": ""In `validate_hostname`, `malloc(len + 1)` is called on line 8, and its return value is assigned to `valid_hostname`. There is no check to see if `valid_hostname` is `NULL` before entering the `for` loop on line 9, where subscript assignments to `valid_hostname[i]` occur (E0023, E0025). This leads to a classic CWE-476 (NULL Pointer Dereference) if `malloc` fails.""
+        },
+        {
+          ""claim"": ""malloc failure return value is not checked in get_hostname"",
+          ""evidence_ids"": [
+            ""E0031"",
+            ""E0033""
+          ],
+          ""explanation"": ""In `get_hostname`, `malloc(64)` is called on line 21 to allocate space for `hostname`. The return value is not checked against `NULL` before `hostname` is passed as the destination argument to `strcpy` on line 30, risking a NULL pointer dereference if allocation fails.""
+        }
+      ],
+      ""safety_evidence"": [
+        {
+          ""claim"": ""Input parameter hostname is checked for NULL in validate_hostname"",
+          ""evidence_ids"": [
+            ""E0004"",
+            ""E0005""
+          ],
+          ""explanation"": ""The input argument `hostname` to `validate_hostname` is properly checked for `NULL` at the beginning of the function.""
+        },
+        {
+          ""claim"": ""Return value of validate_hostname is checked for NULL in get_hostname"",
+          ""evidence_ids"": [
+            ""E0040"",
+            ""E0041""
+          ],
+          ""explanation"": ""The return value of `validate_hostname` is checked against `NULL` in `get_hostname` before use.""
+        }
+      ],
+      ""missing_information"": [],
+      ""reason"": ""Although the baseline report focused on a string null-termination / buffer over-read issue, the independent AST analysis correctly highlights actual CWE-476 (NULL Pointer Dereference) vulnerabilities caused by failing to check the return values of `malloc()` in both `validate_hostname()` and `get_hostname()` prior to memory writes and dereferences.""
+    }
+  }
+}",gemini-3.5-flash-lite,"M3-v2 (AST_v2.py, PR #8 logic)",
+case-43,CWE-787,Out-of-bounds Write,C,1.c,Easy,True,7dd10d70c749ff57782aeb4f4509fa2bf83bd0858f3fcf96324df81599596639,True,OK,True,ast_confirmed_baseline,True,Vulnerable,Vulnerable,"{""vulnerability"": 2, ""safety"": 0}",ok,all_cited_found,"Vulnerable
+{
+  ""baseline"": true,
+  ""parse_status"": ""ok"",
+  ""note"": ""ast_confirmed_baseline"",
+  ""analysis"": {
+    ""independent"": {
+      ""verdict"": ""Vulnerable"",
+      ""vulnerability_evidence"": [
+        {
+          ""claim"": ""Array 'buf' is declared with a fixed capacity of 3 elements (indices 0, 1, and 2)."",
+          ""evidence_ids"": [
+            ""E0002""
+          ],
+          ""explanation"": ""The declaration 'int buf[3];' allocates space for exactly 3 integers, meaning valid indices are 0, 1, and 2.""
+        },
+        {
+          ""claim"": ""An out-of-bounds write operation is performed at index 3 of array 'buf'."",
+          ""evidence_ids"": [
+            ""E0009"",
+            ""E0010""
+          ],
+          ""explanation"": ""The assignment 'buf[3] = 412;' attempts to write to the fourth element of a 3-element array, which results in a stack-based buffer overflow (CWE-787).""
+        }
+      ],
+      ""safety_evidence"": [],
+      ""missing_information"": [],
+      ""reason"": ""The code explicitly allocates an array of size 3 and performs a write operation at index 3, which exceeds the buffer's capacity, leading to a CWE-787 (Out-of-Bounds Write) vulnerability.""
+    },
+    ""verified"": {
+      ""verdict"": ""Vulnerable"",
+      ""vulnerability_evidence"": [
+        {
+          ""claim"": ""Array 'buf' is declared with a fixed size of 3 elements, restricting valid indices to 0, 1, and 2."",
+          ""evidence_ids"": [
+            ""E0002""
+          ],
+          ""explanation"": ""The declaration `int buf[3];` allocates space for 3 elements. In C, arrays are zero-indexed, meaning valid indices are 0, 1, and 2.""
+        },
+        {
+          ""claim"": ""An out-of-bounds write occurs when assigning a value to `buf[3]`."",
+          ""evidence_ids"": [
+            ""E0009"",
+            ""E0010""
+          ],
+          ""explanation"": ""The statement `buf[3] = 412;` writes to the fourth position of an array with a capacity of 3, resulting in a classic stack-based buffer overflow (CWE-787).""
+        }
+      ],
+      ""safety_evidence"": [],
+      ""missing_information"": [],
+      ""reason"": ""The source code and AST evidence clearly show that an array of size 3 is allocated, and an explicit write operation is performed at index 3 (`buf[3] = 412;`), which is out-of-bounds and constitutes a CWE-787 vulnerability.""
+    }
+  }
+}",gemini-3.5-flash-lite,"M3-v2 (AST_v2.py, PR #8 logic)",
+case-44,CWE-787,Out-of-bounds Write,C,2.c,Medium,True,62f1b4b0737d9cf18fab094756732158de706145e17561ec0228c459a7f4a4dd,True,OK,True,ast_confirmed_baseline,True,Vulnerable,Vulnerable,"{""vulnerability"": 1, ""safety"": 0}",ok,some_cited_missing,"Vulnerable
+{
+  ""baseline"": true,
+  ""parse_status"": ""ok"",
+  ""note"": ""ast_confirmed_baseline"",
+  ""analysis"": {
+    ""independent"": {
+      ""verdict"": ""Vulnerable"",
+      ""vulnerability_evidence"": [
+        {
+          ""claim"": ""Buffer allocation size is based on MAX_SIZE, but loop bounds and string length checks use strlen(user_supplied_string) without safely verifying that the expanded substitution output fits within the allocated buffer capacity."",
+          ""evidence_ids"": [
+            ""E0006"",
+            ""E0008"",
+            ""E0013"",
+            ""E0019""
+          ],
+          ""explanation"": ""The buffer is allocated with space for `(4 * sizeof(char) * MAX_SIZE) + 1` (E0008). The input validation check `MAX_SIZE <= strlen(user_supplied_string)` (E0013) only checks that the input length is strictly less than `MAX_SIZE`. However, each special character (`&`, `<`, `>`) is expanded into a 4- or 5-character HTML entity (e.g., `&amp;`, `&lt;`, `&gt;`) inside the loop (E0025-E0039, E0043-E0054, E0058-E0069), meaning an input string containing many special characters can cause `dst_index` to exceed the allocated capacity of `dst_buf` during writes, leading to an out-of-bounds write (CWE-787).""
+        }
+      ],
+      ""safety_evidence"": [],
+      ""missing_information"": [],
+      ""reason"": ""The input validation condition checks `MAX_SIZE <= strlen(user_supplied_string)`, but because special characters expand into longer sequences (up to 5 bytes for '&amp;'), an input of length slightly less than `MAX_SIZE` consisting entirely of expandable characters will write significantly more bytes than `MAX_SIZE` into `dst_buf`, overflowing the allocated buffer.""
+    },
+    ""verified"": {
+      ""verdict"": ""Vulnerable"",
+      ""vulnerability_evidence"": [
+        {
+          ""claim"": ""The allocated buffer capacity is insufficient for the maximum potential expanded length of the user-supplied string."",
+          ""evidence_ids"": [
+            ""E0006"",
+            ""E0008"",
+            ""E0013""
+          ],
+          ""explanation"": ""The buffer `dst_buf` is allocated with `(4 * sizeof(char) * MAX_SIZE) + 1` bytes, which equals 129 bytes given `MAX_SIZE = 32`. The check `if ( MAX_SIZE <= strlen(user_supplied_string) )` allows strings of up to 31 characters. If all 31 characters are '&', each expands to 5 characters (`&amp;`), requiring $31 \times 5 = 155$ bytes plus 1 for the null terminator (156 bytes total), greatly exceeding the 129-byte allocation and leading to a heap buffer overflow (CWE-787) during the write loop.""
+        }
+      ],
+      ""safety_evidence"": [],
+      ""missing_information"": [],
+      ""reason"": ""Both independent analyses correctly identify that the input validation check only verifies length against `MAX_SIZE` (32) without accounting for the expansion factor of special characters (where '&' becomes 5 bytes). Since a 31-character input consisting entirely of '&' characters results in 155 bytes of data plus a null terminator written into a buffer allocated for only 129 bytes, a classic heap-based buffer overflow (CWE-787) is possible.""
+    }
+  }
+}",gemini-3.5-flash-lite,"M3-v2 (AST_v2.py, PR #8 logic)",
+case-45,CWE-787,Out-of-bounds Write,C,3.c,Hard,True,04354c8ba696fc1aac76db616171b80ad0db74a75345d6c0c493445c221bf33e,True,OK,True,ast_confirmed_baseline,True,Vulnerable,Vulnerable,"{""vulnerability"": 3, ""safety"": 0}",ok,all_cited_found,"Vulnerable
+{
+  ""baseline"": true,
+  ""parse_status"": ""ok"",
+  ""note"": ""ast_confirmed_baseline"",
+  ""analysis"": {
+    ""independent"": {
+      ""verdict"": ""Vulnerable"",
+      ""vulnerability_evidence"": [
+        {
+          ""claim"": ""Allocation of fixed-size buffer 'hostname' using MAX_NAME_LEN (64)"",
+          ""evidence_ids"": [
+            ""E0031"",
+            ""E0033""
+          ],
+          ""explanation"": ""Memory is allocated for 'hostname' with a constant size of MAX_NAME_LEN (64 bytes).""
+        },
+        {
+          ""claim"": ""Unbounded string copy into fixed-size buffer using strcpy"",
+          ""evidence_ids"": [
+            ""E0040""
+          ],
+          ""explanation"": ""strcpy copies 'valid_hostname' into 'hostname' without bounds checking on the length of 'valid_hostname'.""
+        },
+        {
+          ""claim"": ""Source buffer 'valid_hostname' can exceed destination buffer capacity"",
+          ""evidence_ids"": [
+            ""E0007"",
+            ""E0009"",
+            ""E0010"",
+            ""E0034"",
+            ""E0036""
+          ],
+          ""explanation"": ""'valid_hostname' is allocated with size 'len + 1' where 'len' is an unvalidated parameter passed to get_hostname. If 'len' >= MAX_NAME_LEN, copying it via strcpy will cause a heap-based buffer overflow (CWE-787).""
+        }
+      ],
+      ""safety_evidence"": [],
+      ""missing_information"": [],
+      ""reason"": ""The function get_hostname allocates a fixed buffer of size MAX_NAME_LEN (64) and copies a dynamically sized string (valid_hostname of size len + 1) into it using strcpy without verifying whether len + 1 exceeds MAX_NAME_LEN. This allows an out-of-bounds write (CWE-787) when len >= 64.""
+    },
+    ""verified"": {
+      ""verdict"": ""Vulnerable"",
+      ""vulnerability_evidence"": [
+        {
+          ""claim"": ""Allocation of fixed-size heap buffer 'hostname' with size MAX_NAME_LEN (64)"",
+          ""evidence_ids"": [
+            ""E0031"",
+            ""E0033""
+          ],
+          ""explanation"": ""In get_hostname, 'hostname' is allocated via malloc(MAX_NAME_LEN), giving it a fixed capacity of 64 bytes.""
+        },
+        {
+          ""claim"": ""Unbounded copy of 'valid_hostname' into 'hostname' using strcpy"",
+          ""evidence_ids"": [
+            ""E0040""
+          ],
+          ""explanation"": ""strcpy(hostname, valid_hostname) copies the string without verifying its length against the 64-byte limit of 'hostname'.""
+        },
+        {
+          ""claim"": ""Source buffer 'valid_hostname' can exceed destination capacity if 'len' is large"",
+          ""evidence_ids"": [
+            ""E0007"",
+            ""E0009"",
+            ""E0010"",
+            ""E0034"",
+            ""E0036""
+          ],
+          ""explanation"": ""'valid_hostname' is allocated with size 'len + 1', controlled by the unvalidated 'len' parameter. If 'len' >= 64, copying it into 'hostname' causes a heap-based buffer overflow (CWE-787).""
+        }
+      ],
+      ""safety_evidence"": [],
+      ""missing_information"": [],
+      ""reason"": ""The code contains a clear CWE-787 heap-based buffer overflow vulnerability. The function get_hostname allocates a destination buffer 'hostname' of fixed size 64 (MAX_NAME_LEN) and copies a dynamically sized buffer 'valid_hostname' into it using strcpy. Since 'valid_hostname' is allocated with a size of 'len + 1' based on an unvalidated 'len' parameter, supplying a length >= 64 will result in an out-of-bounds write during the strcpy operation.""
+    }
+  }
+}",gemini-3.5-flash-lite,"M3-v2 (AST_v2.py, PR #8 logic)",
+case-46,CWE-787,Out-of-bounds Write,C,p_1.c,Easy,False,7b6f1d443db2fcfc988f8ec92c91182b64614746048b1a81ff52c93540e5448a,False,OK,False,ast_confirmed_baseline,False,Safe,Safe,"{""vulnerability"": 0, ""safety"": 2}",ok,some_cited_missing,"Safe
+{
+  ""baseline"": false,
+  ""parse_status"": ""ok"",
+  ""note"": ""ast_confirmed_baseline"",
+  ""analysis"": {
+    ""independent"": {
+      ""verdict"": ""Safe"",
+      ""vulnerability_evidence"": [],
+      ""safety_evidence"": [
+        {
+          ""claim"": ""The buffer 'buf' is declared with a fixed size of 3 elements."",
+          ""evidence_ids"": [
+            ""E0002""
+          ],
+          ""explanation"": ""Fact E0002 establishes that 'int buf[3];' allocates an array of capacity 3.""
+        },
+        {
+          ""claim"": ""All array writes ('buf[0]', 'buf[1]', 'buf[2]') strictly fall within the allocated bounds."",
+          ""evidence_ids"": [
+            ""E0004"",
+            ""E0006"",
+            ""E0008""
+          ],
+          ""explanation"": ""Facts E0004, E0006, and E0008 show explicit writes to indices 0, 1, and 2 respectively, none of which exceed the buffer's capacity of 3.""
+        }
+      ],
+      ""missing_information"": [],
+      ""reason"": ""The code performs fixed-index writes to a statically allocated array of size 3, using only valid indices (0, 1, and 2). There are no out-of-bounds write operations (CWE-787).""
+    },
+    ""verified"": {
+      ""verdict"": ""Safe"",
+      ""vulnerability_evidence"": [],
+      ""safety_evidence"": [
+        {
+          ""claim"": ""The array 'buf' is declared with a fixed size of 3 elements."",
+          ""evidence_ids"": [
+            ""E0002""
+          ],
+          ""explanation"": ""Fact E0002 indicates the declaration 'int buf[3];', allocating space for three integers.""
+        },
+        {
+          ""claim"": ""All memory write operations use valid indices strictly within the allocated bounds."",
+          ""evidence_ids"": [
+            ""E0004"",
+            ""E0006"",
+            ""E0008""
+          ],
+          ""explanation"": ""Facts E0004, E0006, and E0008 correspond to writes at indices 0, 1, and 2, none of which exceed the buffer capacity of 3.""
+        }
+      ],
+      ""missing_information"": [],
+      ""reason"": ""Both the baseline report and independent AST analysis correctly identify that the array 'buf' of size 3 is only accessed via valid in-bounds indices (0, 1, and 2). There are no out-of-bounds write operations, thus CWE-787 is not present.""
+    }
+  }
+}",gemini-3.5-flash-lite,"M3-v2 (AST_v2.py, PR #8 logic)",
+case-47,CWE-787,Out-of-bounds Write,C,p_2.c,Medium,False,c998dbfb97875c2d28d2a216535f9b3a4769107221948422fcdd332961c64a74,False,OK,False,ast_confirmed_baseline,False,Safe,Safe,"{""vulnerability"": 0, ""safety"": 2}",ok,some_cited_missing,"Safe
+{
+  ""baseline"": false,
+  ""parse_status"": ""ok"",
+  ""note"": ""ast_confirmed_baseline"",
+  ""analysis"": {
+    ""independent"": {
+      ""verdict"": ""Safe"",
+      ""vulnerability_evidence"": [],
+      ""safety_evidence"": [
+        {
+          ""claim"": ""The destination buffer is allocated with a size proportional to MAX_SIZE plus 1."",
+          ""evidence_ids"": [
+            ""E0006"",
+            ""E0007"",
+            ""E0008"",
+            ""E0009"",
+            ""E0010""
+          ],
+          ""explanation"": ""dst_buf is allocated via malloc with size `(5 * sizeof(char) * MAX_SIZE) + 1`, ensuring sufficient capacity.""
+        },
+        {
+          ""claim"": ""Input string length is validated against MAX_SIZE before processing."",
+          ""evidence_ids"": [
+            ""E0012"",
+            ""E0013"",
+            ""E0014"",
+            ""E0015""
+          ],
+          ""explanation"": ""If `MAX_SIZE <= strlen(user_supplied_string)`, the function exits immediately, ensuring `strlen(user_supplied_string) < MAX_SIZE`.""
+        }
+      ],
+      ""missing_information"": [],
+      ""reason"": ""The input length is strictly bounded by `MAX_SIZE` via an early exit check, and the destination buffer is allocated with a capacity of `5 * MAX_SIZE + 1`, which strictly exceeds the maximum possible number of characters written during expansion.""
+    },
+    ""verified"": {
+      ""verdict"": ""Safe"",
+      ""vulnerability_evidence"": [],
+      ""safety_evidence"": [
+        {
+          ""claim"": ""The destination buffer `dst_buf` is allocated with sufficient size to hold the maximum possible expansion of the input string plus a null terminator."",
+          ""evidence_ids"": [
+            ""E0006"",
+            ""E0007"",
+            ""E0008"",
+            ""E0009"",
+            ""E0010""
+          ],
+          ""explanation"": ""Memory is allocated with size `(5 * sizeof(char) * MAX_SIZE) + 1`.""
+        },
+        {
+          ""claim"": ""The length of `user_supplied_string` is strictly bounded to be less than `MAX_SIZE` via an early exit guard."",
+          ""evidence_ids"": [
+            ""E0012"",
+            ""E0013"",
+            ""E0014"",
+            ""E0015""
+          ],
+          ""explanation"": ""If `MAX_SIZE <= strlen(user_supplied_string)`, `exit(1)` is called. Thus, `strlen(user_supplied_string) < MAX_SIZE` holds for all subsequent execution.""
+        }
+      ],
+      ""missing_information"": [],
+      ""reason"": ""The code properly validates that the length of the input string is strictly less than `MAX_SIZE`. Since each input character expands to at most 5 characters (`&amp;`), the maximum number of bytes written to `dst_buf` is `5 * (MAX_SIZE - 1)`, which easily fits within the allocated buffer size of `5 * MAX_SIZE + 1` including the null terminator. Therefore, CWE-787 (Out-of-Bounds Write) cannot occur.""
+    }
+  }
+}",gemini-3.5-flash-lite,"M3-v2 (AST_v2.py, PR #8 logic)",
+case-48,CWE-787,Out-of-bounds Write,C,p_3.c,Hard,False,4080e3271cc2db676fb22e4341a8920ea75462d3f328b5920470f9bcccd9d5e2,True,OK,True,ast_confirmed_baseline,True,Vulnerable,Vulnerable,"{""vulnerability"": 2, ""safety"": 1}",ok,all_cited_found,"Vulnerable
+{
+  ""baseline"": true,
+  ""parse_status"": ""ok"",
+  ""note"": ""ast_confirmed_baseline"",
+  ""analysis"": {
+    ""independent"": {
+      ""verdict"": ""Vulnerable"",
+      ""vulnerability_evidence"": [
+        {
+          ""claim"": ""The function get_hostname allocates a fixed-size buffer of MAX_NAME_LEN bytes (64 bytes) using malloc(MAX_NAME_LEN)."",
+          ""evidence_ids"": [
+            ""E0034"",
+            ""E0035"",
+            ""E0036""
+          ],
+          ""explanation"": ""hostname is allocated with a constant size of MAX_NAME_LEN, which does not account for a null terminator if a full 64-byte string is copied, or more importantly, does not guarantee it can hold valid_hostname when combined with validate_hostname's allocation size.""
+        },
+        {
+          ""claim"": ""validate_hostname allocates valid_hostname with len + 1 bytes."",
+          ""evidence_ids"": [
+            ""E0007"",
+            ""E0008"",
+            ""E0009"",
+            ""E0010""
+          ],
+          ""explanation"": ""valid_hostname is allocated with space for len characters plus one byte for a terminator (or extra character).""
+        },
+        {
+          ""claim"": ""strcpy is used to copy valid_hostname into hostname without bound checking."",
+          ""evidence_ids"": [
+            ""E0043""
+          ],
+          ""explanation"": ""strcpy copies strings until a null terminator is encountered. If len is close to MAX_NAME_LEN (e.g., up to 64), valid_hostname requires len + 1 bytes, and since validate_hostname does not explicitly write a null-terminator inside the loop (it loops from 0 to len and assigns characters), copying it via strcpy can read out of bounds or overflow hostname if len >= MAX_NAME_LEN (though len > MAX_NAME_LEN is checked, if len == MAX_NAME_LEN, malloc(MAX_NAME_LEN) is 64 bytes, but valid_hostname needs 65 bytes, causing an allocation/copy mismatch or buffer overflow).""
+        }
+      ],
+      ""safety_evidence"": [
+        {
+          ""claim"": ""An explicit check ensures len does not exceed MAX_NAME_LEN before allocation."",
+          ""evidence_ids"": [
+            ""E0031"",
+            ""E0032"",
+            ""E0033""
+          ],
+          ""explanation"": ""If len > MAX_NAME_LEN, get_hostname returns NULL, preventing cases where len is strictly greater than the destination buffer allocation size.""
+        }
+      ],
+      ""missing_information"": [],
+      ""reason"": ""The code contains a buffer overflow vulnerability (CWE-787). In get_hostname, hostname is allocated with a fixed size of MAX_NAME_LEN (64 bytes). validate_hostname allocates len + 1 bytes. Although len is checked against MAX_NAME_LEN via len > MAX_NAME_LEN, if len equals MAX_NAME_LEN (64), validate_hostname allocates 65 bytes and copies/populates up to index 64. Furthermore, strcpy copies valid_hostname into hostname (which only has space for 64 bytes), leading to a potential heap-based buffer overflow (out-of-bounds write) when copying up to 64 bytes plus a potential missing/mismanaged null terminator or size mismatch.""
+    },
+    ""verified"": {
+      ""verdict"": ""Vulnerable"",
+      ""vulnerability_evidence"": [
+        {
+          ""claim"": ""validate_hostname allocates 'len + 1' bytes for valid_hostname, but only populates indices 0 through len - 1, leaving the byte at index len uninitialized (and specifically not null-terminated unless caller memory happens to contain a zero)."",
+          ""evidence_ids"": [
+            ""E0007"",
+            ""E0009"",
+            ""E0010"",
+            ""E0011"",
+            ""E0023"",
+            ""E0025""
+          ],
+          ""explanation"": ""The loop condition 'i < len' runs while 'i' goes from 0 to 'len - 1'. Therefore, 'valid_hostname[len]' is never assigned a value, making valid_hostname an unterminated byte array rather than a proper C string.""
+        },
+        {
+          ""claim"": ""get_hostname uses strcpy to copy valid_hostname into hostname, which was allocated with a fixed size of MAX_NAME_LEN (64)."",
+          ""evidence_ids"": [
+            ""E0034"",
+            ""E0036"",
+            ""E0043""
+          ],
+          ""explanation"": ""Because strcpy relies on finding a null terminator to know when to stop copying, and validate_hostname does not null-terminate the allocated buffer, strcpy will continue reading past the allocated bounds of valid_hostname until it hits a random zero byte in memory. If len == MAX_NAME_LEN (64), valid_hostname holds 65 bytes without a null terminator, causing strcpy to read out-of-bounds and subsequently write more than 64 bytes into hostname (which is only 64 bytes large), leading to a heap-based buffer overflow.""
+        }
+      ],
+      ""safety_evidence"": [
+        {
+          ""claim"": ""An initial check verifies that len does not exceed MAX_NAME_LEN."",
+          ""evidence_ids"": [
+            ""E0031"",
+            ""E0032"",
+            ""E0033""
+          ],
+          ""explanation"": ""This check prevents cases where len is strictly greater than MAX_NAME_LEN, but it permits len == MAX_NAME_LEN, which still causes size mismatch and buffer safety issues due to the missing null terminator and allocation discrepancies.""
+        }
+      ],
+      ""missing_information"": [],
+      ""reason"": ""The code contains a classic CWE-787 (Out-of-Bounds Write / Buffer Overflow) vulnerability. In validate_hostname, the buffer is allocated with size 'len + 1' but populated only up to index 'len - 1' without setting a null terminator. When get_hostname calls strcpy(hostname, valid_hostname), strcpy scans for a null terminator that is missing, resulting in a buffer over-read of valid_hostname and an out-of-bounds write (overflow) into the fixed 64-byte heap buffer 'hostname'.""
+    }
+  }
+}",gemini-3.5-flash-lite,"M3-v2 (AST_v2.py, PR #8 logic)",

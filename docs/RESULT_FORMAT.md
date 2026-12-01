@@ -15,7 +15,7 @@
 | `<Prefix>_model` | 사용 모델 (공통 baseline과 같아야 함) |
 | `<Prefix>_reply` | 원응답 (사례 분석용) |
 
-현재 Prefix: `Baseline`, `M1_G4R`, `M1_S1R`, `Method2`, `Method2b`, `Method3`.
+현재 Prefix: `Baseline`, `M1_G4R`, `M1_S1R`, `Method2`, `Method2b`, `Method3`, `Method3b`.
 
 ## 새 기법 추가
 

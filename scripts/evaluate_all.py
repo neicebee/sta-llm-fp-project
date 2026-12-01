@@ -28,6 +28,7 @@ METHODS = [
     ("M2 LLM re-verification", R / "m2_llm_verification" / "m2_result.csv", "Method2_pred", "Method2_status", "OK"),
     ("M2b CWE-targeted re-verification", R / "m2_llm_verification" / "m2b_result.csv", "Method2b_pred", "Method2b_status", "OK"),
     ("M3 AST verification", R / "m3_ast_verification" / "m3_result.csv", "Method3_pred", "Method3_status", "OK"),
+    ("M3b AST verification v2", R / "m3_ast_verification" / "m3b_result.csv", "Method3b_pred", "Method3b_status", "OK"),
 ]
 
 
