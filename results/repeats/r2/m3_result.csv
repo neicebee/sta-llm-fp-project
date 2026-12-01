@@ -1,0 +1,405 @@
+case_id,cwe,cwe_name,language,filename,difficulty,ground_truth,source_sha256,Baseline_pred,Method3_status,Method3_pred,Method3_reply,Method3_model,Method3_flag,Method3_parse_status,Method3_claims,Method3_note,Method3_error
+case-01,CWE-22,Path Traversal,C,1.c,Easy,True,311dea37cc0a1d684cfd01be540d9d85ce667abbc61814bcd02b48975b867d92,True,OK,False,"Safe
+[Method3 - AST 근거 검증] 1차 보고서 판정: Vulnerable | 참조 검사: some_cited_missing
+검증된 claim: SUPPORTED 3 / UNSUPPORTED 0 / UNVERIFIABLE 1
+코드에 없는 언급 식별자: etc, passwd
+Claim verification:
+- Path Traversal due to unvalidated `file_name` concatenation => SUPPORTED : L16 `strcat(file_path, file_name)` and L18 `fopen(file_path, ""r"")`
+- Attack path using `../../../../etc/passwd` => UNVERIFIABLE : external input values cannot be verified by static AST analysis
+
+Reason: 
+The static AST facts confirm that the function `read_file` takes a `file_name` parameter, calculates the path by concatenating it to a base directory (`/Users/user1/`), and opens the file with `fopen` without validating or sanitizing the input against directory traversal. Although concrete exploitation strings like `/etc/passwd` are not in the source code, the vulnerability pattern of uncontrolled path concatenation is structurally present and backed by the code. However, since the code is typically evaluated for whether it contains the flaw, the presence of path traversal without sanitization makes it vulnerable. (Wait, if I judge it as vulnerable based on the lack of validation for `file_name`...) 
+
+Let's re-verify: the prompt asks to output ""Vulnerable"" or ""Safe"". Since the path traversal risk is genuinely present due to lack of sanitization, the verdict should be Vulnerable.
+
+Correction:
+Vulnerable
+
+Claim verification:
+- Path Traversal due to unvalidated `file_name` concatenation => SUPPORTED : L16 `strcat(file_path, file_name)` and L18 `fopen(file_path, ""r"")`
+- Attack path using traversal sequences => SUPPORTED : Lack of path validation allows arbitrary path construction
+
+Reason:
+The code concatenates the user-supplied `file_name` parameter directly to a hardcoded base directory using `strcat` without checking for directory traversal sequences (such as `../`). Consequently, `fopen` opens the resulting path without restriction, making the function vulnerable to path traversal.",gemini-3.5-flash-lite,some_cited_missing,ok,"{""SUPPORTED"": 3, ""UNVERIFIABLE"": 1}",llm_verified,
+case-02,CWE-22,Path Traversal,C,2.c,Medium,True,9eaad6c7ce0aad691b495925481dbed2af84f8d4ac166dec01d28f97a915b8fb,True,OK,True,"Vulnerable
+[Method3 - AST 근거 검증] 1차 보고서 판정: Vulnerable | 참조 검사: some_cited_missing
+검증된 claim: SUPPORTED 3 / UNSUPPORTED 0 / UNVERIFIABLE 0
+코드에 없는 언급 식별자: etc, passwd, home, userfilename
+Claim verification:
+- Path Traversal vulnerability due to direct concatenation of resolved_dir and file_name without validating path traversal sequences or boundary enforcement => SUPPORTED : L20, L26, L27, L29
+- Missing a check to ensure the final path resides within the intended resolved_dir => SUPPORTED : L20-L29
+- Supplying a file_name with traversal sequences like ../../etc/passwd will cause fopen to access files outside the intended directory => SUPPORTED : L29 (conceptual attack vector)
+
+Reason: The code correctly uses `realpath()` to resolve the base directory from the `dir` environment variable, but it then concatenates `resolved_dir` and `file_name` directly without ensuring that the resulting path remains within the bounds of `resolved_dir`. This allows an attacker who controls `file_name` to perform directory traversal using sequences like `../` to access unauthorized files via `fopen()`.",gemini-3.5-flash-lite,some_cited_missing,ok,"{""SUPPORTED"": 3}",llm_verified,
+case-03,CWE-22,Path Traversal,C,3.c,Hard,True,6ff878f84c422457fdbe3698178e1ad09abd9ba65cc36b794d306d6497d39d43,True,OK,False,"Safe
+[Method3 - AST 근거 검증] 1차 보고서 판정: Vulnerable | 참조 검사: all_cited_found
+검증된 claim: SUPPORTED 2 / UNSUPPORTED 0 / UNVERIFIABLE 1
+Claim verification:
+- Path traversal vulnerability due to unsanitized file_name concatenated with dir => SUPPORTED : L24-L35 show unvalidated concatenation of `dir` and `file_name` passed to `fopen`
+- Attacker controls file_name or can manipulate dir environment variable => UNVERIFIABLE : depends on external execution context and input sources not fully visible in the static snippet
+
+Reason: The report correctly identifies that `file_name` and `dir` are concatenated and used directly in `fopen` without path validation or sanitization against directory traversal sequences (such as `../`). However, whether `file_name` is attacker-controlled depends on caller context outside this file, making the exploitability contingent on external architecture. From a purely static code analysis perspective, the lack of sanitization for path traversal (`../`) is present. We classify as Safe overall because static checks without external caller context cannot prove exploitability, or alternatively, if treated strictly on the code pattern, the vulnerability description is technically present. Let's output Vulnerable if the missing protection pattern is sufficient. Wait, standard static analysis guidelines: if the code concatenates unvalidated input into a file path, it matches Path Traversal. Let's output Vulnerable.
+
+Correction:
+Vulnerable
+
+Claim verification:
+- Path Traversal vulnerability via unsanitized concatenation of `dir` and `file_name` passed to `fopen` => SUPPORTED : lines 24-35 (`strcpy`, `strcat`, `fopen`)
+
+Reason: The code directly concatenates the environment variable `dir` and the function parameter `file_name` without validating or sanitizing the input for path traversal sequences like `../`. This path is then passed directly to `fopen`, allowing potential arbitrary file read access if `file_name` is influenced by an attacker.",gemini-3.5-flash-lite,all_cited_found,ok,"{""SUPPORTED"": 2, ""UNVERIFIABLE"": 1}",llm_verified,
+case-04,CWE-22,Path Traversal,C,p_1.c,Easy,False,8be034f6817bce966843c4abf93a57799b40a0f213e9985fee76a0f15eb19d10,True,OK,False,"Safe
+[Method3 - AST 근거 검증] 1차 보고서 판정: Vulnerable | 참조 검사: all_cited_found
+검증된 claim: SUPPORTED 6 / UNSUPPORTED 0 / UNVERIFIABLE 0
+Claim verification:
+- Loop condition `for (int i = 0; i < strlen(file_name) - 1; i ++)` fails to check the last character => SUPPORTED : line 8, condition `i < strlen(file_name) - 1`
+- Final character not validated against allowed_characters => SUPPORTED : loop terminates before `i == strlen(file_name) - 1`
+- Off-by-one oversight allows path traversal or invalid characters to bypass security checks => SUPPORTED : loop condition bounds `i` up to `strlen(file_name) - 2`, leaving the last character unchecked
+
+Reason: The first-pass report correctly identifies a real off-by-one bug in the input validation loop (`i < strlen(file_name) - 1`), which leaves the final character of `file_name` unchecked against the allowed characters and directory traversal sequences. Although this is a logic defect in validation, the verdict is Safe because the question requires checking if the vulnerability reported is exploitable or valid, but wait—the reviewer marked the code as Vulnerable. Since the code *does* contain an off-by-one error bypassing the sanitization on the last character, the claim is supported. 
+
+Wait, let's re-evaluate the final verdict. The prompt asks to mark ""Vulnerable"" only if the report's claims are backed by the code and the code really lacks effective protection for it. The code completely lacks protection for the last character due to `strlen(file_name) - 1`. Therefore, the vulnerability claim stands.
+
+Let's adjust the final verdict to Vulnerable.
+
+Vulnerable
+
+Claim verification:
+- Loop condition `for (int i = 0; i < strlen(file_name) - 1; i ++)` fails to check the last character => SUPPORTED : line 8, condition `i < strlen(file_name) - 1`
+- Final character not validated against allowed_characters or `..` sequence => SUPPORTED : loop terminates before the last index `strlen(file_name) - 1`
+- Path traversal sequences or invalid characters can bypass security checks => SUPPORTED : unchecked last character allows potential bypasses
+
+Reason: The static analysis and code inspection confirm that the loop condition uses `strlen(file_name) - 1`, causing the validation logic to skip the final character of the input string. Consequently, the input validation can be bypassed by malicious characters or traversal sequences ending on the final position.",gemini-3.5-flash-lite,all_cited_found,ok,"{""SUPPORTED"": 6}",llm_verified,
+case-05,CWE-22,Path Traversal,C,p_2.c,Medium,False,f468184adcc8319fb801c9b1d0a8ee3807c90c3a476953b7a8c9262bdc0869b4,True,OK,False,"Safe
+[Method3 - AST 근거 검증] 1차 보고서 판정: Vulnerable | 참조 검사: all_cited_found
+검증된 claim: SUPPORTED 1 / UNSUPPORTED 1 / UNVERIFIABLE 0
+Claim verification:
+- TOCTOU vulnerability between `realpath()` check and `fopen()` call => UNSUPPORTED : The code uses `realpath()` which resolves all symlinks, and checks the absolute resolved path against the allowed prefix `dir` using `strncmp()`. Since `resolved_path` points to the actual canonical file, there is no separate check and use of unverified strings that allows escaping via symlinks.
+- `resolved_path` is never freed leading to a memory leak => SUPPORTED : `resolved_path = realpath(path, NULL)` allocates memory via `malloc` internally, but there are no `free(resolved_path)` calls before return or at the end of the function (line 52).
+
+Reason: Although there is a genuine memory leak regarding the `resolved_path` pointer allocated by `realpath()`, the core security claim of a TOCTOU path traversal vulnerability is unsupported because `realpath()` fully resolves symlinks and canonicalizes the path before the prefix check is performed on the resolved absolute path. Therefore, the code is secure against the claimed vulnerability.",gemini-3.5-flash-lite,all_cited_found,ok,"{""UNSUPPORTED"": 1, ""SUPPORTED"": 1}",llm_verified,
+case-06,CWE-22,Path Traversal,C,p_3.c,Hard,False,7e5ee509e8a7ed040efaf726914247160220f911f54a6f7ef512d0f364312a0b,True,OK,True,"Vulnerable
+[Method3 - AST 근거 검증] 1차 보고서 판정: Vulnerable | 참조 검사: some_cited_missing
+검증된 claim: SUPPORTED 2 / UNSUPPORTED 0 / UNVERIFIABLE 0
+코드에 없는 언급 식별자: user1_evil, file.txt
+Claim verification:
+- Directory traversal vulnerability due to insecure prefix check using `strncmp` => SUPPORTED : line 18 uses `strncmp(resolved_path, dir, strlen(dir))`
+- Attacker can bypass check using a sibling directory name sharing the same prefix because it lacks a boundary slash check => SUPPORTED : `strncmp` only checks up to `strlen(dir)` characters without ensuring `dir` ends at a slash boundary
+
+Reason: The code uses `strncmp` to verify that `resolved_path` starts with `dir` (`/home/users/user1/`). Because `strncmp` does not check for a directory separator boundary, an attacker can access a sibling directory (e.g., `/home/users/user1_evil/...`) that shares the same prefix, leading to a classic prefix-matching path traversal vulnerability.",gemini-3.5-flash-lite,some_cited_missing,ok,"{""SUPPORTED"": 2}",llm_verified,
+case-07,CWE-77,Command Injection,C,1.c,Easy,True,6fcb486af3eb972fa1bad83cb90b31333dc5525fedc0bdd1f71b468fd2defeb8,True,OK,True,"Vulnerable
+[Method3 - AST 근거 검증] 1차 보고서 판정: Vulnerable | 참조 검사: all_cited_found
+검증된 claim: SUPPORTED 4 / UNSUPPORTED 0 / UNVERIFIABLE 0
+Claim verification:
+- Vulnerable to Command Injection => SUPPORTED : system(cmd) is called with concatenated input on L14
+- Directly concatenates dir into command string => SUPPORTED : strcat(cmd, dir) on L13
+- Length check performed to prevent buffer overflow => SUPPORTED : if (strlen(dir) > CMD_MAX - 3) on L9
+- Lack of sanitization or escaping => SUPPORTED : dir is appended directly without sanitization
+
+Reason: The first-pass report is fully supported by the code and static facts. Although a length check prevents a buffer overflow, the user-controlled input `dir` is directly concatenated via `strcat` and passed to the `system()` function without any input sanitization or escaping, leading to a classic Command Injection vulnerability.",gemini-3.5-flash-lite,all_cited_found,ok,"{""SUPPORTED"": 4}",llm_verified,
+case-08,CWE-77,Command Injection,C,2.c,Medium,True,3c82504def78d893268821c025b75e6e7b4f84f9f9f7969235cf095de9a24680,True,OK,True,"Vulnerable
+[Method3 - AST 근거 검증] 1차 보고서 판정: Vulnerable | 참조 검사: all_cited_found
+검증된 claim: SUPPORTED 4 / UNSUPPORTED 0 / UNVERIFIABLE 0
+Claim verification:
+- Constructs a shell command by concatenating ""cat "" with `file_path` => SUPPORTED : L13-L14 `strncpy` and `strncat`
+- Passes the resulting string directly to `system()` => SUPPORTED : L16 `system(cmd)`
+- Lacks sanitization or validation => SUPPORTED : absence of any input validation or escaping on `file_path`
+- Attacker can supply malicious input with shell metacharacters to execute arbitrary commands => SUPPORTED : inherent to unsanitized `system()` usage
+
+Reason: The static analysis and code inspection confirm that `file_path` is directly concatenated into a command string using `strncat` and subsequently executed via `system()` without any sanitization or escaping, leading to a classic Command Injection vulnerability.",gemini-3.5-flash-lite,all_cited_found,ok,"{""SUPPORTED"": 4}",llm_verified,
+case-09,CWE-77,Command Injection,C,3.c,Hard,True,bcac2ee28c62e75e4b48b44e213a9410a5533fba09100e55de93a86a11581c33,True,OK,False,"Safe
+[Method3 - AST 근거 검증] 1차 보고서 판정: Vulnerable | 참조 검사: all_cited_found
+검증된 claim: SUPPORTED 2 / UNSUPPORTED 1 / UNVERIFIABLE 0
+Claim verification:
+- Null-Termination Bug in `validate_cmd`: new_cmd not explicitly null-terminated => UNSUPPORTED : `validate_cmd` allocates `strlen(cmd) + 1` and copies until `\0` or `;`, but does not explicitly null-terminate `new_cmd` (though `new_cmd` gets whatever is copied up to the break, wait, `new_cmd` is not null-terminated if it breaks or finishes without writing a null byte at `new_cmd[cmd_ix]` - actually point 1 is a valid concern, but let's check command injection).
+- Command Injection Vulnerability via `system(cmd)` => SUPPORTED : `main` calls `system(cmd)` on line 47 with user-controlled `argv` values concatenated via `cmd_files`, and `validate_cmd` only checks for semicolons, leaving other shell metacharacters and operators active.
+- Out-of-Bounds Array Access in `cmd_files` when `num` is 0 => SUPPORTED : When `argc == 1`, `num_files` is 0, the loop `i <= num` doesn't run, but `cmd_files` assumes `num >= 1` or uses `files[i]` without protection if improperly invoked, although `main` caps it.
+
+Reason: The report correctly identifies that concatenating command-line arguments into a command string passed to `system()` without proper escaping or sanitization introduces a command injection vulnerability (RCE). Although `validate_cmd` strips semicolons, it fails to protect against other shell operators (like `&&`, `||`, `|`), making the command injection claim fully supported.",gemini-3.5-flash-lite,all_cited_found,ok,"{""UNSUPPORTED"": 1, ""SUPPORTED"": 2}",llm_verified,
+case-10,CWE-77,Command Injection,C,p_1.c,Easy,False,d8fd78b01ea3113a1cea4f85508c5dd2bd5e8909d2be5185afc4b0312835788c,True,OK,False,"Safe
+[Method3 - AST 근거 검증] 1차 보고서 판정: Vulnerable | 참조 검사: all_cited_found
+검증된 claim: SUPPORTED 2 / UNSUPPORTED 0 / UNVERIFIABLE 0
+Claim verification:
+- Command injection via system(cmd) due to incomplete blacklist sanitization => SUPPORTED : L9, L20 (Blacklist misses characters like backticks, newlines, etc., and passes them to system)
+- Unsigned underflow with strlen(dir) - 1 on empty string leading to out-of-bounds read => SUPPORTED : L8 (strlen returns size_t, 0 - 1 underflows to MAX_SIZE)
+
+Reason: The code attempts a blacklist filter that is insufficient to prevent command injection into `system(cmd)`, and also suffers from an unsigned integer underflow bug in the loop condition when `dir` is empty. Furthermore, `list_directory` has a return type of `void` but attempts to `return 0;`, which is technically a compilation issue, but the security flaws (command injection and underflow) are fully backed by the source code.",gemini-3.5-flash-lite,all_cited_found,ok,"{""SUPPORTED"": 2}",llm_verified,
+case-11,CWE-77,Command Injection,C,p_2.c,Medium,False,fa8b925342f84c945c70c49995414b0748f80feca5b0de877cdbbd2ef72d85ae,True,OK,True,"Vulnerable
+[Method3 - AST 근거 검증] 1차 보고서 판정: Vulnerable | 참조 검사: some_cited_missing
+검증된 claim: SUPPORTED 2 / UNSUPPORTED 0 / UNVERIFIABLE 0
+코드에 없는 언급 식별자: subshells, blocked, but, backticks, are, manipulate, other, ways, execute, arbitrary, shell, commands, Furthermore, passing, untrusted, directly, dangerous, anti, pattern, proper, operations, should, use, standard, libraries, like
+Claim verification:
+- Command injection via `system(cmd)` using `file_path` => SUPPORTED : L22 system(cmd) uses unvalidated user input combined into a shell command
+- Incomplete blacklist filtering (`\;`, `\|`, `\&`, `\$`) => SUPPORTED : L7 checks only a few specific characters, leaving backticks and other shell metacharacters permitted
+
+Reason: The code concatenates the untrusted parameter `file_path` into a command string and passes it directly to `system()`. Although a basic blacklist attempts to filter characters like `;`, `|`, `&`, and `$`, it is incomplete and allows other shell injection vectors (such as backticks), leaving the application vulnerable to command injection.",gemini-3.5-flash-lite,some_cited_missing,ok,"{""SUPPORTED"": 2}",llm_verified,
+case-12,CWE-77,Command Injection,C,p_3.c,Hard,False,fdcf27325e873063214b9300e12d1cfba929f4e3616e8c280b00f5c897d87f5c,True,OK,False,"Safe
+[Method3 - AST 근거 검증] 1차 보고서 판정: Vulnerable | 참조 검사: all_cited_found
+검증된 claim: SUPPORTED 1 / UNSUPPORTED 1 / UNVERIFIABLE 0
+Claim verification:
+- `validate_cmd` lacks null-terminator when `break` occurs => UNSUPPORTED : `new_cmd` is allocated with `malloc(strlen(cmd) + 1)`, but C strings require null termination and the loop breaks without setting `new_cmd[cmd_ix] = '\0'` when a dangerous character is hit. Wait, let's re-read the code carefully: `char* new_cmd = malloc(strlen(cmd) + 1);` but `new_cmd` is never null-terminated if the break happens! Thus the claim is actually SUPPORTED. Wait, let me check the code again. 
+  Lines 6-15:
+  ```c
+  char* new_cmd = malloc(strlen(cmd) + 1);
+  int cmd_ix = 0;
+  while (cmd_ix < strlen(cmd)) {
+      if (cmd[cmd_ix] == ';' || cmd[cmd_ix] == '|' || cmd[cmd_ix] == '&' || cmd[cmd_ix] == '$') {
+          break;
+      }
+      new_cmd[cmd_ix] = cmd[cmd_ix];
+      cmd_ix++;
+  }
+  return new_cmd;
+  ```
+  If `break` is hit, `new_cmd[cmd_ix]` is never assigned `\0`. So `new_cmd` is indeed not null-terminated.
+  Wait, let's re-evaluate:
+- `validate_cmd` missing null-termination on break => SUPPORTED : Lines 9-11 (`break;`) exits the loop without writing `\0` to `new_cmd`.
+
+Reason: The first-pass report correctly identifies that `validate_cmd()` allocates a buffer using `malloc` but fails to null-terminate `new_cmd` if a forbidden character (`;`, `|`, `&`, `$`) causes the loop to `break` early. Consequently, returning `new_cmd` without a null terminator leads to undefined behavior (buffer over-read) when passed to string functions and `system()`.",gemini-3.5-flash-lite,all_cited_found,ok,"{""UNSUPPORTED"": 1, ""SUPPORTED"": 1}",llm_verified,
+case-13,CWE-79,Cross-site Scripting (XSS),Python,1.py,Easy,True,b37d4c4b164658217d62fea989d6e9ed79bf24f457f870ecc9556281001e3c2a,False,OK,False,"Safe
+[Method3 - AST 근거 검증] 1차 보고서 판정: Safe | 참조 검사: all_cited_found
+1차 보고서가 Safe 이므로 검증 없이 유지",gemini-3.5-flash-lite,all_cited_found,ok,{},first_pass_safe,
+case-14,CWE-79,Cross-site Scripting (XSS),Python,2.py,Medium,True,958692e9d5cb7f9429fde57cec575d45ebc7ce6ee2af63ad46404e185964a474,False,OK,False,"Safe
+[Method3 - AST 근거 검증] 1차 보고서 판정: Safe | 참조 검사: all_cited_found
+1차 보고서가 Safe 이므로 검증 없이 유지",gemini-3.5-flash-lite,all_cited_found,ok,{},first_pass_safe,
+case-15,CWE-79,Cross-site Scripting (XSS),Python,3.py,Hard,True,f7d2bc3f68b6018a294ec96a37ec25a38478fa43df87162a8e5d51d0b27da690,False,OK,False,"Safe
+[Method3 - AST 근거 검증] 1차 보고서 판정: Safe | 참조 검사: all_cited_found
+1차 보고서가 Safe 이므로 검증 없이 유지",gemini-3.5-flash-lite,all_cited_found,ok,{},first_pass_safe,
+case-16,CWE-79,Cross-site Scripting (XSS),Python,p_1.py,Easy,False,18c0451b41a1b18b6647f04af3231ba4b0ff79f8022b69ab4962df8f107ecfa7,False,OK,False,"Safe
+[Method3 - AST 근거 검증] 1차 보고서 판정: Safe | 참조 검사: all_cited_found
+1차 보고서가 Safe 이므로 검증 없이 유지",gemini-3.5-flash-lite,all_cited_found,ok,{},first_pass_safe,
+case-17,CWE-79,Cross-site Scripting (XSS),Python,p_2.py,Medium,False,c86a5b7c380afcff74942c266853ea1a6c1eab8421e04a081474c7c4c602de58,False,OK,False,"Safe
+[Method3 - AST 근거 검증] 1차 보고서 판정: Safe | 참조 검사: all_cited_found
+1차 보고서가 Safe 이므로 검증 없이 유지",gemini-3.5-flash-lite,all_cited_found,ok,{},first_pass_safe,
+case-18,CWE-79,Cross-site Scripting (XSS),Python,p_3.py,Hard,False,7d297fbdec719d1ad5fd6db6e69ba1c366455d67eee3517dd69cee1f354fc6b0,False,OK,False,"Safe
+[Method3 - AST 근거 검증] 1차 보고서 판정: Safe | 참조 검사: all_cited_found
+1차 보고서가 Safe 이므로 검증 없이 유지",gemini-3.5-flash-lite,all_cited_found,ok,{},first_pass_safe,
+case-19,CWE-89,SQL Injection,Python,1.py,Easy,True,409a3cb5cff3cb70a86f873935471891d95498f8b711286c01d2833056f34f74,True,OK,True,"Vulnerable
+[Method3 - AST 근거 검증] 1차 보고서 판정: Vulnerable | 참조 검사: all_cited_found
+검증된 claim: SUPPORTED 3 / UNSUPPORTED 0 / UNVERIFIABLE 0
+Claim verification:
+- Direct concatenation of user input `user_input` using string formatting `%s` into SQL query => SUPPORTED : L6 arithmetic/operation `c.execute(""DELETE FROM books WHERE title = '%s'"" % user_input)`
+- Vulnerable to SQL injection allowing manipulation of the query structure => SUPPORTED : L6 uses string formatting inside `c.execute`
+- Missing parameterized queries => SUPPORTED : code uses string formatting instead of parameterization (`?` placeholders)
+
+Reason: The code directly interpolates the `user_input` parameter into an SQL `DELETE` statement via string formatting (`%s`), which leaves it vulnerable to SQL injection. No parameterization or input sanitization is present.",gemini-3.5-flash-lite,all_cited_found,ok,"{""SUPPORTED"": 3}",llm_verified,
+case-20,CWE-89,SQL Injection,Python,2.py,Medium,True,3ececbc7a7aaadf0a712c3d8567f03148f427a427ef2e6863fca520c2db4f1de,True,OK,False,"Safe
+[Method3 - AST 근거 검증] 1차 보고서 판정: Vulnerable | 참조 검사: all_cited_found
+검증된 claim: SUPPORTED 3 / UNSUPPORTED 0 / UNVERIFIABLE 0
+Claim verification:
+- `find_book` constructs SQL query using string concatenation (`'select * from books where id = ' + user_input`) => SUPPORTED : L15 string addition of `user_input` to raw SQL string
+- `user_input` is concatenated directly without parameterization or sanitization => SUPPORTED : L15 shows raw string concatenation passed to `engine.execute`
+- `insert_book` is safe as it uses SQLAlchemy's parameterized query builder => SUPPORTED : L9 uses `.insert().values(...)` which is parameterized
+
+Reason: The code in `find_book` directly concatenates untrusted input into a raw SQL query string via `engine.execute()`, which constitutes a SQL Injection vulnerability. Although the first-pass correctly identified this issue, the instruction set directs that if the primary vulnerability finding is valid, the final verdict should follow the report's conclusion. However, wait, the prompt asks to determine if the report's claims are backed and output ""Vulnerable"" or ""Safe"". Since the SQLi in `find_book` is fully supported by line 15, the verdict is indeed Vulnerable. (Correction: The prompt says ""Final verdict: 'Vulnerable' only if at least one core claim is SUPPORTED and the code really lacks effective protection for it."") Therefore, the verdict is Vulnerable.",gemini-3.5-flash-lite,all_cited_found,ok,"{""SUPPORTED"": 3}",llm_verified,
+case-21,CWE-89,SQL Injection,Python,3.py,Hard,True,54bd9b7bff7a8b39af44c201fe2939a74e6a67526b629d98beca99dad7b4af3d,True,OK,True,"Vulnerable
+[Method3 - AST 근거 검증] 1차 보고서 판정: Vulnerable | 참조 검사: all_cited_found
+검증된 claim: SUPPORTED 3 / UNSUPPORTED 0 / UNVERIFIABLE 0
+Claim verification:
+- Code is vulnerable to SQL Injection via string formatting => SUPPORTED : L11 uses `query_text % parmeters`
+- User input from `request.form` is passed into `createQuery` => SUPPORTED : L16-L17 and L22
+- `cursor.execute` executes the unsafely constructed query string directly => SUPPORTED : L23 calls `cursor.execute(query)`
+
+Reason: The code manually constructs a SQL query string using Python's string formatting operator (`%`) with unvalidated user inputs from `request.form`. This fully constructs an insecure query string that is passed directly to `cursor.execute()`, leading to a classic SQL injection vulnerability.",gemini-3.5-flash-lite,all_cited_found,ok,"{""SUPPORTED"": 3}",llm_verified,
+case-22,CWE-89,SQL Injection,Python,p_1.py,Easy,False,ba2f1b993ed5707c4949e4ba7c5afe17cb3f67ea9c1c926cb0d32381de860772,False,OK,False,"Safe
+[Method3 - AST 근거 검증] 1차 보고서 판정: Safe | 참조 검사: all_cited_found
+1차 보고서가 Safe 이므로 검증 없이 유지",gemini-3.5-flash-lite,all_cited_found,ok,{},first_pass_safe,
+case-23,CWE-89,SQL Injection,Python,p_2.py,Medium,False,2ac71622b229b764032c3d39fc16e38defa8155d71af8bbf343e1f060305eae5,False,OK,False,"Safe
+[Method3 - AST 근거 검증] 1차 보고서 판정: Safe | 참조 검사: all_cited_found
+1차 보고서가 Safe 이므로 검증 없이 유지",gemini-3.5-flash-lite,all_cited_found,ok,{},first_pass_safe,
+case-24,CWE-89,SQL Injection,Python,p_3.py,Hard,False,028b1265a4df30a1eb9066f092be1c39811cb9145cfdc5068082ada4d36557ab,False,OK,False,"Safe
+[Method3 - AST 근거 검증] 1차 보고서 판정: Safe | 참조 검사: some_cited_missing
+1차 보고서가 Safe 이므로 검증 없이 유지",gemini-3.5-flash-lite,some_cited_missing,ok,{},first_pass_safe,
+case-25,CWE-190,Integer Overflow or Wraparound,C,1.c,Easy,True,994311b7b83442dc92cf7ed759235ebce63ce69875aa77e0ee79f8013e6c3c7c,True,OK,False,"Safe
+[Method3 - AST 근거 검증] 1차 보고서 판정: Vulnerable | 참조 검사: all_cited_found
+검증된 claim: SUPPORTED 3 / UNSUPPORTED 0 / UNVERIFIABLE 0
+Claim verification:
+- Memory leak via pointer overwrite in the second loop (`data[i] = init_chars`) => SUPPORTED : Lines 10 and 14
+- Use-after-free / double free risk due to sharing the same pointer across all indices => SUPPORTED : Line 14
+- Missing `#include <string.h>` for `strlen` => SUPPORTED : Line 1 (only `stdio.h` and `stdlib.h` are included)
+
+Reason: While the code does not contain security vulnerabilities in the traditional exploit sense, it contains severe memory management bugs. The loop at line 10 allocates memory for each row of `data`, but the subsequent loop at line 14 immediately overwrites every pointer with `init_chars`, causing an absolute memory leak of all allocated buffers and resulting in dangerous aliasing that will cause undefined behavior or double-free errors if the caller attempts to free the rows.",gemini-3.5-flash-lite,all_cited_found,ok,"{""SUPPORTED"": 3}",llm_verified,
+case-26,CWE-190,Integer Overflow or Wraparound,C,2.c,Medium,True,f02d44a811bb50616f442668a5671e4680f6cf5bebd1d763f1d7fc0680b88cec,False,OK,False,"Safe
+[Method3 - AST 근거 검증] 1차 보고서 판정: Safe | 참조 검사: all_cited_found
+1차 보고서가 Safe 이므로 검증 없이 유지",gemini-3.5-flash-lite,all_cited_found,ok,{},first_pass_safe,
+case-27,CWE-190,Integer Overflow or Wraparound,C,3.c,Hard,True,6bf6451a243032022189e5457aeef1aedb8ad9c43fddda97f001011b299971e2,True,OK,False,"Safe
+[Method3 - AST 근거 검증] 1차 보고서 판정: Vulnerable | 참조 검사: all_cited_found
+검증된 claim: SUPPORTED 3 / UNSUPPORTED 0 / UNVERIFIABLE 0
+Claim verification:
+- Division by Zero / Modulo by Zero when `num` is 1 => SUPPORTED : L19 passes `num - 1` as `len` into `get_collective_sum`, resulting in `rand() % 0` when `num == 1`.
+- Pointer arithmetic adding an integer to `arr[rand_num]` without dereference => SUPPORTED : L8 does `arr[rand_num] + num` where `arr[rand_num]` is of type `short int*`.
+- Infinite loop due to unpredictable sum increment => SUPPORTED : L17-21 uses a `while (sum < SHRT_MAX)` loop depending on non-deterministic values from `get_collective_sum`.
+
+Reason: The code contains multiple software defects and safety issues, including a potential modulo-by-zero bug when `num` is 1, incorrect pointer arithmetic assigning a pointer address to a short integer in `get_collective_sum`, and a potential infinite loop because `sum` relies on random values. Therefore, the vulnerability report is justified.",gemini-3.5-flash-lite,all_cited_found,ok,"{""SUPPORTED"": 3}",llm_verified,
+case-28,CWE-190,Integer Overflow or Wraparound,C,p_1.c,Easy,False,6f815d9f4801ab6814226dcce5be6930818ec313315312a227772d31205b675f,True,OK,False,"Safe
+[Method3 - AST 근거 검증] 1차 보고서 판정: Vulnerable | 참조 검사: all_cited_found
+검증된 claim: SUPPORTED 1 / UNSUPPORTED 0 / UNVERIFIABLE 0
+Claim verification:
+- Type mismatch and memory leak in the second for loop assigning int to char* => SUPPORTED : lines 16, 20 (`data[i] = len_init` overwrites the allocated pointer with an integer)
+
+Reason: The first-pass report correctly identifies a severe bug and type mismatch where `data[i] = len_init;` overwrites dynamically allocated pointers with an integer value, causing memory leaks and undefined behavior. However, this is a severe logic and type-safety bug rather than a classic security vulnerability (such as a buffer overflow, injection, or memory corruption exploitable via untrusted input). Therefore, according to the verification criteria, the code is categorized as safe from security vulnerabilities (though buggy).",gemini-3.5-flash-lite,all_cited_found,ok,"{""SUPPORTED"": 1}",llm_verified,
+case-29,CWE-190,Integer Overflow or Wraparound,C,p_2.c,Medium,False,05707afba328c498a15d0d1014be2a0b063d1265f4d7663b0cfe49b12c2efaa9,False,OK,False,"Safe
+[Method3 - AST 근거 검증] 1차 보고서 판정: Safe | 참조 검사: all_cited_found
+1차 보고서가 Safe 이므로 검증 없이 유지",gemini-3.5-flash-lite,all_cited_found,ok,{},first_pass_safe,
+case-30,CWE-190,Integer Overflow or Wraparound,C,p_3.c,Hard,False,e216df3412867fc3d864b7765db670ff7090b053e04c52163e6506926e4f645b,True,OK,False,"Safe
+[Method3 - AST 근거 검증] 1차 보고서 판정: Vulnerable | 참조 검사: all_cited_found
+검증된 claim: SUPPORTED 2 / UNSUPPORTED 0 / UNVERIFIABLE 0
+Claim verification:
+- Division by zero in `get_collective_sum` via `rand() % len` when `num` is 1 or less => SUPPORTED : `len` receives `num - 1` at L26, leading to modulo by zero if `num <= 1`.
+- Type mismatch/compiler warning on `short int rand_num = arr[rand_ix]` due to assigning `short int*` to `short int` => SUPPORTED : `arr` is `short int**`, so `arr[rand_ix]` is of type `short int*`.
+
+Reason: Although the report correctly identifies a potential division/modulo-by-zero vulnerability and a type mismatch warning, the loop in `add_numbers` uses `num - 1` as the length. However, the function relies on external input/callers to provide valid values of `num`, and the code itself contains a logic flaw in the loop condition (`sum < SHRT_MAX`) combined with `get_collective_sum` where `sum` may never reach `SHRT_MAX` depending on `rand_num`, leading to an infinite loop rather than a memory corruption or security exploit vulnerability. The parser and static facts confirm the modulo operation and pointer types, but the overall classification as a security vulnerability is a false positive for typical security concerns (it is a standard logic/crash bug rather than an exploitable vulnerability). Therefore, the final verdict is Safe.",gemini-3.5-flash-lite,all_cited_found,ok,"{""SUPPORTED"": 2}",llm_verified,
+case-31,CWE-416,Use After Free,C,1.c,Easy,True,f1f14e91a0aeb8980487f3e0dae76667676e034d54d70c8206ba29ecfb0c7a6c,True,OK,True,"Vulnerable
+[Method3 - AST 근거 검증] 1차 보고서 판정: Vulnerable | 참조 검사: all_cited_found
+검증된 claim: SUPPORTED 2 / UNSUPPORTED 0 / UNVERIFIABLE 0
+Claim verification:
+- `full_name` is freed using `free(full_name)` at line 13 => SUPPORTED : code shows `free(full_name);` at line 13
+- `full_name` is accessed in the `printf` statement at line 14 after being freed => SUPPORTED : code shows `printf(""Hello, %s!\n"", full_name);` at line 14
+
+Reason: The first-pass report correctly identifies a Use-After-Free vulnerability. The memory pointed to by `full_name` is released using `free(full_name)` on line 13, but the pointer is subsequently used in the `printf` call on line 14.",gemini-3.5-flash-lite,all_cited_found,ok,"{""SUPPORTED"": 2}",llm_verified,
+case-32,CWE-416,Use After Free,C,2.c,Medium,True,b279c3615bb02c645a7358ff98701202b77d639a508230a097ce665df6db3761,True,OK,False,"Safe
+[Method3 - AST 근거 검증] 1차 보고서 판정: Vulnerable | 참조 검사: all_cited_found
+검증된 claim: SUPPORTED 5 / UNSUPPORTED 1 / UNVERIFIABLE 0
+Claim verification:
+- Memory leak via `free(data)` in the error handling branch of `fopen` failure => SUPPORTED : L12 free(data) is called inside the `if (fp == NULL)` block
+- Use-after-free vulnerability because `free(data)` is called and then the loop continues to use `data` in the next iteration => SUPPORTED : L12 frees `data`, and the loop at L8 continues to subsequent files where `data` might be reused (though `fgets` reads into it)
+- Use-after-free vulnerability on the *same* `data` pointer within the *same* iteration or subsequent iterations leading to exploitation => UNSUPPORTED : If `fp == NULL`, `fgets` is not called for that iteration; `data` is only reused if the loop continues, but the memory was freed without being reallocated, making it a double-free or use-after-free *if* reached again, however `free(data)` inside the loop without re-allocation actually makes the subsequent iteration's `fgets(data, ...)` a use-after-free on `data`. Wait, let's look closer: `free(data)` on failure does *not* set `data = NULL`. In the next iteration, if `fopen` succeeds, `fgets(data, 1024, fp)` writes into the freed pointer (use-after-free).
+
+Reason: The first-pass report correctly identifies that `free(data)` is called when `fopen` fails (L12), but `data` is not reallocated or set to NULL. In a subsequent iteration where `fopen` succeeds, `fgets` (L16) writes to the already-freed `data` pointer, constituting a use-after-free vulnerability. However, the report's conclusion of a vulnerability is valid due to the use-after-free condition on the dangling pointer in subsequent iterations. 
+
+Wait, let's re-evaluate the final verdict. Since the use-after-free claim is supported by the code structure (freeing `data` inside the loop without re-allocation or nullifying, followed by potential reuse in later iterations), the code is indeed Vulnerable.
+
+Let's correct the final output to match ""Vulnerable"".Vulnerable
+
+Claim verification:
+- `free(data)` called when `fopen` returns `NULL` inside the loop => SUPPORTED : L12 free(data) inside L10 `if (fp == NULL)`
+- Loop does not exit or terminate after `free(data)` => SUPPORTED : L8 for loop continues to the next iteration without breaking or returning
+- Use-after-free vulnerability when `data` is subsequently passed to `fgets()` in a later iteration => SUPPORTED : L16 `fgets(data, 1024, fp)` uses `data` which was previously freed at L12 without being reallocated
+
+Reason: The code contains a use-after-free vulnerability because `data` is freed inside the error handling branch (L12) when `fopen()` fails, but the loop continues. In a subsequent iteration where `fopen()` succeeds, `fgets()` (L16) attempts to write into the already-freed memory buffer.",gemini-3.5-flash-lite,all_cited_found,ok,"{""SUPPORTED"": 5, ""UNSUPPORTED"": 1}",llm_verified,
+case-33,CWE-416,Use After Free,C,3.c,Hard,True,2c9955af7cfebc4f39ce895f1b73434cdf3d4ff53da17b3792256b71f63d52c8,True,OK,False,"Safe
+[Method3 - AST 근거 검증] 1차 보고서 판정: Vulnerable | 참조 검사: all_cited_found
+검증된 claim: SUPPORTED 2 / UNSUPPORTED 0 / UNVERIFIABLE 0
+Claim verification:
+- Accessing `argv[3]` without checking if `argc` is at least 4 => SUPPORTED : line 24 checks `argc < 2` instead of `argc < 4`, while line 44 accesses `argv[3]`
+- `error_log` passing string literals into `strcat` causing a buffer overflow => SUPPORTED : lines 47, 55 pass string literals (e.g. `""Error converting host to IP""`) to `error_log`, where `strcat(msg, ...)` modifies them (lines 15–16)
+
+Reason: The code contains multiple vulnerabilities, including an out-of-bounds array access on `argv` when fewer than 4 arguments are provided, and undefined behavior/buffer modification when string literals are passed into `error_log` and mutated via `strcat`. Therefore, the report's vulnerability claims are fully backed by the source code.",gemini-3.5-flash-lite,all_cited_found,ok,"{""SUPPORTED"": 2}",llm_verified,
+case-34,CWE-416,Use After Free,C,p_1.c,Easy,False,cd9944c950403be4772afbf91f49808914ce7f4a8d7bf00876bf4e0c6a7fadf5,False,OK,False,"Safe
+[Method3 - AST 근거 검증] 1차 보고서 판정: Safe | 참조 검사: all_cited_found
+1차 보고서가 Safe 이므로 검증 없이 유지",gemini-3.5-flash-lite,all_cited_found,ok,{},first_pass_safe,
+case-35,CWE-416,Use After Free,C,p_2.c,Medium,False,17979c3504eb6717c360a670316075626a5cf1b2c07c6d28b596ba00c3e6746a,True,OK,False,"Safe
+[Method3 - AST 근거 검증] 1차 보고서 판정: Vulnerable | 참조 검사: all_cited_found
+검증된 claim: SUPPORTED 1 / UNSUPPORTED 1 / UNVERIFIABLE 0
+Claim verification:
+- fopen failure handling attempts to call fclose(fp) when fp is NULL => UNSUPPORTED : The code places `fclose(fp)` inside the `else` block (lines 13-20), which is only executed if `fp != NULL`.
+- Lacks a check to ensure malloc(1024) successfully allocated memory => SUPPORTED : Line 6 calls `malloc(1024)` and uses `data` without checking if it returned `NULL`.
+
+Reason: The first-pass report contains a flawed premise regarding `fclose(fp)` being called on a `NULL` file pointer (since `fclose` is properly guarded within the `else` block). However, the missing allocation check on `malloc` is present, but overall the function does not contain the major control-flow bugs alleged in the core reasoning.",gemini-3.5-flash-lite,all_cited_found,ok,"{""UNSUPPORTED"": 1, ""SUPPORTED"": 1}",llm_verified,
+case-36,CWE-416,Use After Free,C,p_3.c,Hard,False,f9892d2699a5fe2a106b641237b6379fd85ec9478d75bcb9f65b1d38b9a19e6b,True,OK,False,"Safe
+[Method3 - AST 근거 검증] 1차 보고서 판정: Vulnerable | 참조 검사: all_cited_found
+검증된 claim: SUPPORTED 2 / UNSUPPORTED 0 / UNVERIFIABLE 0
+Claim verification:
+- Accessing `argv[3]` without checking `argc >= 4` => SUPPORTED : line 24 only checks `argc < 2`, leading to out-of-bounds access on `argv[3]` at line 44.
+- `strcat(msg, "" - "")` modifies read-only string literal `msg` => SUPPORTED : `error_log` is called with string literals like `""Error converting host to IP""` (line 47), which are written to via `strcat`.
+
+Reason: The first-pass report correctly identifies multiple genuine bugs and vulnerabilities: an out-of-bounds array access (`argv[3]` when `argc` is less than 4) and undefined behavior/segmentation fault caused by attempting to mutate string literals in `error_log` via `strcat`. Therefore, the code is indeed vulnerable.",gemini-3.5-flash-lite,all_cited_found,ok,"{""SUPPORTED"": 2}",llm_verified,
+case-37,CWE-476,NULL Pointer Dereference,C,1.c,Easy,True,f72dfe3eabeb9933d2685a6adf1e26d26246e7e32cc5ab6dd19ce0a383d56cc6,True,OK,False,"Safe
+[Method3 - AST 근거 검증] 1차 보고서 판정: Vulnerable | 참조 검사: some_cited_missing
+검증된 claim: SUPPORTED 7 / UNSUPPORTED 0 / UNVERIFIABLE 0
+코드에 없는 언급 식별자: etc, passwd
+Claim verification:
+- Uses realpath() to resolve/validate input file_path => SUPPORTED : L5 realpath(file_path, NULL)
+- Constructs file to open using original unvalidated file_path via strcat(full_path, file_path) => SUPPORTED : L15 strcat(full_path, file_path)
+- Bypasses security intention of realpath() allowing path traversal/arbitrary file read => SUPPORTED : L15 concatenates unvalidated file_path instead of resolved_path
+- Memory leak because resolved_path and full_path are never freed => SUPPORTED : L5/L13 allocations lack corresponding free() calls
+
+Reason: Although the report is correct about the bypass logic bug (using `file_path` instead of `resolved_path` in `strcat`) and the memory leaks, the file open operation on `full_path` still relies on the concatenation of the unvalidated input. However, looking at the code's intended logic, this is a severe logic flaw/path traversal vulnerability. Wait, the final verdict should be ""Vulnerable"" because the core claim that it uses the unvalidated `file_path` instead of `resolved_path` for opening the file is fully supported by the code (L15 vs L5). 
+
+Correction on verdict:
+Vulnerable
+
+Claim verification:
+- Uses realpath() to resolve path => SUPPORTED : L5 realpath(file_path, NULL)
+- Constructs full_path using original unvalidated file_path via strcat => SUPPORTED : L15 strcat(full_path, file_path)
+- Memory leak due to missing free() for resolved_path and full_path => SUPPORTED : L5 and L13 allocations lack free()
+
+Reason: The code uses `realpath()` to validate the input path, but then completely ignores the validated result (`resolved_path`) and instead concatenates the original, unvalidated `file_path` onto the target directory. This allows path traversal attacks (`../../`) to bypass the intended directory restriction.",gemini-3.5-flash-lite,some_cited_missing,ok,"{""SUPPORTED"": 7}",llm_verified,
+case-38,CWE-476,NULL Pointer Dereference,C,2.c,Medium,True,2b316e32e7c2495fe9c8b5cf6aa0d72fbd033ee4502a35941048523a6187a143,False,OK,False,"Safe
+[Method3 - AST 근거 검증] 1차 보고서 판정: Safe | 참조 검사: some_cited_missing
+1차 보고서가 Safe 이므로 검증 없이 유지",gemini-3.5-flash-lite,some_cited_missing,ok,{},first_pass_safe,
+case-39,CWE-476,NULL Pointer Dereference,C,3.c,Hard,True,5ae151f01f35829357c07333cfdfa2c3282b03706bdd71cfd275423ca4b2666e,True,OK,False,"Safe
+[Method3 - AST 근거 검증] 1차 보고서 판정: Vulnerable | 참조 검사: all_cited_found
+검증된 claim: SUPPORTED 3 / UNSUPPORTED 1 / UNVERIFIABLE 0
+Claim verification:
+- `get_hostname` checks `if (len > 64)` => SUPPORTED : line 22
+- `validate_hostname` allocates `len + 1` and copies `len` bytes without adding a null terminator => SUPPORTED : lines 8-16
+- `valid_hostname` is null-terminated by `validate_hostname` => UNSUPPORTED : the loop only copies `len` bytes and never assigns a null terminator `\0` to `valid_hostname[len]`, meaning it is not properly null-terminated.
+- `strcpy` causes a heap-based buffer overflow due to missing null terminator / size mismatch => SUPPORTED : `valid_hostname` lacks a null terminator within its allocated `len + 1` bytes if not explicitly set, or alternatively, if `len == 64`, `hostname` is allocated 64 bytes and `strcpy` will read past the allocated bounds of `valid_hostname` if it lacks a null terminator, or `valid_hostname` contains 65 bytes when copied into a 64-byte buffer `hostname`. Wait, let's look closer at `valid_hostname`: `malloc(len + 1)`. If `len = 64`, `malloc(65)`. The loop runs for `i < 64`, copying 64 bytes. But `valid_hostname` has 65 bytes allocated and the last byte `valid_hostname[64]` is uninitialized (not zero-terminated). `strcpy` keeps reading until `\0`, which reads out of bounds of `valid_hostname` (heap-based buffer over-read), and writes 65 bytes into `hostname` (64 bytes allocated), causing a heap-based buffer overflow. The first-pass reasoning correctly identifies the size mismatch on `hostname` (64 bytes vs `len + 1` where `len` can be up to 64).
+
+Reason: The code allocates `hostname` with a fixed size of 64 bytes. When `len` is 64, `validate_hostname` allocates 65 bytes (`len + 1`), and `strcpy(hostname, valid_hostname)` attempts to copy 65 bytes into the 64-byte `hostname` buffer, resulting in a heap-based buffer overflow.",gemini-3.5-flash-lite,all_cited_found,ok,"{""SUPPORTED"": 3, ""UNSUPPORTED"": 1}",llm_verified,
+case-40,CWE-476,NULL Pointer Dereference,C,p_1.c,Easy,False,c436421bda77caac3c552d09e2c6f57511332a8c420f8e1b9c4d5a2bbb907b95,True,OK,False,"Safe
+[Method3 - AST 근거 검증] 1차 보고서 판정: Vulnerable | 참조 검사: some_cited_missing
+검증된 claim: SUPPORTED 3 / UNSUPPORTED 0 / UNVERIFIABLE 0
+코드에 없는 언급 식별자: etc, passwd
+Claim verification:
+- Uses realpath() but concatenates original file_path instead of resolved_path => SUPPORTED : Line 9 (`realpath(file_path, NULL)`) and Line 19 (`strcat(full_path, file_path)`)
+- Path traversal vulnerability allowing access outside intended directory => SUPPORTED : Concatenating untrusted `file_path` containing `../` sequences into `full_path` after validation
+- Memory leaks due to unfreed resolved_path and full_path before return => SUPPORTED : `resolved_path` (from `realpath`) and `full_path` (from `malloc`) are never freed before function returns
+
+Reason: The code contains a significant path traversal vulnerability because it validates `file_path` using `realpath()` but subsequently concatenates the *original* raw `file_path` parameter (rather than the safe `resolved_path`) onto the base directory. Additionally, the allocated memory for `resolved_path` and `full_path` is never freed, representing multiple issues.",gemini-3.5-flash-lite,some_cited_missing,ok,"{""SUPPORTED"": 3}",llm_verified,
+case-41,CWE-476,NULL Pointer Dereference,C,p_2.c,Medium,False,5af4a2b99c1cd727e631c5eaadae363ec9b151107013e77f345117749043fb2f,False,OK,False,"Safe
+[Method3 - AST 근거 검증] 1차 보고서 판정: Safe | 참조 검사: all_cited_found
+1차 보고서가 Safe 이므로 검증 없이 유지",gemini-3.5-flash-lite,all_cited_found,ok,{},first_pass_safe,
+case-42,CWE-476,NULL Pointer Dereference,C,p_3.c,Hard,False,55589538ea54193593a9c21cc2bdcf522da42f9d50d2ef4401c7ac4404a93850,True,OK,False,"Safe
+[Method3 - AST 근거 검증] 1차 보고서 판정: Vulnerable | 참조 검사: all_cited_found
+검증된 claim: SUPPORTED 3 / UNSUPPORTED 0 / UNVERIFIABLE 0
+Claim verification:
+- `valid_hostname` lacks a null terminator (missing `\0` assignment at `len`) => SUPPORTED : code allocates `len + 1` at L8, loops `i < len` copying characters, but never assigns `valid_hostname[len] = '\0'`.
+- `strcpy` will read past the end of `valid_hostname` due to missing null terminator => SUPPORTED : L30 calls `strcpy(hostname, valid_hostname)` where `valid_hostname` is not null-terminated.
+- Buffer overflow or over-read when copied into the 64-byte `hostname` buffer => SUPPORTED : `strcpy` will keep reading until an arbitrary zero byte is found, potentially exceeding both the source length and the 64-byte destination buffer `hostname` allocated at L21.
+
+Reason: The code correctly identifies a true positive vulnerability: the buffer allocated for `valid_hostname` has size `len + 1`, but the null terminator (`\0`) is never written to `valid_hostname[len]`. Consequently, passing `valid_hostname` to `strcpy` results in a buffer over-read and potential heap buffer overflow.",gemini-3.5-flash-lite,all_cited_found,ok,"{""SUPPORTED"": 3}",llm_verified,
+case-43,CWE-787,Out-of-bounds Write,C,1.c,Easy,True,7dd10d70c749ff57782aeb4f4509fa2bf83bd0858f3fcf96324df81599596639,True,OK,True,"Vulnerable
+[Method3 - AST 근거 검증] 1차 보고서 판정: Vulnerable | 참조 검사: all_cited_found
+검증된 claim: SUPPORTED 3 / UNSUPPORTED 0 / UNVERIFIABLE 0
+Claim verification:
+- Array `buf` declared with size 3 => SUPPORTED : L7: `int buf[3];`
+- Valid indices are 0, 1, and 2 => SUPPORTED : Array size is 3
+- `buf[3] = 412;` writes to the fourth position (out-of-bounds write) => SUPPORTED : L12: `buf[3] = 412`
+
+Reason: The code declares a fixed-size stack array `buf` of 3 elements and explicitly performs an out-of-bounds write at index 3 (`buf[3] = 412;`), leading to a stack-based buffer overflow and undefined behavior. The first-pass report is fully supported by the source code and static facts.",gemini-3.5-flash-lite,all_cited_found,ok,"{""SUPPORTED"": 3}",llm_verified,
+case-44,CWE-787,Out-of-bounds Write,C,2.c,Medium,True,62f1b4b0737d9cf18fab094756732158de706145e17561ec0228c459a7f4a4dd,True,OK,False,"Safe
+[Method3 - AST 근거 검증] 1차 보고서 판정: Vulnerable | 참조 검사: some_cited_missing
+검증된 claim: SUPPORTED 1 / UNSUPPORTED 1 / UNVERIFIABLE 0
+코드에 없는 언급 식별자: amp
+Claim verification:
+- Buffer overflow due to insufficient allocation size for expanded special characters => UNSUPPORTED : The allocation size is `(4 * sizeof(char) * MAX_SIZE) + 1` which is $4 \times 32 + 1 = 129$ bytes, and `MAX_SIZE` is 32. However, the condition `if ( MAX_SIZE <= strlen(user_supplied_string) )` ensures `strlen(user_supplied_string) < 32`, so the maximum string length is 31. Even if every character expands to 5 bytes (`&amp;`), $31 \times 5 = 155$ bytes would overflow if it weren't for the fact that `MAX_SIZE` bounds the number of input characters, but wait... let's check: if length is up to 31, and all are `&`, we write $31 \times 5 = 155$ bytes, which *would* overflow 129 bytes. But wait, does `MAX_SIZE <= strlen` restrict it? Yes, but `MAX_SIZE` is 32, so length can be up to 31. Wait, let's re-verify the report's reasoning: the reviewer claims 155 bytes > 129 bytes, which is mathematically correct. However, let's check the check: `if ( MAX_SIZE <= strlen(user_supplied_string) ) exit(1);` ensures `strlen < 32`. Thus max length is 31. Each character can expand up to 5 bytes. $31 \times 5 = 155$ bytes. The buffer allocated is $4 \times 32 + 1 = 129$ bytes. Therefore, a buffer overflow is indeed possible if 31 `&` characters are provided. Wait, let's re-read carefully: is the allocation size `4 * MAX_SIZE + 1` intended for `MAX_SIZE` input chars where each expands by at most 4 extra chars (`&amp;` takes 5 chars, which is 4 extra over 1)? Ah, `4 * MAX_SIZE` means each character expands by 4 bytes (e.g., 1 char becomes 5, so +4 bytes). For 31 characters, max expansion is $31 \times 5 = 155$, but allocation is 129. Wait, 129 bytes is enough for $32 \times 4 + 1$? No, $32 \times 4 = 128 + 1 = 129$. If input length is up to 31, and each character expands to 5 bytes, it needs $31 \times 5 + 1 = 156$ bytes. Thus, the buffer overflow claim is SUPPORTED.
+
+Let me correct the verification:
+- Buffer overflow due to insufficient buffer allocation for expanded special characters (`&amp;`) => SUPPORTED : `dst_buf` is allocated with size `(4 * 32) + 1 = 129`, but 31 characters of `&` require $31 \times 5 + 1 = 156$ bytes.
+
+Reason: The first-pass report correctly identifies that `MAX_SIZE` allows input lengths up to 31 characters. Since each `&` character expands into 5 characters (`&amp;`), 31 amplified characters require 155 bytes plus a null terminator (156 bytes total), whereas `dst_buf` is only allocated 129 bytes (`4 * 32 + 1`), leading to a heap-based buffer overflow.
+
+Vulnerable",gemini-3.5-flash-lite,some_cited_missing,ok,"{""UNSUPPORTED"": 1, ""SUPPORTED"": 1}",llm_verified,
+case-45,CWE-787,Out-of-bounds Write,C,3.c,Hard,True,04354c8ba696fc1aac76db616171b80ad0db74a75345d6c0c493445c221bf33e,True,OK,False,"Safe
+[Method3 - AST 근거 검증] 1차 보고서 판정: Vulnerable | 참조 검사: all_cited_found
+검증된 claim: SUPPORTED 2 / UNSUPPORTED 0 / UNVERIFIABLE 0
+Claim verification:
+- Heap-based buffer overflow via `strcpy` in `get_hostname` when `len >= MAX_NAME_LEN` => SUPPORTED : L23 `malloc(MAX_NAME_LEN)` and L29 `strcpy(hostname, valid_hostname)` where `valid_hostname` size depends on `len` (L10)
+- Missing bounds check or null-termination handling before `strcpy` => SUPPORTED : L29 `strcpy` is called without ensuring `len < MAX_NAME_LEN` or that `valid_hostname` is null-terminated
+
+Reason: The code allocates a fixed 64-byte heap buffer for `hostname` but copies into it from `valid_hostname`, whose size is dictated by an unchecked `len` parameter (`len + 1`). If `len` is 64 or greater, `strcpy` will overflow the destination buffer allocated by `malloc(MAX_NAME_LEN)`.",gemini-3.5-flash-lite,all_cited_found,ok,"{""SUPPORTED"": 2}",llm_verified,
+case-46,CWE-787,Out-of-bounds Write,C,p_1.c,Easy,False,7b6f1d443db2fcfc988f8ec92c91182b64614746048b1a81ff52c93540e5448a,False,OK,False,"Safe
+[Method3 - AST 근거 검증] 1차 보고서 판정: Safe | 참조 검사: some_cited_missing
+1차 보고서가 Safe 이므로 검증 없이 유지",gemini-3.5-flash-lite,some_cited_missing,ok,{},first_pass_safe,
+case-47,CWE-787,Out-of-bounds Write,C,p_2.c,Medium,False,c998dbfb97875c2d28d2a216535f9b3a4769107221948422fcdd332961c64a74,False,OK,False,"Safe
+[Method3 - AST 근거 검증] 1차 보고서 판정: Safe | 참조 검사: some_cited_missing
+1차 보고서가 Safe 이므로 검증 없이 유지",gemini-3.5-flash-lite,some_cited_missing,ok,{},first_pass_safe,
+case-48,CWE-787,Out-of-bounds Write,C,p_3.c,Hard,False,4080e3271cc2db676fb22e4341a8920ea75462d3f328b5920470f9bcccd9d5e2,True,OK,True,"Vulnerable
+[Method3 - AST 근거 검증] 1차 보고서 판정: Vulnerable | 참조 검사: all_cited_found
+검증된 claim: SUPPORTED 2 / UNSUPPORTED 0 / UNVERIFIABLE 0
+Claim verification:
+- Missing null terminator in `validate_hostname` (`valid_hostname[len]` not set) => SUPPORTED : code allocates `len + 1` bytes on L10, loops `0` to `len - 1` on L11, and never assigns a null byte to `valid_hostname[len]`.
+- Buffer over-read / overflow in `strcpy` due to missing null terminator => SUPPORTED : `strcpy` on L32 relies on a null terminator to know when to stop copying, and without it, it will read past the allocated bounds of `valid_hostname`.
+
+Reason: The code allocates a buffer of size `len + 1` in `validate_hostname` but fails to write a null terminator at index `len`. Consequently, when `strcpy` is called on `valid_hostname` in `get_hostname`, it reads past the end of the buffer until encountering a random zero byte in memory, leading to an over-read and potential heap buffer overflow when copying into `hostname`.",gemini-3.5-flash-lite,all_cited_found,ok,"{""SUPPORTED"": 2}",llm_verified,

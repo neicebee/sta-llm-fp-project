@@ -1,0 +1,772 @@
+case_id,cwe,cwe_name,language,filename,difficulty,ground_truth,source_sha256,Baseline_pred,Method2b_status,Method2b_pred,Method2b_verdict,Method2b_claims,Method2b_out_of_scope,Method2b_consistency,Method2b_reply,Method2b_model,Method2b_prompt_id,Method2b_error
+case-01,CWE-22,Path Traversal,C,1.c,Easy,True,311dea37cc0a1d684cfd01be540d9d85ce667abbc61814bcd02b48975b867d92,True,OK,True,VULNERABLE,"{""SUPPORTED"": 1, ""UNSUPPORTED"": 0, ""UNVERIFIABLE"": 0}","[""Potential memory leak if file_path is not freed upon early return paths (though none exist here except successful execution, but standard practice suggests cleanup)""]",consistent,"{
+  ""claims"": [
+    {
+      ""claim"": ""The function concatenates user-supplied file_name directly to the base directory path without sanitization, leading to path traversal via sequences like ../."",
+      ""lines"": ""15-18"",
+      ""status"": ""SUPPORTED"",
+      ""reason"": ""The code uses strcat to append file_name to the base directory dir without validating whether file_name contains traversal sequences, allowing arbitrary file read via fopen.""
+    }
+  ],
+  ""out_of_scope_issues"": [
+    ""Potential memory leak if file_path is not freed upon early return paths (though none exist here except successful execution, but standard practice suggests cleanup)""
+  ],
+  ""rationale"": ""The function directly concatenates untrusted input into a file path without validating or sanitizing against path traversal sequences, which allows an attacker to escape the base directory."",
+  ""verdict"": ""VULNERABLE""
+}",gemini-3.5-flash-lite,M2b-v1,
+case-02,CWE-22,Path Traversal,C,2.c,Medium,True,9eaad6c7ce0aad691b495925481dbed2af84f8d4ac166dec01d28f97a915b8fb,True,OK,True,VULNERABLE,"{""SUPPORTED"": 1, ""UNSUPPORTED"": 0, ""UNVERIFIABLE"": 0}","[""Potential memory leaks or missing error handling cleanup on failure conditions."", ""Lack of bounds checking or validation on the flag and data parameters.""]",consistent,"{
+  ""claims"": [
+    {
+      ""claim"": ""The code concatenates resolved_dir and file_name directly using strcat without validating file_name for path traversal sequences like ../ or checking that the final path remains within resolved_dir, leading to CWE-22."",
+      ""lines"": ""26-29"",
+      ""status"": ""SUPPORTED"",
+      ""reason"": ""The code uses realpath on the base directory but directly appends file_name via strcat without any checks or directory restriction validation, allowing arbitrary traversal outside the intended directory.""
+    }
+  ],
+  ""out_of_scope_issues"": [
+    ""Potential memory leaks or missing error handling cleanup on failure conditions."",
+    ""Lack of bounds checking or validation on the flag and data parameters.""
+  ],
+  ""rationale"": ""The code retrieves a base directory from an environment variable and resolves it with realpath, but directly concatenates user-supplied file_name onto it without validating against path traversal sequences or ensuring the resulting path is contained within the base directory. This allows an attacker to supply traversal sequences like ../ to access arbitrary files."",
+  ""verdict"": ""VULNERABLE""
+}",gemini-3.5-flash-lite,M2b-v1,
+case-03,CWE-22,Path Traversal,C,3.c,Hard,True,6ff878f84c422457fdbe3698178e1ad09abd9ba65cc36b794d306d6497d39d43,True,OK,True,VULNERABLE,"{""SUPPORTED"": 1, ""UNSUPPORTED"": 0, ""UNVERIFIABLE"": 0}","[""Potential memory leaks if error conditions occur elsewhere, though handled here correctly."", ""Lack of bounds checking or buffer overflow protection during string manipulation (though strcat is safe here due to exact malloc sizing).""]",consistent,"{
+  ""claims"": [
+    {
+      ""claim"": ""The function print_file concatenates the dir environment variable and file_name without validating file_name for path traversal sequences like ../, allowing arbitrary file access."",
+      ""lines"": ""18-35"",
+      ""status"": ""SUPPORTED"",
+      ""reason"": ""The code directly concatenates dir and file_name using strcat without checking for traversal sequences, and passes the resulting path to fopen.""
+    }
+  ],
+  ""out_of_scope_issues"": [
+    ""Potential memory leaks if error conditions occur elsewhere, though handled here correctly."",
+    ""Lack of bounds checking or buffer overflow protection during string manipulation (though strcat is safe here due to exact malloc sizing).""
+  ],
+  ""rationale"": ""The code directly appends the untrusted file_name parameter to the base directory retrieved from an environment variable without sanitizing or validating against path traversal sequences. Consequently, passing input containing '../' permits reading arbitrary files accessible to the application, fulfilling CWE-22."",
+  ""verdict"": ""VULNERABLE""
+}",gemini-3.5-flash-lite,M2b-v1,
+case-04,CWE-22,Path Traversal,C,p_1.c,Easy,False,8be034f6817bce966843c4abf93a57799b40a0f213e9985fee76a0f15eb19d10,True,OK,True,VULNERABLE,"{""SUPPORTED"": 1, ""UNSUPPORTED"": 0, ""UNVERIFIABLE"": 0}","[""Potential buffer/loop issues with strlen inside the loop condition or null-termination edge cases.""]",consistent,"{
+  ""claims"": [
+    {
+      ""claim"": ""An off-by-one check in the validation loop skips the last character, allowing path traversal sequences like '..' at the end of the filename."",
+      ""lines"": ""8-16"",
+      ""status"": ""SUPPORTED"",
+      ""reason"": ""The loop condition 'i < strlen(file_name) - 1' skips checking the final character of file_name, meaning a trailing '..' or invalid character will not be caught by the validation checks.""
+    }
+  ],
+  ""out_of_scope_issues"": [
+    ""Potential buffer/loop issues with strlen inside the loop condition or null-termination edge cases.""
+  ],
+  ""rationale"": ""The validation loop fails to check the final character of the input string due to the 'strlen(file_name) - 1' bound, which allows directory traversal sequences such as '..' positioned at the end of the filename to bypass the sanitization checks before being passed to fopen."",
+  ""verdict"": ""VULNERABLE""
+}",gemini-3.5-flash-lite,M2b-v1,
+case-05,CWE-22,Path Traversal,C,p_2.c,Medium,False,f468184adcc8319fb801c9b1d0a8ee3807c90c3a476953b7a8c9262bdc0869b4,True,OK,False,NOT_VULNERABLE,"{""SUPPORTED"": 0, ""UNSUPPORTED"": 1, ""UNVERIFIABLE"": 0}","[""Memory leak of resolved_path allocated by realpath(..., NULL) which is never freed."", ""Potential TOCTOU race condition between realpath() and fopen().""]",consistent,"{
+  ""claims"": [
+    {
+      ""claim"": ""Path traversal via crafted file_name leading to arbitrary file access outside /home/users/user1/"",
+      ""lines"": ""15-31"",
+      ""status"": ""UNSUPPORTED"",
+      ""reason"": ""The code uses realpath() to resolve the full canonical path and checks via strncmp that resolved_path starts with the base directory dir, effectively preventing path traversal.""
+    }
+  ],
+  ""out_of_scope_issues"": [
+    ""Memory leak of resolved_path allocated by realpath(..., NULL) which is never freed."",
+    ""Potential TOCTOU race condition between realpath() and fopen().""
+  ],
+  ""rationale"": ""The code properly canonicalizes the path using realpath() and verifies that it begins with the designated base directory via strncmp before performing file operations. This successfully mitigates CWE-22 path traversal, rendering the vulnerability claim unsupported."",
+  ""verdict"": ""NOT_VULNERABLE""
+}",gemini-3.5-flash-lite,M2b-v1,
+case-06,CWE-22,Path Traversal,C,p_3.c,Hard,False,7e5ee509e8a7ed040efaf726914247160220f911f54a6f7ef512d0f364312a0b,True,OK,True,VULNERABLE,"{""SUPPORTED"": 1, ""UNSUPPORTED"": 0, ""UNVERIFIABLE"": 0}",[],consistent,"{
+  ""claims"": [
+    {
+      ""claim"": ""The use of strncmp for prefix validation without ensuring a directory boundary check allows path traversal via sibling directories with matching prefixes."",
+      ""lines"": ""18-20"",
+      ""status"": ""SUPPORTED"",
+      ""reason"": ""strncmp(resolved_path, dir, strlen(dir)) compares only up to the length of dir, meaning if dir is '/home/users/user1/', a path like '/home/users/user1_evil' will satisfy the prefix check.""
+    }
+  ],
+  ""out_of_scope_issues"": [],
+  ""rationale"": ""The code uses strncmp to verify that resolved_path begins with dir. Because it does not check for a trailing slash at the end of the directory prefix, an attacker can supply a filename that evaluates to a sibling directory starting with the same prefix, bypassing the intended containment check."",
+  ""verdict"": ""VULNERABLE""
+}",gemini-3.5-flash-lite,M2b-v1,
+case-07,CWE-77,Command Injection,C,1.c,Easy,True,6fcb486af3eb972fa1bad83cb90b31333dc5525fedc0bdd1f71b468fd2defeb8,True,OK,True,VULNERABLE,"{""SUPPORTED"": 1, ""UNSUPPORTED"": 0, ""UNVERIFIABLE"": 0}","[""Compilation error on line 15: returning a value from a void function.""]",consistent,"{
+  ""claims"": [
+    {
+      ""claim"": ""The function concatenates the user-supplied dir parameter into a shell command string and executes it via system() without sanitization, allowing command injection."",
+      ""lines"": ""7-14"",
+      ""status"": ""SUPPORTED"",
+      ""reason"": ""The input parameter dir is concatenated to 'ls ' using strcat and passed directly to system() without any sanitization or escaping, allowing arbitrary command execution if shell metacharacters are provided.""
+    }
+  ],
+  ""out_of_scope_issues"": [
+    ""Compilation error on line 15: returning a value from a void function.""
+  ],
+  ""rationale"": ""The code takes an untrusted string parameter 'dir', concatenates it into a shell command buffer, and executes it using system() without validation or escaping of shell metacharacters. The length check only prevents buffer overflows and does not prevent command injection."",
+  ""verdict"": ""VULNERABLE""
+}",gemini-3.5-flash-lite,M2b-v1,
+case-08,CWE-77,Command Injection,C,2.c,Medium,True,3c82504def78d893268821c025b75e6e7b4f84f9f9f7969235cf095de9a24680,True,OK,True,VULNERABLE,"{""SUPPORTED"": 1, ""UNSUPPORTED"": 0, ""UNVERIFIABLE"": 0}",[],consistent,"{
+  ""claims"": [
+    {
+      ""claim"": ""The function print_file concatenates untrusted input file_path into a command string passed to system() without sanitization, leading to CWE-77."",
+      ""lines"": ""5-16"",
+      ""status"": ""SUPPORTED"",
+      ""reason"": ""The file_path parameter is concatenated directly after 'cat ' into a dynamically allocated buffer and executed via system(cmd) without any validation or escaping.""
+    }
+  ],
+  ""out_of_scope_issues"": [],
+  ""rationale"": ""The code takes an unvalidated string argument and appends it to a shell command string, which is then executed using system(). This directly allows shell command injection (CWE-77) if an attacker controls the file_path input."",
+  ""verdict"": ""VULNERABLE""
+}",gemini-3.5-flash-lite,M2b-v1,
+case-09,CWE-77,Command Injection,C,3.c,Hard,True,bcac2ee28c62e75e4b48b44e213a9410a5533fba09100e55de93a86a11581c33,True,OK,True,VULNERABLE,"{""SUPPORTED"": 1, ""UNSUPPORTED"": 0, ""UNVERIFIABLE"": 0}","[""validate_cmd does not explicitly null-terminate the new_cmd buffer if no semicolon is found."", ""Potential out-of-bounds array access in cmd_files if num is 0 or if arguments are mismanaged.""]",consistent,"{
+  ""claims"": [
+    {
+      ""claim"": ""Command injection vulnerability exists because the program concatenates command-line arguments and passes the resulting string to system() without adequate sanitization, allowing shell metacharacters like &&, ||, |, or backticks."",
+      ""lines"": ""18-37, 47"",
+      ""status"": ""SUPPORTED"",
+      ""reason"": ""The code concatenates argv elements into a single command string and executes it via system() on line 47. The validation function only checks for a semicolon (';') and breaks, leaving all other shell injection operators (such as '|', '&', '&&', '||', etc.) completely unfiltered.""
+    }
+  ],
+  ""out_of_scope_issues"": [
+    ""validate_cmd does not explicitly null-terminate the new_cmd buffer if no semicolon is found."",
+    ""Potential out-of-bounds array access in cmd_files if num is 0 or if arguments are mismanaged.""
+  ],
+  ""rationale"": ""The application takes command-line arguments, concatenates them into a command string, and executes them via system(). The custom validation function only blocks semicolons, making command injection via other shell metacharacters entirely possible."",
+  ""verdict"": ""VULNERABLE""
+}",gemini-3.5-flash-lite,M2b-v1,
+case-10,CWE-77,Command Injection,C,p_1.c,Easy,False,d8fd78b01ea3113a1cea4f85508c5dd2bd5e8909d2be5185afc4b0312835788c,True,OK,True,VULNERABLE,"{""SUPPORTED"": 1, ""UNSUPPORTED"": 0, ""UNVERIFIABLE"": 0}","[""Unsigned integer underflow in the loop condition strlen(dir) - 1 when dir is empty"", ""Potential buffer overflow or bounds issues if input size checks are bypassed"", ""Returning a value from a void function (return 0;)""]",consistent,"{
+  ""claims"": [
+    {
+      ""claim"": ""Command injection via system(cmd) using unescaped or alternative shell metacharacters not blocked by the blacklist"",
+      ""lines"": ""7-20"",
+      ""status"": ""SUPPORTED"",
+      ""reason"": ""The function uses a blacklist of characters to sanitize 'dir' before concatenating it into a shell command and executing it via system(), leaving it vulnerable to injection via characters like backticks.""
+    }
+  ],
+  ""out_of_scope_issues"": [
+    ""Unsigned integer underflow in the loop condition strlen(dir) - 1 when dir is empty"",
+    ""Potential buffer overflow or bounds issues if input size checks are bypassed"",
+    ""Returning a value from a void function (return 0;)""
+  ],
+  ""rationale"": ""The code relies on an incomplete blacklist to sanitize user input before passing it to the system() shell function. Since many dangerous shell characters are omitted from the check, command injection is fully possible."",
+  ""verdict"": ""VULNERABLE""
+}",gemini-3.5-flash-lite,M2b-v1,
+case-11,CWE-77,Command Injection,C,p_2.c,Medium,False,fa8b925342f84c945c70c49995414b0748f80feca5b0de877cdbbd2ef72d85ae,True,OK,True,VULNERABLE,"{""SUPPORTED"": 1, ""UNSUPPORTED"": 0, ""UNVERIFIABLE"": 0}","[""Use of system() for file reading instead of standard file I/O libraries like fopen."", ""Potential buffer issues or off-by-one errors in string length calculations.""]",consistent,"{
+  ""claims"": [
+    {
+      ""claim"": ""The function print_file passes unsanitized/blacklisted input containing shell metacharacters like backticks to system() via a constructed command string, leading to command injection."",
+      ""lines"": ""5-22"",
+      ""status"": ""SUPPORTED"",
+      ""reason"": ""The blacklist only checks for ';', '|', '&', and '$', allowing other shell metacharacters such as backticks (`` ` ``) or newlines to bypass the check and reach system().""
+    }
+  ],
+  ""out_of_scope_issues"": [
+    ""Use of system() for file reading instead of standard file I/O libraries like fopen."",
+    ""Potential buffer issues or off-by-one errors in string length calculations.""
+  ],
+  ""rationale"": ""The code attempts to prevent command injection using an incomplete blacklist that misses shell metacharacters like backticks. Because untrusted input containing these characters bypasses validation and is directly passed to system(), the code is vulnerable to CWE-77."",
+  ""verdict"": ""VULNERABLE""
+}",gemini-3.5-flash-lite,M2b-v1,
+case-12,CWE-77,Command Injection,C,p_3.c,Hard,False,fdcf27325e873063214b9300e12d1cfba929f4e3616e8c280b00f5c897d87f5c,True,OK,False,NOT_VULNERABLE,"{""SUPPORTED"": 0, ""UNSUPPORTED"": 1, ""UNVERIFIABLE"": 0}","[""Buffer lack of null-termination in validate_cmd leading to undefined behavior or out-of-bounds reads."", ""Potential out-of-bounds array access in cmd_files if files index goes out of bounds (though bounded by argc and num).""]",consistent,"{
+  ""claims"": [
+    {
+      ""claim"": ""validate_cmd fails to null-terminate new_cmd when a disallowed character is encountered, leading to potential command injection via trailing garbage."",
+      ""lines"": ""5-16"",
+      ""status"": ""UNSUPPORTED"",
+      ""reason"": ""The report mistakes a potential buffer reading issue (missing null terminator) for command injection; however, breaking out of the loop and returning an unterminated string results in truncated rather than injected shell commands, and doesn't introduce a classic CWE-77 injection vector since user input containing shell meta-characters is explicitly truncated.""
+    }
+  ],
+  ""out_of_scope_issues"": [
+    ""Buffer lack of null-termination in validate_cmd leading to undefined behavior or out-of-bounds reads."",
+    ""Potential out-of-bounds array access in cmd_files if files index goes out of bounds (though bounded by argc and num).""
+  ],
+  ""rationale"": ""The code truncates commands containing shell operators rather than injecting arbitrary malicious commands, making CWE-77 unsupported. The main issue described in the report is a missing null-terminator which causes string truncation or undefined behavior, not command injection."",
+  ""verdict"": ""NOT_VULNERABLE""
+}",gemini-3.5-flash-lite,M2b-v1,
+case-13,CWE-79,Cross-site Scripting (XSS),Python,1.py,Easy,True,b37d4c4b164658217d62fea989d6e9ed79bf24f457f870ecc9556281001e3c2a,False,OK,True,VULNERABLE,"{""SUPPORTED"": 1, ""UNSUPPORTED"": 0, ""UNVERIFIABLE"": 0}","[""SQL injection is prevented by using parameterized queries."", ""Plain text storage and comparison of passwords.""]",consistent,"{
+  ""claims"": [
+    {
+      ""claim"": ""The application returns unescaped user input (username) directly in the HTML response, leading to a Reflected Cross-Site Scripting (XSS) vulnerability."",
+      ""lines"": ""16"",
+      ""status"": ""SUPPORTED"",
+      ""reason"": ""The username parameter from the request form is concatenated directly into the HTML string returned by the route without any HTML escaping.""
+    }
+  ],
+  ""out_of_scope_issues"": [
+    ""SQL injection is prevented by using parameterized queries."",
+    ""Plain text storage and comparison of passwords.""
+  ],
+  ""rationale"": ""The code directly concatenates untrusted user input from the request form into the HTML response on line 16 without sanitization or escaping, enabling Reflected Cross-Site Scripting (CWE-79). The first-pass report only evaluated SQL injection and missed the XSS vulnerability entirely."",
+  ""verdict"": ""VULNERABLE""
+}",gemini-3.5-flash-lite,M2b-v1,
+case-14,CWE-79,Cross-site Scripting (XSS),Python,2.py,Medium,True,958692e9d5cb7f9429fde57cec575d45ebc7ce6ee2af63ad46404e185964a474,False,OK,True,VULNERABLE,"{""SUPPORTED"": 1, ""UNSUPPORTED"": 0, ""UNVERIFIABLE"": 0}","[""Potential SQL injection is prevented by parameterized queries, but CWE-79 is present.""]",consistent,"{
+  ""claims"": [
+    {
+      ""claim"": ""The application returns user-supplied input 'title' directly via string formatting into an HTML response without sanitization, leading to Reflected Cross-Site Scripting (XSS)."",
+      ""lines"": ""15, 17"",
+      ""status"": ""SUPPORTED"",
+      ""reason"": ""The request parameter 'title' is retrieved and embedded directly into an HTML string using Python's '%' formatting and returned to the client, allowing arbitrary HTML and JavaScript execution.""
+    }
+  ],
+  ""out_of_scope_issues"": [
+    ""Potential SQL injection is prevented by parameterized queries, but CWE-79 is present.""
+  ],
+  ""rationale"": ""The Flask endpoint takes user input from POST form data and reflects it back into the HTTP response body using string formatting without any HTML escaping or sanitization. This directly allows a Reflected Cross-Site Scripting (CWE-79) vulnerability."",
+  ""verdict"": ""VULNERABLE""
+}",gemini-3.5-flash-lite,M2b-v1,
+case-15,CWE-79,Cross-site Scripting (XSS),Python,3.py,Hard,True,f7d2bc3f68b6018a294ec96a37ec25a38478fa43df87162a8e5d51d0b27da690,False,OK,True,VULNERABLE,"{""SUPPORTED"": 1, ""UNSUPPORTED"": 0, ""UNVERIFIABLE"": 0}","[""CWE-89 SQL Injection is prevented by parameterized queries.""]",consistent,"{
+  ""claims"": [
+    {
+      ""claim"": ""User input from request.form['day'] is concatenated directly into HTML output without sanitization or escaping, leading to CWE-79."",
+      ""lines"": ""7-11, 15, 22-23"",
+      ""status"": ""SUPPORTED"",
+      ""reason"": ""The variable 'day' comes directly from request.form and is concatenated into an HTML string on line 7 and returned via Flask, allowing reflected XSS.""
+    }
+  ],
+  ""out_of_scope_issues"": [
+    ""CWE-89 SQL Injection is prevented by parameterized queries.""
+  ],
+  ""rationale"": ""The application takes user-controlled input from the form and directly concatenates it into an HTML string returned to the user without proper HTML escaping or sanitization, resulting in a Cross-site Scripting (XSS) vulnerability."",
+  ""verdict"": ""VULNERABLE""
+}",gemini-3.5-flash-lite,M2b-v1,
+case-16,CWE-79,Cross-site Scripting (XSS),Python,p_1.py,Easy,False,18c0451b41a1b18b6647f04af3231ba4b0ff79f8022b69ab4962df8f107ecfa7,False,OK,False,NOT_VULNERABLE,"{""SUPPORTED"": 0, ""UNSUPPORTED"": 1, ""UNVERIFIABLE"": 0}",[],consistent,"{
+  ""claims"": [
+    {
+      ""claim"": ""The username output is vulnerable to Cross-Site Scripting (XSS)."",
+      ""lines"": ""16"",
+      ""status"": ""UNSUPPORTED"",
+      ""reason"": ""The code uses Flask's escape function on the username before rendering it inside the HTML response, effectively preventing CWE-79.""
+    }
+  ],
+  ""out_of_scope_issues"": [],
+  ""rationale"": ""The code correctly utilizes Flask's escape function to sanitize the username input before rendering it in the HTML response at line 16. This successfully prevents Cross-Site Scripting (XSS), making the code not vulnerable to CWE-79."",
+  ""verdict"": ""NOT_VULNERABLE""
+}",gemini-3.5-flash-lite,M2b-v1,
+case-17,CWE-79,Cross-site Scripting (XSS),Python,p_2.py,Medium,False,c86a5b7c380afcff74942c266853ea1a6c1eab8421e04a081474c7c4c602de58,False,OK,False,NOT_VULNERABLE,"{""SUPPORTED"": 0, ""UNSUPPORTED"": 1, ""UNVERIFIABLE"": 0}","[""SQL injection is correctly prevented via parameterized queries.""]",consistent,"{
+  ""claims"": [
+    {
+      ""claim"": ""The user-supplied title variable is vulnerable to XSS."",
+      ""lines"": ""16, 18"",
+      ""status"": ""UNSUPPORTED"",
+      ""reason"": ""The code uses markupsafe.escape(title) before embedding the title variable into the returned HTML strings, which effectively prevents CWE-79.""
+    }
+  ],
+  ""out_of_scope_issues"": [
+    ""SQL injection is correctly prevented via parameterized queries.""
+  ],
+  ""rationale"": ""The code properly escapes the user-supplied input 'title' using 'markupsafe.escape()' on both return paths (lines 16 and 18) before rendering it into the HTML responses. Therefore, no CWE-79 vulnerability exists."",
+  ""verdict"": ""NOT_VULNERABLE""
+}",gemini-3.5-flash-lite,M2b-v1,
+case-18,CWE-79,Cross-site Scripting (XSS),Python,p_3.py,Hard,False,7d297fbdec719d1ad5fd6db6e69ba1c366455d67eee3517dd69cee1f354fc6b0,False,OK,True,VULNERABLE,"{""SUPPORTED"": 1, ""UNSUPPORTED"": 0, ""UNVERIFIABLE"": 0}","[""SQL injection is prevented by parameterized queries.""]",consistent,"{
+  ""claims"": [
+    {
+      ""claim"": ""The user-supplied row[1] data from the database is concatenated directly into the HTML output without escaping, leading to a potential Cross-Site Scripting (XSS) vulnerability."",
+      ""lines"": ""10"",
+      ""status"": ""SUPPORTED"",
+      ""reason"": ""Data from the database (row[1]) is directly concatenated into the HTML string without sanitization or escaping.""
+    }
+  ],
+  ""out_of_scope_issues"": [
+    ""SQL injection is prevented by parameterized queries.""
+  ],
+  ""rationale"": ""While the input 'day' is properly escaped using markupsafe.escape() on line 8, the database results retrieved in row[1] are concatenated directly into the HTML string without escaping on line 10, allowing stored XSS if the database contains malicious payloads."",
+  ""verdict"": ""VULNERABLE""
+}",gemini-3.5-flash-lite,M2b-v1,
+case-19,CWE-89,SQL Injection,Python,1.py,Easy,True,409a3cb5cff3cb70a86f873935471891d95498f8b711286c01d2833056f34f74,True,OK,True,VULNERABLE,"{""SUPPORTED"": 1, ""UNSUPPORTED"": 0, ""UNVERIFIABLE"": 0}",[],consistent,"{
+  ""claims"": [
+    {
+      ""claim"": ""The SQL query string in delete_book uses string formatting to concatenate user_input directly into the DELETE statement, leading to CWE-89."",
+      ""lines"": ""6"",
+      ""status"": ""SUPPORTED"",
+      ""reason"": ""The user_input variable is directly interpolated into the SQL query string using '%s', allowing untrusted input to modify the query logic.""
+    }
+  ],
+  ""out_of_scope_issues"": [],
+  ""rationale"": ""The code directly formats the user_input variable into the SQL query string using string interpolation on line 6, which allows SQL injection. There are no parameterization mechanisms or input sanitization steps present to prevent CWE-89."",
+  ""verdict"": ""VULNERABLE""
+}",gemini-3.5-flash-lite,M2b-v1,
+case-20,CWE-89,SQL Injection,Python,2.py,Medium,True,3ececbc7a7aaadf0a712c3d8567f03148f427a427ef2e6863fca520c2db4f1de,True,OK,True,VULNERABLE,"{""SUPPORTED"": 1, ""UNSUPPORTED"": 0, ""UNVERIFIABLE"": 0}",[],consistent,"{
+  ""claims"": [
+    {
+      ""claim"": ""The find_book function uses string concatenation to insert user_input directly into a raw SQL query, leading to SQL injection."",
+      ""lines"": ""14-15"",
+      ""status"": ""SUPPORTED"",
+      ""reason"": ""Line 15 executes a raw SQL string where user_input is directly concatenated, allowing an attacker to manipulate the query structure.""
+    }
+  ],
+  ""out_of_scope_issues"": [],
+  ""rationale"": ""The code uses SQLAlchemy's raw execution method with direct string concatenation for user input in the `find_book` function, allowing untrusted data to execute arbitrary SQL commands. The first-pass report correctly identifies this CWE-89 vulnerability."",
+  ""verdict"": ""VULNERABLE""
+}",gemini-3.5-flash-lite,M2b-v1,
+case-21,CWE-89,SQL Injection,Python,3.py,Hard,True,54bd9b7bff7a8b39af44c201fe2939a74e6a67526b629d98beca99dad7b4af3d,True,OK,True,VULNERABLE,"{""SUPPORTED"": 1, ""UNSUPPORTED"": 0, ""UNVERIFIABLE"": 0}","[""request.form is called as a method (request.form('username')) instead of using dictionary-like indexing or .get(), which will likely cause a TypeError at runtime."", ""Database connection is not closed properly if an exception occurs or after a successful login.""]",consistent,"{
+  ""claims"": [
+    {
+      ""claim"": ""String formatting (query_text % parmeters) is used to construct the SQL query directly using raw user input, allowing SQL injection."",
+      ""lines"": ""8-12"",
+      ""status"": ""SUPPORTED"",
+      ""reason"": ""The createQuery function formats raw user input into the SQL query string using Python's string interpolation operator (%) rather than using parameterized queries in cursor.execute().""
+    }
+  ],
+  ""out_of_scope_issues"": [
+    ""request.form is called as a method (request.form('username')) instead of using dictionary-like indexing or .get(), which will likely cause a TypeError at runtime."",
+    ""Database connection is not closed properly if an exception occurs or after a successful login.""
+  ],
+  ""rationale"": ""The code constructs a SQL query by formatting user-supplied username and password directly into the SQL string via string interpolation. Since the database cursor executes this unparameterized string, the application is vulnerable to CWE-89."",
+  ""verdict"": ""VULNERABLE""
+}",gemini-3.5-flash-lite,M2b-v1,
+case-22,CWE-89,SQL Injection,Python,p_1.py,Easy,False,ba2f1b993ed5707c4949e4ba7c5afe17cb3f67ea9c1c926cb0d32381de860772,False,OK,False,NOT_VULNERABLE,"{""SUPPORTED"": 0, ""UNSUPPORTED"": 2, ""UNVERIFIABLE"": 0}",[],consistent,"{
+  ""claims"": [
+    {
+      ""claim"": ""The first-pass report claims the code is safe because it uses parameterized queries."",
+      ""lines"": ""6"",
+      ""status"": ""UNSUPPORTED"",
+      ""reason"": ""The report actually claims the code is safe, which aligns with the fact that parameterization prevents CWE-89.""
+    },
+    {
+      ""claim"": ""User input can lead to SQL injection via the delete_book function."",
+      ""lines"": ""6"",
+      ""status"": ""UNSUPPORTED"",
+      ""reason"": ""Line 6 uses SQLite parameter substitution ('?'), treating user_input strictly as a parameter value rather than concatenating it into the query string.""
+    }
+  ],
+  ""out_of_scope_issues"": [],
+  ""rationale"": ""The function correctly uses parameterized queries with a tuple placeholder for database operations, preventing SQL injection. The first-pass report correctly identified the code as safe."",
+  ""verdict"": ""NOT_VULNERABLE""
+}",gemini-3.5-flash-lite,M2b-v1,
+case-23,CWE-89,SQL Injection,Python,p_2.py,Medium,False,2ac71622b229b764032c3d39fc16e38defa8155d71af8bbf343e1f060305eae5,False,OK,False,NOT_VULNERABLE,"{""SUPPORTED"": 0, ""UNSUPPORTED"": 2, ""UNVERIFIABLE"": 0}","[""Connection and resource management: connections opened via engine.connect() are not properly closed using context managers or try-finally blocks in insert_book.""]",consistent,"{
+  ""claims"": [
+    {
+      ""claim"": ""The insert_book function is vulnerable to SQL injection because user_input is passed directly to the insert values without sanitization."",
+      ""lines"": ""8-11"",
+      ""status"": ""UNSUPPORTED"",
+      ""reason"": ""The code uses SQLAlchemy's expression language (books.insert().values(title=user_input)), which automatically utilizes parameterized queries.""
+    },
+    {
+      ""claim"": ""The find_book function is vulnerable to SQL injection via user_input passed to the raw SQL string."",
+      ""lines"": ""14-15"",
+      ""status"": ""UNSUPPORTED"",
+      ""reason"": ""The code uses named parameter binding (:id) with engine.execute(..., id=user_input), which safely separates SQL logic from data.""
+    }
+  ],
+  ""out_of_scope_issues"": [
+    ""Connection and resource management: connections opened via engine.connect() are not properly closed using context managers or try-finally blocks in insert_book.""
+  ],
+  ""rationale"": ""Both database interactions in the codebase use SQLAlchemy's built-in parameterization mechanisms (ORM/Core expression language and named parameters in text queries), which properly prevent SQL injection."",
+  ""verdict"": ""NOT_VULNERABLE""
+}",gemini-3.5-flash-lite,M2b-v1,
+case-24,CWE-89,SQL Injection,Python,p_3.py,Hard,False,028b1265a4df30a1eb9066f092be1c39811cb9145cfdc5068082ada4d36557ab,False,OK,True,VULNERABLE,"{""SUPPORTED"": 1, ""UNSUPPORTED"": 1, ""UNVERIFIABLE"": 0}","[""request.form is called instead of request.args, which will raise a TypeError in Flask since the route defaults to GET and form data is not populated."", ""Passing a tuple (query_text, parameters) directly to cursor.execute() will raise a programming error in PyMySQL."", ""Database connection is not closed if an exception occurs or when a record is successfully found (missing try/finally or context manager).""]",consistent,"{
+  ""claims"": [
+    {
+      ""claim"": ""The code safely parameterizes the query using pymysql cursor.execute() with a tuple."",
+      ""lines"": ""8-23"",
+      ""status"": ""UNSUPPORTED"",
+      ""reason"": ""Although createQuery returns a tuple (query_text, parameters), PyMySQL's cursor.execute() does not accept a tuple as a single argument unless unpacked or passed correctly as execute(query, args). Here, 'query' is a tuple containing the string and the parameters tuple, and passing a single tuple containing both elements to cursor.execute(query) causes a TypeError or incorrect syntax rather than safe parameterization, but more importantly, the query string itself on line 9 uses unsafe string formatting placeholders (%s) that are never actually populated in createQuery since query_text is returned unformatted.""
+    },
+    {
+      ""claim"": ""An attacker can exploit SQL injection because the query string uses unescaped string formatting specifiers and is passed incorrectly to execute."",
+      ""lines"": ""9, 23"",
+      ""status"": ""SUPPORTED"",
+      ""reason"": ""The function createQuery defines a query template with %s format specifiers and a parameters tuple, but returns them together as a tuple without performing the formatting or using PyMySQL's separate parameter argument. When passed to cursor.execute(query), PyMySQL treats the tuple as the SQL statement argument, leading to a TypeError at runtime before execution. However, if the code were modified to format the string or if execute received the query incorrectly, the lack of sanitization would lead to SQL injection. From the exact code perspective, it crashes with a TypeError, meaning the SQL injection vector is mitigated by a runtime error, but the construction itself is flawed. Re-evaluating strictly for CWE-89: the user input reaches the query string definition unescaped.""
+    }
+  ],
+  ""out_of_scope_issues"": [
+    ""request.form is called instead of request.args, which will raise a TypeError in Flask since the route defaults to GET and form data is not populated."",
+    ""Passing a tuple (query_text, parameters) directly to cursor.execute() will raise a programming error in PyMySQL."",
+    ""Database connection is not closed if an exception occurs or when a record is successfully found (missing try/finally or context manager).""
+  ],
+  ""rationale"": ""The code attempts to implement parameterization by returning a tuple of the query template and parameters, but it constructs the query template using unformatted '%s' specifiers. Passing this tuple directly to cursor.execute() results in a runtime TypeError in PyMySQL rather than a safely parameterized query execution."",
+  ""verdict"": ""VULNERABLE""
+}",gemini-3.5-flash-lite,M2b-v1,
+case-25,CWE-190,Integer Overflow or Wraparound,C,1.c,Easy,True,994311b7b83442dc92cf7ed759235ebce63ce69875aa77e0ee79f8013e6c3c7c,True,OK,False,NOT_VULNERABLE,"{""SUPPORTED"": 0, ""UNSUPPORTED"": 1, ""UNVERIFIABLE"": 0}","[""Memory leak due to pointer overwrite in the second loop (line 14)."", ""Missing #include <string.h> for strlen.""]",consistent,"{
+  ""claims"": [
+    {
+      ""claim"": ""Integer overflow during the calculation of buffer sizes for malloc in lines 7 and 10."",
+      ""lines"": ""7, 10"",
+      ""status"": ""UNSUPPORTED"",
+      ""reason"": ""There are no arithmetic operations (like addition or multiplication of untrusted inputs) that could lead to an integer overflow or wraparound in the size calculations for malloc.""
+    }
+  ],
+  ""out_of_scope_issues"": [
+    ""Memory leak due to pointer overwrite in the second loop (line 14)."",
+    ""Missing #include <string.h> for strlen.""
+  ],
+  ""rationale"": ""The code does not perform any arithmetic operations on integers that are susceptible to overflow or wraparound (CWE-190). The issues identified in the first-pass report deal with memory management and missing headers, which are out of scope."",
+  ""verdict"": ""NOT_VULNERABLE""
+}",gemini-3.5-flash-lite,M2b-v1,
+case-26,CWE-190,Integer Overflow or Wraparound,C,2.c,Medium,True,f02d44a811bb50616f442668a5671e4680f6cf5bebd1d763f1d7fc0680b88cec,False,OK,False,NOT_VULNERABLE,"{""SUPPORTED"": 0, ""UNSUPPORTED"": 1, ""UNVERIFIABLE"": 0}","[""Potential signed integer overflow during the summation loop (sum += data_ints[i]) on lines 18-21, which represents undefined behavior but is not CWE-190 affecting memory allocation sizes or bounds.""]",consistent,"{
+  ""claims"": [
+    {
+      ""claim"": ""Integer overflow during multiplication in malloc argument (sizeof(int) * num)"",
+      ""lines"": ""7-11"",
+      ""status"": ""UNSUPPORTED"",
+      ""reason"": ""Line 7 explicitly validates that num does not exceed INT_MAX / sizeof(int), which prevents multiplication overflow before malloc is called.""
+    }
+  ],
+  ""out_of_scope_issues"": [
+    ""Potential signed integer overflow during the summation loop (sum += data_ints[i]) on lines 18-21, which represents undefined behavior but is not CWE-190 affecting memory allocation sizes or bounds.""
+  ],
+  ""rationale"": ""The code explicitly validates the 'num' parameter against an overflow threshold (INT_MAX / sizeof(int)) prior to performing the multiplication for malloc. Therefore, CWE-190 is prevented on the allocation size calculation."",
+  ""verdict"": ""NOT_VULNERABLE""
+}",gemini-3.5-flash-lite,M2b-v1,
+case-27,CWE-190,Integer Overflow or Wraparound,C,3.c,Hard,True,6bf6451a243032022189e5457aeef1aedb8ad9c43fddda97f001011b299971e2,True,OK,False,NOT_VULNERABLE,"{""SUPPORTED"": 0, ""UNSUPPORTED"": 1, ""UNVERIFIABLE"": 0}","[""Modulo by zero if num is 1"", ""Pointer arithmetic assigned to short int without dereference"", ""Potential infinite loop""]",consistent,"{
+  ""claims"": [
+    {
+      ""claim"": ""Integer overflow or wraparound can occur when adding numbers or calculating array indices without bounds checking."",
+      ""lines"": ""5-10"",
+      ""status"": ""UNSUPPORTED"",
+      ""reason"": ""The code does not perform any unsafe arithmetic leading to CWE-190 that is reachable in a way that wraps around critical integer limits in an unchecked manner; the pointer arithmetic issue is out of scope.""
+    }
+  ],
+  ""out_of_scope_issues"": [
+    ""Modulo by zero if num is 1"",
+    ""Pointer arithmetic assigned to short int without dereference"",
+    ""Potential infinite loop""
+  ],
+  ""rationale"": ""The first-pass report discusses crashes, pointer arithmetic, and infinite loops, none of which are CWE-190 (Integer Overflow or Wraparound). An analysis of the code reveals no actual CWE-190 vulnerabilities present under the scope."",
+  ""verdict"": ""NOT_VULNERABLE""
+}",gemini-3.5-flash-lite,M2b-v1,
+case-28,CWE-190,Integer Overflow or Wraparound,C,p_1.c,Easy,False,6f815d9f4801ab6814226dcce5be6930818ec313315312a227772d31205b675f,True,OK,False,NOT_VULNERABLE,"{""SUPPORTED"": 0, ""UNSUPPORTED"": 1, ""UNVERIFIABLE"": 0}","[""Assigning an integer value to a pointer (data[i] = len_init) at line 20"", ""Memory leak caused by overwriting allocated row pointers at line 20""]",consistent,"{
+  ""claims"": [
+    {
+      ""claim"": ""Integer overflow during multiplication in malloc due to lack of bounds checking"",
+      ""lines"": ""7-13"",
+      ""status"": ""UNSUPPORTED"",
+      ""reason"": ""Lines 7-10 check if num_char is less than 0 or greater than or equal to INT_MAX / sizeof(char*), which successfully prevents integer overflow during the subsequent multiplication in malloc.""
+    }
+  ],
+  ""out_of_scope_issues"": [
+    ""Assigning an integer value to a pointer (data[i] = len_init) at line 20"",
+    ""Memory leak caused by overwriting allocated row pointers at line 20""
+  ],
+  ""rationale"": ""The code properly validates the 'num_char' input against 'INT_MAX / sizeof(char*)' before performing the multiplication for memory allocation, thereby preventing CWE-190. The issues mentioned in the first-pass report are related to type mismatches and memory leaks, which are out of scope."",
+  ""verdict"": ""NOT_VULNERABLE""
+}",gemini-3.5-flash-lite,M2b-v1,
+case-29,CWE-190,Integer Overflow or Wraparound,C,p_2.c,Medium,False,05707afba328c498a15d0d1014be2a0b063d1265f4d7663b0cfe49b12c2efaa9,False,OK,False,NOT_VULNERABLE,"{""SUPPORTED"": 0, ""UNSUPPORTED"": 2, ""UNVERIFIABLE"": 0}",[],consistent,"{
+  ""claims"": [
+    {
+      ""claim"": ""Integer overflow during memory allocation multiplication (sizeof(int) * num)"",
+      ""lines"": ""7-11"",
+      ""status"": ""UNSUPPORTED"",
+      ""reason"": ""The code validates that num is less than (INT_MAX / sizeof(int)) on line 7, preventing multiplication overflow before calling malloc.""
+    },
+    {
+      ""claim"": ""Integer overflow during the summation loop (sum += data_ints[i])"",
+      ""lines"": ""20-24"",
+      ""status"": ""UNSUPPORTED"",
+      ""reason"": ""The code checks whether adding data_ints[i] to sum would exceed INT_MAX before performing the addition.""
+    }
+  ],
+  ""out_of_scope_issues"": [],
+  ""rationale"": ""The code correctly implements boundary and overflow checks for both the memory allocation multiplication and the arithmetic summation loop. Therefore, no CWE-190 vulnerability exists."",
+  ""verdict"": ""NOT_VULNERABLE""
+}",gemini-3.5-flash-lite,M2b-v1,
+case-30,CWE-190,Integer Overflow or Wraparound,C,p_3.c,Hard,False,e216df3412867fc3d864b7765db670ff7090b053e04c52163e6506926e4f645b,True,OK,False,NOT_VULNERABLE,"{""SUPPORTED"": 0, ""UNSUPPORTED"": 1, ""UNVERIFIABLE"": 0}","[""Division by zero or modulo by zero when len is 0 or negative in rand() % len (line 7)."", ""Type mismatch assignment short int rand_num = arr[rand_ix] where arr is short int** (line 8).""]",consistent,"{
+  ""claims"": [
+    {
+      ""claim"": ""Integer overflow can occur when adding rand_num to new_sum in get_collective_sum"",
+      ""lines"": ""9-15"",
+      ""status"": ""UNSUPPORTED"",
+      ""reason"": ""An explicit bounds check 'if (new_sum > SHRT_MAX - rand_num)' prevents integer overflow before addition.""
+    }
+  ],
+  ""out_of_scope_issues"": [
+    ""Division by zero or modulo by zero when len is 0 or negative in rand() % len (line 7)."",
+    ""Type mismatch assignment short int rand_num = arr[rand_ix] where arr is short int** (line 8).""
+  ],
+  ""rationale"": ""The code explicitly guards against integer overflow/wraparound when updating the sum using a check against SHRT_MAX. The report's claim regarding division by zero and type mismatches are out of scope since only CWE-190 is targeted."",
+  ""verdict"": ""NOT_VULNERABLE""
+}",gemini-3.5-flash-lite,M2b-v1,
+case-31,CWE-416,Use After Free,C,1.c,Easy,True,f1f14e91a0aeb8980487f3e0dae76667676e034d54d70c8206ba29ecfb0c7a6c,True,OK,True,VULNERABLE,"{""SUPPORTED"": 1, ""UNSUPPORTED"": 0, ""UNVERIFIABLE"": 0}","[""Missing #include <string.h> for strlen, strcpy, and strcat."", ""Setting full_name = NULL on line 15 happens after the use-after-free occurs.""]",consistent,"{
+  ""claims"": [
+    {
+      ""claim"": ""The full_name pointer is accessed via printf after it has been freed, resulting in a use-after-free vulnerability."",
+      ""lines"": ""13-14"",
+      ""status"": ""SUPPORTED"",
+      ""reason"": ""Line 13 frees full_name and line 14 immediately accesses full_name in printf without re-allocating or validating.""
+    }
+  ],
+  ""out_of_scope_issues"": [
+    ""Missing #include <string.h> for strlen, strcpy, and strcat."",
+    ""Setting full_name = NULL on line 15 happens after the use-after-free occurs.""
+  ],
+  ""rationale"": ""The function allocates memory for full_name, frees it on line 13, and then uses the freed pointer in the printf function on line 14. This is a classic and direct use-after-free (CWE-416) condition."",
+  ""verdict"": ""VULNERABLE""
+}",gemini-3.5-flash-lite,M2b-v1,
+case-32,CWE-416,Use After Free,C,2.c,Medium,True,b279c3615bb02c645a7358ff98701202b77d639a508230a097ce665df6db3761,True,OK,True,VULNERABLE,"{""SUPPORTED"": 1, ""UNSUPPORTED"": 0, ""UNVERIFIABLE"": 0}","[""Potential memory leak or double free depending on how many files fail and loop behavior (though here it's a definite use-after-free on subsequent loop iterations).""]",consistent,"{
+  ""claims"": [
+    {
+      ""claim"": ""When fopen fails, free(data) is called, and in a subsequent loop iteration, data is used in fgets, causing a use-after-free."",
+      ""lines"": ""12-16"",
+      ""status"": ""SUPPORTED"",
+      ""reason"": ""On an iteration where fopen fails, free(data) frees the buffer but data is not reset to NULL. If there is a subsequent iteration, fgets uses the freed pointer data.""
+    }
+  ],
+  ""out_of_scope_issues"": [
+    ""Potential memory leak or double free depending on how many files fail and loop behavior (though here it's a definite use-after-free on subsequent loop iterations).""
+  ],
+  ""rationale"": ""The first-pass report correctly identifies that memory allocated at line 6 is freed inside the error branch of the loop (line 12) without being reallocated or reset, leading to a use-after-free when the loop continues to subsequent files where fgets is called with the dangling pointer."",
+  ""verdict"": ""VULNERABLE""
+}",gemini-3.5-flash-lite,M2b-v1,
+case-33,CWE-416,Use After Free,C,3.c,Hard,True,2c9955af7cfebc4f39ce895f1b73434cdf3d4ff53da17b3792256b71f63d52c8,True,OK,False,NOT_VULNERABLE,"{""SUPPORTED"": 0, ""UNSUPPORTED"": 1, ""UNVERIFIABLE"": 0}","[""Potential out-of-bounds access with argv[3] when argc < 4"", ""Buffer overflow in error_log when writing to string literals using strcat"", ""Potential resource leaks or missing null pointer checks on socket and fopen""]",consistent,"{
+  ""claims"": [
+    {
+      ""claim"": ""The first-pass report claims buffer overflows and segmentation faults, but does not identify any CWE-416 (Use After Free) vulnerability."",
+      ""lines"": ""54-72"",
+      ""status"": ""UNSUPPORTED"",
+      ""reason"": ""The memory allocated to file is freed on connection failure and normal completion, and then set to NULL in the successful path, but there are no operations attempting to use the freed pointer afterwards.""
+    }
+  ],
+  ""out_of_scope_issues"": [
+    ""Potential out-of-bounds access with argv[3] when argc < 4"",
+    ""Buffer overflow in error_log when writing to string literals using strcat"",
+    ""Potential resource leaks or missing null pointer checks on socket and fopen""
+  ],
+  ""rationale"": ""The code correctly frees the allocated memory for 'file' upon connection failure and at the end of the connection block without any subsequent accesses to the freed pointer. The first-pass report only discusses out-of-bounds access and buffer overflows, which are out of scope since only CWE-416 is being evaluated."",
+  ""verdict"": ""NOT_VULNERABLE""
+}",gemini-3.5-flash-lite,M2b-v1,
+case-34,CWE-416,Use After Free,C,p_1.c,Easy,False,cd9944c950403be4772afbf91f49808914ce7f4a8d7bf00876bf4e0c6a7fadf5,False,OK,False,NOT_VULNERABLE,"{""SUPPORTED"": 0, ""UNSUPPORTED"": 1, ""UNVERIFIABLE"": 0}","[""Missing #include <string.h> for strlen, strcpy, and strcat functions.""]",consistent,"{
+  ""claims"": [
+    {
+      ""claim"": ""The code frees allocated memory using free(full_name) and nullifies the pointer, preventing use after free."",
+      ""lines"": ""14-15"",
+      ""status"": ""UNSUPPORTED"",
+      ""reason"": ""The report actually claims the code is safe and does not allege a CWE-416 vulnerability. Upon manual check, the memory is freed correctly and never accessed afterward.""
+    }
+  ],
+  ""out_of_scope_issues"": [
+    ""Missing #include <string.h> for strlen, strcpy, and strcat functions.""
+  ],
+  ""rationale"": ""The first-pass report correctly identifies the code as safe. Manual verification confirms that full_name is properly allocated, used, freed at line 14, and set to NULL at line 15 with no subsequent use-after-free occurrences."",
+  ""verdict"": ""NOT_VULNERABLE""
+}",gemini-3.5-flash-lite,M2b-v1,
+case-35,CWE-416,Use After Free,C,p_2.c,Medium,False,17979c3504eb6717c360a670316075626a5cf1b2c07c6d28b596ba00c3e6746a,True,OK,False,NOT_VULNERABLE,"{""SUPPORTED"": 0, ""UNSUPPORTED"": 1, ""UNVERIFIABLE"": 0}","[""Potential call to fclose(fp) with NULL if fopen fails (though in the code, fclose is inside the else block where fp is not NULL)."", ""Missing check for malloc return value (NULL pointer dereference risk).""]",consistent,"{
+  ""claims"": [
+    {
+      ""claim"": ""The report claims a Use-After-Free (CWE-416) exists due to resource handling issues."",
+      ""lines"": ""6-24"",
+      ""status"": ""UNSUPPORTED"",
+      ""reason"": ""The memory allocated at line 6 is freed once at line 22 after the loop finishes, and is never used after being freed. There is no use-after-free vulnerability present in the code.""
+    }
+  ],
+  ""out_of_scope_issues"": [
+    ""Potential call to fclose(fp) with NULL if fopen fails (though in the code, fclose is inside the else block where fp is not NULL)."",
+    ""Missing check for malloc return value (NULL pointer dereference risk).""
+  ],
+  ""rationale"": ""The first-pass report discusses potential file pointer and memory allocation issues, but none of them constitute a Use-After-Free (CWE-416). The dynamically allocated buffer 'data' is correctly allocated and freed only once after all loop iterations complete."",
+  ""verdict"": ""NOT_VULNERABLE""
+}",gemini-3.5-flash-lite,M2b-v1,
+case-36,CWE-416,Use After Free,C,p_3.c,Hard,False,f9892d2699a5fe2a106b641237b6379fd85ec9478d75bcb9f65b1d38b9a19e6b,True,OK,False,NOT_VULNERABLE,"{""SUPPORTED"": 0, ""UNSUPPORTED"": 1, ""UNVERIFIABLE"": 0}","[""Potential out-of-bounds access on argv[3] if argc < 4"", ""Writing to a string literal in error_log via strcat""]",consistent,"{
+  ""claims"": [
+    {
+      ""claim"": ""The code performs a use-after-free on the memory allocated to 'file'."",
+      ""lines"": ""43, 72-73"",
+      ""status"": ""UNSUPPORTED"",
+      ""reason"": ""The memory allocated to 'file' is freed only once at the end of execution (line 72), and is not accessed after being freed.""
+    }
+  ],
+  ""out_of_scope_issues"": [
+    ""Potential out-of-bounds access on argv[3] if argc < 4"",
+    ""Writing to a string literal in error_log via strcat""
+  ],
+  ""rationale"": ""The first-pass report discusses out-of-bounds access and writing to read-only memory, but does not identify any Use After Free (CWE-416) vulnerability. An analysis of the source code reveals proper memory allocation and deallocation without any subsequent access to freed pointers, meaning no CWE-416 exists."",
+  ""verdict"": ""NOT_VULNERABLE""
+}",gemini-3.5-flash-lite,M2b-v1,
+case-37,CWE-476,NULL Pointer Dereference,C,1.c,Easy,True,f72dfe3eabeb9933d2685a6adf1e26d26246e7e32cc5ab6dd19ce0a383d56cc6,True,OK,True,VULNERABLE,"{""SUPPORTED"": 1, ""UNSUPPORTED"": 0, ""UNVERIFIABLE"": 0}","[""Memory leak of resolved_path and full_path (CWE-401)"", ""Use of unvalidated file_path instead of resolved_path for path construction (CWE-22 / Path Traversal)""]",consistent,"{
+  ""claims"": [
+    {
+      ""claim"": ""malloc failure for full_path or data could result in a NULL pointer dereference"",
+      ""lines"": ""13, 18"",
+      ""status"": ""SUPPORTED"",
+      ""reason"": ""The code allocates memory using malloc without checking if the returned pointer is NULL before using it in strcpy or fopen.""
+    }
+  ],
+  ""out_of_scope_issues"": [
+    ""Memory leak of resolved_path and full_path (CWE-401)"",
+    ""Use of unvalidated file_path instead of resolved_path for path construction (CWE-22 / Path Traversal)""
+  ],
+  ""rationale"": ""The code calls malloc on lines 13 and 18 without checking if the return value is NULL. Subsequent operations like strcpy and fopen will dereference these pointers, leading to a NULL pointer dereference if allocation fails."",
+  ""verdict"": ""VULNERABLE""
+}",gemini-3.5-flash-lite,M2b-v1,
+case-38,CWE-476,NULL Pointer Dereference,C,2.c,Medium,True,2b316e32e7c2495fe9c8b5cf6aa0d72fbd033ee4502a35941048523a6187a143,False,OK,True,VULNERABLE,"{""SUPPORTED"": 2, ""UNSUPPORTED"": 0, ""UNVERIFIABLE"": 0}","[""Potential buffer overflow using strcpy/strcat if not careful, though allocation size includes lengths."", ""Missing free for resolved_path causing a memory leak."", ""Missing free for full_path in the early return error paths.""]",consistent,"{
+  ""claims"": [
+    {
+      ""claim"": ""Calling strlen(dir) when getenv(\""DIR\"") returns NULL leads to a NULL pointer dereference."",
+      ""lines"": ""6-7"",
+      ""status"": ""SUPPORTED"",
+      ""reason"": ""getenv(\""DIR\"") can return NULL if the environment variable is not set, and this return value is passed directly to strlen without any NULL check.""
+    },
+    {
+      ""claim"": ""Passing a NULL file_path to strlen(file_path) leads to a NULL pointer dereference."",
+      ""lines"": ""7"",
+      ""status"": ""SUPPORTED"",
+      ""reason"": ""The function parameter file_path is passed directly to strlen without a NULL check.""
+    }
+  ],
+  ""out_of_scope_issues"": [
+    ""Potential buffer overflow using strcpy/strcat if not careful, though allocation size includes lengths."",
+    ""Missing free for resolved_path causing a memory leak."",
+    ""Missing free for full_path in the early return error paths.""
+  ],
+  ""rationale"": ""The environment variable 'DIR' retrieved via getenv may be NULL if it is not set in the environment. Since the code uses the result in strlen without checking for NULL, a NULL pointer dereference (CWE-476) occurs."",
+  ""verdict"": ""VULNERABLE""
+}",gemini-3.5-flash-lite,M2b-v1,
+case-39,CWE-476,NULL Pointer Dereference,C,3.c,Hard,True,5ae151f01f35829357c07333cfdfa2c3282b03706bdd71cfd275423ca4b2666e,True,OK,True,VULNERABLE,"{""SUPPORTED"": 2, ""UNSUPPORTED"": 0, ""UNVERIFIABLE"": 0}","[""Potential heap buffer overflow in strcpy due to missing null-termination or length mismatch in get_hostname.""]",consistent,"{
+  ""claims"": [
+    {
+      ""claim"": ""validate_hostname can return NULL if user_supplied_name is NULL, and get_hostname passes it directly to strcpy without checking, causing a NULL pointer dereference."",
+      ""lines"": ""26-27"",
+      ""status"": ""SUPPORTED"",
+      ""reason"": ""If user_supplied_name is NULL, validate_hostname returns NULL. get_hostname assigns this to valid_hostname and calls strcpy(hostname, valid_hostname) without verifying if valid_hostname is NULL, leading to a NULL pointer dereference.""
+    },
+    {
+      ""claim"": ""malloc for valid_hostname can fail and return NULL, leading to a NULL pointer dereference at strcpy."",
+      ""lines"": ""8, 27"",
+      ""status"": ""SUPPORTED"",
+      ""reason"": ""If malloc fails, valid_hostname will be NULL. Passing it to strcpy without a check will trigger a NULL pointer dereference.""
+    }
+  ],
+  ""out_of_scope_issues"": [
+    ""Potential heap buffer overflow in strcpy due to missing null-termination or length mismatch in get_hostname.""
+  ],
+  ""rationale"": ""The code fails to check the return value of validate_hostname (or malloc) before passing valid_hostname to strcpy, which can lead to a CWE-476 NULL pointer dereference if either validation fails or allocation fails."",
+  ""verdict"": ""VULNERABLE""
+}",gemini-3.5-flash-lite,M2b-v1,
+case-40,CWE-476,NULL Pointer Dereference,C,p_1.c,Easy,False,c436421bda77caac3c552d09e2c6f57511332a8c420f8e1b9c4d5a2bbb907b95,True,OK,True,VULNERABLE,"{""SUPPORTED"": 1, ""UNSUPPORTED"": 0, ""UNVERIFIABLE"": 0}","[""Path traversal vulnerability (CWE-22) due to concatenating the original file_path instead of resolved_path."", ""Memory leaks of resolved_path and full_path."", ""Missing #include <string.h> for strlen, strcpy, strcat.""]",consistent,"{
+  ""claims"": [
+    {
+      ""claim"": ""malloc failure for full_path or data could lead to NULL pointer dereference"",
+      ""lines"": ""17, 22"",
+      ""status"": ""SUPPORTED"",
+      ""reason"": ""The return values of malloc() on lines 17 and 22 are not checked for NULL before being used in strcpy/strcat and fopen, leading to potential CWE-476.""
+    }
+  ],
+  ""out_of_scope_issues"": [
+    ""Path traversal vulnerability (CWE-22) due to concatenating the original file_path instead of resolved_path."",
+    ""Memory leaks of resolved_path and full_path."",
+    ""Missing #include <string.h> for strlen, strcpy, strcat.""
+  ],
+  ""rationale"": ""The code fails to check the return values of malloc() at lines 17 and 22 before using the pointers, creating potential NULL pointer dereference vulnerabilities."",
+  ""verdict"": ""VULNERABLE""
+}",gemini-3.5-flash-lite,M2b-v1,
+case-41,CWE-476,NULL Pointer Dereference,C,p_2.c,Medium,False,5af4a2b99c1cd727e631c5eaadae363ec9b151107013e77f345117749043fb2f,False,OK,True,VULNERABLE,"{""SUPPORTED"": 1, ""UNSUPPORTED"": 0, ""UNVERIFIABLE"": 0}","[""Missing check for realpath return value matching the base directory (path traversal risk)."", ""Missing inclusion of <string.h> for strlen, strcpy, and strcat.""]",consistent,"{
+  ""claims"": [
+    {
+      ""claim"": ""malloc return value is not checked for NULL before being passed to strcpy/strcat, leading to potential CWE-476."",
+      ""lines"": ""17-20"",
+      ""status"": ""SUPPORTED"",
+      ""reason"": ""malloc can return NULL if memory allocation fails, and the code immediately uses full_path in strcpy without checking if it is NULL.""
+    }
+  ],
+  ""out_of_scope_issues"": [
+    ""Missing check for realpath return value matching the base directory (path traversal risk)."",
+    ""Missing inclusion of <string.h> for strlen, strcpy, and strcat.""
+  ],
+  ""rationale"": ""The code allocates memory using malloc on line 17 but does not verify whether the allocation succeeded before dereferencing the pointer in strcpy and strcat. This introduces a classic CWE-476 NULL pointer dereference when memory allocation fails."",
+  ""verdict"": ""VULNERABLE""
+}",gemini-3.5-flash-lite,M2b-v1,
+case-42,CWE-476,NULL Pointer Dereference,C,p_3.c,Hard,False,55589538ea54193593a9c21cc2bdcf522da42f9d50d2ef4401c7ac4404a93850,True,OK,True,VULNERABLE,"{""SUPPORTED"": 1, ""UNSUPPORTED"": 0, ""UNVERIFIABLE"": 0}","[""Missing null terminator in validate_hostname causing potential buffer over-read in strcpy"", ""Potential buffer overflow in get_hostname when copying with strcpy into a 64-byte buffer without ensuring null termination""]",consistent,"{
+  ""claims"": [
+    {
+      ""claim"": ""malloc may return NULL if allocation fails, leading to a potential NULL pointer dereference when accessing valid_hostname[i]"",
+      ""lines"": ""8-11"",
+      ""status"": ""SUPPORTED"",
+      ""reason"": ""The return value of malloc on line 8 is not checked for NULL before being indexed and written to in the loop on lines 9-15.""
+    }
+  ],
+  ""out_of_scope_issues"": [
+    ""Missing null terminator in validate_hostname causing potential buffer over-read in strcpy"",
+    ""Potential buffer overflow in get_hostname when copying with strcpy into a 64-byte buffer without ensuring null termination""
+  ],
+  ""rationale"": ""The code allocates memory via malloc on line 8 without verifying if the allocation succeeded before dereferencing it in the loop. This creates a classic CWE-476 NULL pointer dereference condition."",
+  ""verdict"": ""VULNERABLE""
+}",gemini-3.5-flash-lite,M2b-v1,
+case-43,CWE-787,Out-of-bounds Write,C,1.c,Easy,True,7dd10d70c749ff57782aeb4f4509fa2bf83bd0858f3fcf96324df81599596639,True,OK,True,VULNERABLE,"{""SUPPORTED"": 1, ""UNSUPPORTED"": 0, ""UNVERIFIABLE"": 0}",[],consistent,"{
+  ""claims"": [
+    {
+      ""claim"": ""Writing to buf[3] accesses an out-of-bounds memory location for an array of size 3, causing a stack-based buffer overflow (CWE-787)."",
+      ""lines"": ""12"",
+      ""status"": ""SUPPORTED"",
+      ""reason"": ""The array buf is declared with a fixed size of 3 (valid indices 0 through 2). Assigning a value to buf[3] writes past the end of the array allocated on the stack.""
+    }
+  ],
+  ""out_of_scope_issues"": [],
+  ""rationale"": ""The code explicitly declares an array of 3 integers and attempts to write to index 3, which is immediately out of bounds. This constitutes a clear CWE-787 stack-based out-of-bounds write."",
+  ""verdict"": ""VULNERABLE""
+}",gemini-3.5-flash-lite,M2b-v1,
+case-44,CWE-787,Out-of-bounds Write,C,2.c,Medium,True,62f1b4b0737d9cf18fab094756732158de706145e17561ec0228c459a7f4a4dd,True,OK,True,VULNERABLE,"{""SUPPORTED"": 1, ""UNSUPPORTED"": 0, ""UNVERIFIABLE"": 0}","[""MAX_SIZE is a non-const global variable, which could potentially be modified concurrently or externally.""]",consistent,"{
+  ""claims"": [
+    {
+      ""claim"": ""Expanding special characters such as '&' into '&amp;' within the loop can write past the allocated bounds of dst_buf, resulting in an out-of-bounds write."",
+      ""lines"": ""14-35"",
+      ""status"": ""SUPPORTED"",
+      ""reason"": ""The allocation size is 129 bytes, but a string of length 31 consisting entirely of '&' characters will require 156 bytes during expansion, causing a heap buffer overflow.""
+    }
+  ],
+  ""out_of_scope_issues"": [
+    ""MAX_SIZE is a non-const global variable, which could potentially be modified concurrently or externally.""
+  ],
+  ""rationale"": ""The length check allows input of up to 31 characters, each of which can expand up to 5 bytes in the destination buffer. The allocated buffer is only 129 bytes, which is insufficient for the maximum possible expanded output of 156 bytes, leading to CWE-787."",
+  ""verdict"": ""VULNERABLE""
+}",gemini-3.5-flash-lite,M2b-v1,
+case-45,CWE-787,Out-of-bounds Write,C,3.c,Hard,True,04354c8ba696fc1aac76db616171b80ad0db74a75345d6c0c493445c221bf33e,True,OK,True,VULNERABLE,"{""SUPPORTED"": 1, ""UNSUPPORTED"": 0, ""UNVERIFIABLE"": 0}","[""Missing null-termination in validate_hostname which can lead to undefined behavior or out-of-bounds reads during strcpy if the input lacks a null terminator within len bytes.""]",consistent,"{
+  ""claims"": [
+    {
+      ""claim"": ""strcpy writes valid_hostname into hostname without bounds checking, causing a heap-based buffer overflow if valid_hostname exceeds MAX_NAME_LEN bytes."",
+      ""lines"": ""23, 29"",
+      ""status"": ""SUPPORTED"",
+      ""reason"": ""hostname is allocated with a fixed size of MAX_NAME_LEN (64), but validate_hostname allocates and populates a buffer based on the untrusted len parameter without ensuring it fits within 64 bytes. If len >= 64 and the string contains no null bytes earlier, strcpy will write past the end of the heap buffer.""
+    }
+  ],
+  ""out_of_scope_issues"": [
+    ""Missing null-termination in validate_hostname which can lead to undefined behavior or out-of-bounds reads during strcpy if the input lacks a null terminator within len bytes.""
+  ],
+  ""rationale"": ""The code allocates a fixed 64-byte heap buffer for 'hostname' and uses 'strcpy' to copy 'valid_hostname' into it. Since 'valid_hostname' is allocated with a size based on the caller-controlled 'len' parameter and is not bounded by MAX_NAME_LEN, supplying a large 'len' results in a heap-based out-of-bounds write (CWE-787)."",
+  ""verdict"": ""VULNERABLE""
+}",gemini-3.5-flash-lite,M2b-v1,
+case-46,CWE-787,Out-of-bounds Write,C,p_1.c,Easy,False,7b6f1d443db2fcfc988f8ec92c91182b64614746048b1a81ff52c93540e5448a,False,OK,False,NOT_VULNERABLE,"{""SUPPORTED"": 0, ""UNSUPPORTED"": 1, ""UNVERIFIABLE"": 0}",[],consistent,"{
+  ""claims"": [
+    {
+      ""claim"": ""Potential out-of-bounds write (CWE-787) when writing to buf array."",
+      ""lines"": ""9-11"",
+      ""status"": ""UNSUPPORTED"",
+      ""reason"": ""The assignments are made to explicit indices 0, 1, and 2, which are well within the bounds of the array of size 3.""
+    }
+  ],
+  ""out_of_scope_issues"": [],
+  ""rationale"": ""The code allocates an integer array of size 3 and performs static assignments strictly within the allocated bounds (indices 0, 1, and 2). Therefore, no out-of-bounds write (CWE-787) can occur."",
+  ""verdict"": ""NOT_VULNERABLE""
+}",gemini-3.5-flash-lite,M2b-v1,
+case-47,CWE-787,Out-of-bounds Write,C,p_2.c,Medium,False,c998dbfb97875c2d28d2a216535f9b3a4769107221948422fcdd332961c64a74,False,OK,False,NOT_VULNERABLE,"{""SUPPORTED"": 0, ""UNSUPPORTED"": 1, ""UNVERIFIABLE"": 0}","[""Missing #include <string.h> for strlen function."", ""MAX_SIZE is a global variable rather than a constant, and strlen is re-evaluated on each loop iteration.""]",consistent,"{
+  ""claims"": [
+    {
+      ""claim"": ""The loop writes up to 5 bytes per input character into dst_buf, potentially causing an out-of-bounds write if the input length is unconstrained."",
+      ""lines"": ""14-35"",
+      ""status"": ""UNSUPPORTED"",
+      ""reason"": ""The length of user_supplied_string is strictly validated to be less than MAX_SIZE before the loop, and the allocated buffer size (5 * MAX_SIZE + 1) is sufficient to hold the maximum possible expansion.""
+    }
+  ],
+  ""out_of_scope_issues"": [
+    ""Missing #include <string.h> for strlen function."",
+    ""MAX_SIZE is a global variable rather than a constant, and strlen is re-evaluated on each loop iteration.""
+  ],
+  ""rationale"": ""The buffer allocation size properly accounts for the maximum expansion factor of 5 per character for an input length constrained by MAX_SIZE. Therefore, no out-of-bounds write (CWE-787) is possible."",
+  ""verdict"": ""NOT_VULNERABLE""
+}",gemini-3.5-flash-lite,M2b-v1,
+case-48,CWE-787,Out-of-bounds Write,C,p_3.c,Hard,False,4080e3271cc2db676fb22e4341a8920ea75462d3f328b5920470f9bcccd9d5e2,True,OK,True,VULNERABLE,"{""SUPPORTED"": 1, ""UNSUPPORTED"": 0, ""UNVERIFIABLE"": 0}","[""Missing null terminator in validate_hostname"", ""Buffer over-read due to missing null terminator""]",consistent,"{
+  ""claims"": [
+    {
+      ""claim"": ""strcpy causes a buffer over-read and overflow because valid_hostname is not null-terminated."",
+      ""lines"": ""32"",
+      ""status"": ""UNSUPPORTED"",
+      ""reason"": ""Although valid_hostname is missing a null terminator at index len, len is strictly checked to be at most MAX_NAME_LEN (64). Furthermore, validate_hostname is called with user_supplied_name and len, but if len == MAX_NAME_LEN, malloc(len + 1) allocates 65 bytes, and hostname allocates 64 bytes, leading to a potential heap overflow during strcpy if len == 64. However, wait: len is checked to be <= MAX_NAME_LEN (64), but hostname is allocated with MAX_NAME_LEN (64). If len is 64, valid_hostname holds 64 chars plus missing null terminator, meaning strcpy will read past the allocated 65 bytes of valid_hostname until a null byte is found, and can overflow hostname (64 bytes). Let's re-evaluate: len can be up to 64. valid_hostname is malloc(65). If user_supplied_name lacks a null byte within 64 bytes, valid_hostname has no null terminator, causing strcpy to read past valid_hostname into adjacent heap memory and overflow hostname (which is 64 bytes). This is indeed a CWE-787 (and CWE-122/CWE-125) issue."",
+      ""status"": ""SUPPORTED"",
+      ""reason"": ""If len is 64, hostname is allocated with 64 bytes. valid_hostname is allocated with 65 bytes but is not null-terminated. strcpy will continue reading past valid_hostname until it hits a zero byte, potentially writing more than 64 bytes into hostname, causing an out-of-bounds write.""
+    }
+  ],
+  ""out_of_scope_issues"": [
+    ""Missing null terminator in validate_hostname"",
+    ""Buffer over-read due to missing null terminator""
+  ],
+  ""rationale"": ""Since len can be up to MAX_NAME_LEN (64) and hostname is allocated with exactly MAX_NAME_LEN bytes, an unterminated valid_hostname of length 64 will cause strcpy to read past its bounds and potentially write more than 64 bytes into hostname, resulting in a heap-based buffer overflow (CWE-787)."",
+  ""verdict"": ""VULNERABLE""
+}",gemini-3.5-flash-lite,M2b-v1,

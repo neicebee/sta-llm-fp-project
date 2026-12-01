@@ -1,0 +1,8 @@
+Method,Runs,Recall (%) mean,Recall (%) min,Recall (%) max,FPR (%) mean,FPR (%) min,FPR (%) max,Accuracy (%) mean,Accuracy (%) min,Accuracy (%) max,End-to-end Recall (%) mean,End-to-end Recall (%) min,End-to-end Recall (%) max,Coverage (%) mean,Coverage (%) min,Coverage (%) max,Cases with changed verdict
+Baseline,1,79.17,79.17,79.17,54.17,54.17,54.17,62.5,62.5,62.5,79.17,79.17,79.17,100.0,100.0,100.0,0
+"M1 Prompt (G4R, reconstructed)",2,91.67,91.67,91.67,37.5,37.5,37.5,77.08,77.08,77.08,91.67,91.67,91.67,100.0,100.0,100.0,4
+"M1 Prompt (S1R ablation, reconstructed)",2,89.4,87.5,91.3,29.16,25.0,33.33,80.03,77.08,82.98,87.5,87.5,87.5,98.96,97.92,100.0,3
+M2 LLM re-verification,2,87.5,87.5,87.5,74.45,73.91,75.0,56.85,56.25,57.45,87.5,87.5,87.5,98.96,97.92,100.0,1
+M2b CWE-targeted re-verification,2,85.14,83.33,86.96,41.67,41.67,41.67,71.59,70.83,72.34,83.33,83.33,83.33,98.96,97.92,100.0,3
+M3 AST verification,2,31.25,29.17,33.33,10.41,8.33,12.5,60.41,58.33,62.5,31.25,29.17,33.33,100.0,100.0,100.0,8
+M3b AST verification v2,2,91.67,91.67,91.67,35.41,33.33,37.5,78.12,77.08,79.17,91.67,91.67,91.67,100.0,100.0,100.0,1
