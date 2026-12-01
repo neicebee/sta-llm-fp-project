@@ -27,4 +27,4 @@
 
 ## Legacy 결과
 
-`results/legacy/`와 `methods/m1_prompt_engineering/gpt_handoff_20261124/`는 다른 모델(Gemini 할당량 오류 상태, gpt-4o-mini, gpt-5.4-mini/astra)로 얻은 결과입니다. 공통 baseline 수치와 직접 비교하지 않고 참고 자료로만 사용합니다.
+`results/legacy/`와 `methods/m1_prompt_engineering/gpt_handoff_20261124/`는 다른 모델(Gemini 할당량 오류 상태, gpt-4o-mini, gpt-5.4-mini/astra)로 얻은 결과입니다. `results/legacy/m3_v2_nonfrozen_baseline_result.csv`(PR #8)는 M3 v2를 고정 baseline이 아닌 새 baseline 실행으로 얻은 결과입니다. 공통 baseline 수치와 직접 비교하지 않고 참고 자료로만 사용합니다.

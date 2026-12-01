@@ -1,6 +1,13 @@
 # ============================================================
 # [팀원 3 개선] AST Evidence-based Vulnerability Verification
 # ============================================================
+# NOTE (PR #8 review): Colab cell, not runnable on its own. It relies on notebook
+# globals (json, re, call_llm, run_baseline, _normalise_cwe, _m3_* helpers,
+# extract_report_references, check_references, AST_VERIFY_LOG) and its
+# run_method3_ast_verify shadows ast_verify.run_method3_ast_verify.
+# Its PR #8 result was produced with a non-frozen baseline and is kept as
+# results/legacy/m3_v2_nonfrozen_baseline_result.csv. Re-run with the frozen
+# baseline is tracked in a follow-up issue (Method3b).
 
 CWE_VERIFY_RULES = {
     "CWE-22": """
