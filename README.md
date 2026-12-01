@@ -26,6 +26,7 @@
 │   ├── BASELINE.md           공통 baseline 기준과 기법별 규칙
 │   ├── RESULT_FORMAT.md      결과 CSV 형식, 새 기법 추가 방법
 │   ├── CASE_STUDIES.md       CWE별 결과와 성공·실패 사례
+│   ├── LABEL_REVIEW.md       FP 패치 코드의 정답 라벨 재검토
 │   ├── team_plan.pdf         팀 계획
 │   └── dataset_cwe_analysis.pdf  8개 CWE 취약·패치 분석
 ├── sta_common/               공통 모듈 (모델 설정, call_llm, baseline, 데이터, 지표)
