@@ -9,7 +9,8 @@
 | M1 ablation S1R | G4R과 같은 형식의 목표 CWE 직접 질문 (`run_method1_s1r.py`) | 완료 (Recall 91.3%, FPR 25.0%, 보류 1건) |
 | M2 LLM 보고서 재검증 | baseline 보고서를 같은 모델로 다시 검증 | 완료 (Recall 87.5%, FPR 75.0%) |
 | M2b 목표 CWE 지정 재검증 | M2 + 목표 CWE 지정, 범위 밖 결함 분리, 판정 마지막 (`run_method2b.py`) | 완료 (Recall 86.96%, FPR 41.67%, 보류 1건) |
-| M3 AST 근거 검증 | AST/tree-sitter 사실을 근거로 보고서 검증 | 완료 (Recall 33.33%, FPR 8.33%) |
+| M3 AST 근거 검증 | AST/tree-sitter 사실을 근거로 보고서 검증 | 완료 (Recall 33.33%, FPR 8.33%, 판정 모순 15건) |
+| M3b AST 근거 검증 v2 | 독립 AST 분석 + 교차 검증 (`AST_v2.py`, `run_method3b.py`) | 완료 (Recall 91.67%, FPR 33.33%) |
 
 통합 지표는 [results/integrated/metrics.csv](results/integrated/metrics.csv)에 있습니다.
 
@@ -39,6 +40,8 @@
 │       ├── ast_evidence.py          정적 근거 추출
 │       ├── ast_verify.py            근거 기반 보고서 검증
 │       ├── run_method3.py           실행 스크립트
+│       ├── AST_v2.py                v2 검증 로직 (독립 분석 + 교차 검증)
+│       ├── run_method3b.py          v2 실행 스크립트
 │       └── method3_colab_original.ipynb  원본 노트북
 ├── results/
 │   ├── m1_prompt_engineering/ m2_llm_verification/ m3_ast_verification/   기법별 결과
@@ -56,6 +59,7 @@ pip install -r requirements.txt
 export GEMINI_API_KEY=...        # Colab에서는 Secrets에 등록
 
 python methods/m3_ast_verification/run_method3.py        # 중단되면 다시 실행해 이어서 진행
+python methods/m3_ast_verification/run_method3b.py       # v2, 약 96회 호출
 python methods/m1_prompt_engineering/run_method1_g4r.py
 python methods/m1_prompt_engineering/run_method1_s1r.py
 python scripts/evaluate_all.py                            # results/integrated/ 갱신
