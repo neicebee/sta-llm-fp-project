@@ -690,6 +690,13 @@ def run_method3b_ast_verify(
             )
 
     # 8. 기존 판단과 일치
+    # Issue #14: when the final verdict equals the baseline but Stage 1 disagreed,
+    # the case was logged as ast_confirmed_baseline. The prediction is unchanged;
+    # only the note now records the disagreement.
+    if independent["verdict"] != verdict:
+        return finish(
+            final, "stages_disagree_same_as_baseline", details
+        )
     return finish(
         final, "ast_confirmed_baseline", details
     )
