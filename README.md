@@ -80,10 +80,3 @@ Colab에서는 `!git clone <저장소 URL>` 후 `%cd <저장소>`에서 같은 �
 1. **M1:** 공통 비교표의 M1은 G4R로 확정했습니다(이슈 #2). 원본 키트 어댑터는 판정을 먼저 쓰는 스키마를 고정으로 불러오고 저장소에 없는 `fewshot.json`을 요구하므로 사용하지 않습니다. `gpt_handoff_20261124/`는 Gemini 비교표와 분리한 참고 자료입니다.
 2. **사례 분석:** [docs/CASE_STUDIES.md](docs/CASE_STUDIES.md)에 CWE별 결과와 사례를 정리했습니다. 담당별 후속 작업은 GitHub Issues에서 관리합니다.
 3. **반복 실행:** 계획은 3회였지만 Gemini 무료 등급의 일일 요청 한도 때문에 모든 기법을 **2회**로 통일했습니다(이유는 [FINAL_REPORT.md](docs/FINAL_REPORT.md) 1절). 중단된 3회차의 부분 결과는 삭제했습니다.
-
-## 협업 규칙
-
-- `main`에 직접 push하지 않고 기법별 브랜치(예: `m3-rerun`)에서 작업한 뒤 Pull Request로 합칩니다.
-- `baseline/`과 `data/`는 바꾸지 않습니다. 바꿔야 하면 팀 전체가 합의하고 모든 기법을 다시 실행합니다.
-- 결과 CSV는 [docs/RESULT_FORMAT.md](docs/RESULT_FORMAT.md) 형식을 따르고 `results/<기법>/`에 커밋합니다.
-- API 키는 커밋하지 않습니다. `.env`는 `.gitignore`에 포함되어 있습니다.
