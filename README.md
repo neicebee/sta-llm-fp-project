@@ -12,7 +12,7 @@
 | M3 AST 근거 검증 | AST/tree-sitter 사실을 근거로 보고서 검증 | 완료 (Recall 33.33%, FPR 8.33%, 판정 모순 15건) |
 | M3b AST 근거 검증 v2 | 독립 AST 분석 + 교차 검증 (`AST_v2.py`, `run_method3b.py`) | 완료 (Recall 91.67%, FPR 33.33%) |
 
-통합 지표는 [results/integrated/metrics.csv](results/integrated/metrics.csv)에 있습니다.
+통합 지표는 [results/integrated/metrics.csv](results/integrated/metrics.csv)에, 최종 보고서는 [docs/FINAL_REPORT.md](docs/FINAL_REPORT.md)에 있습니다. 표의 수치는 1회차(공식) 결과이고, 2회 반복 평균은 최종 보고서 3절에 있습니다.
 
 공통 기준은 [docs/BASELINE.md](docs/BASELINE.md)를 먼저 읽어 주세요.
 
@@ -26,6 +26,7 @@
 │   ├── BASELINE.md           공통 baseline 기준과 기법별 규칙
 │   ├── RESULT_FORMAT.md      결과 CSV 형식, 새 기법 추가 방법
 │   ├── CASE_STUDIES.md       CWE별 결과와 성공·실패 사례
+│   ├── FINAL_REPORT.md       최종 보고서 (2회 반복 평균, 이전·최종 결과 비교)
 │   ├── LABEL_REVIEW.md       FP 패치 코드의 정답 라벨 재검토
 │   ├── team_plan.pdf         팀 계획
 │   └── dataset_cwe_analysis.pdf  8개 CWE 취약·패치 분석
@@ -64,6 +65,8 @@ python methods/m3_ast_verification/run_method3b.py       # v2, 약 96회 호출
 python methods/m1_prompt_engineering/run_method1_g4r.py
 python methods/m1_prompt_engineering/run_method1_s1r.py
 python scripts/evaluate_all.py                            # results/integrated/ 갱신
+python scripts/run_repeats.py --run 2                     # 반복 실행 (results/repeats/r2/)
+python scripts/summarize_repeats.py                       # 반복 평균·범위
 ```
 
 Colab에서는 `!git clone <저장소 URL>` 후 `%cd <저장소>`에서 같은 명령을 `!`로 실행합니다. Method2는 `methods/m2_llm_verification/Method2.ipynb`를 열어 실행합니다.
@@ -76,6 +79,7 @@ Colab에서는 `!git clone <저장소 URL>` 후 `%cd <저장소>`에서 같은 �
 
 1. **M1:** 공통 비교표의 M1은 G4R로 확정했습니다(이슈 #2). 원본 키트 어댑터는 판정을 먼저 쓰는 스키마를 고정으로 불러오고 저장소에 없는 `fewshot.json`을 요구하므로 사용하지 않습니다. `gpt_handoff_20261124/`는 Gemini 비교표와 분리한 참고 자료입니다.
 2. **사례 분석:** [docs/CASE_STUDIES.md](docs/CASE_STUDIES.md)에 CWE별 결과와 사례를 정리했습니다. 담당별 후속 작업은 GitHub Issues에서 관리합니다.
+3. **반복 실행:** 계획은 3회였지만 Gemini 무료 등급의 일일 요청 한도 때문에 모든 기법을 **2회**로 통일했습니다(이유는 [FINAL_REPORT.md](docs/FINAL_REPORT.md) 1절). 중단된 3회차의 부분 결과는 삭제했습니다.
 
 ## 협업 규칙
 
